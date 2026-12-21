@@ -1,0 +1,19 @@
+# Local development
+.DS_Store
+.venv/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.ihx
+*.sav
+*.gb
+*.gbc
+*.wad
+*.WAD
+*.zip
+
+# Emulator sessions, captures, exports and local test input
+/Cartridge/artifacts/
+/Cartridge/build/
+/Cartridge/save-states/
+/Cartridge/tests/fixtures/pc-mission-starts.npz

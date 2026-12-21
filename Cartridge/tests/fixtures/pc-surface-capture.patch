@@ -1,0 +1,283 @@
+--- a/doomgeneric/Makefile
++++ b/doomgeneric/Makefile
+@@ -14,15 +14,15 @@
+ 
+ CC=clang  # gcc or g++
+ CFLAGS+=-ggdb3 -Os
+-LDFLAGS+=-Wl,--gc-sections
++LDFLAGS+=
+ CFLAGS+=-ggdb3 -Wall -DNORMALUNIX -DLINUX -DSNDSERV -D_DEFAULT_SOURCE # -DUSEASM
+-LIBS+=-lm -lc -lX11
++LIBS+=-lm -lc
+ 
+ # subdirectory for objects
+ OBJDIR=build
+ OUTPUT=doomgeneric
+ 
+-SRC_DOOM = dummy.o am_map.o doomdef.o doomstat.o dstrings.o d_event.o d_items.o d_iwad.o d_loop.o d_main.o d_mode.o d_net.o f_finale.o f_wipe.o g_game.o hu_lib.o hu_stuff.o info.o i_cdmus.o i_endoom.o i_joystick.o i_scale.o i_sound.o i_system.o i_timer.o memio.o m_argv.o m_bbox.o m_cheat.o m_config.o m_controls.o m_fixed.o m_menu.o m_misc.o m_random.o p_ceilng.o p_doors.o p_enemy.o p_floor.o p_inter.o p_lights.o p_map.o p_maputl.o p_mobj.o p_plats.o p_pspr.o p_saveg.o p_setup.o p_sight.o p_spec.o p_switch.o p_telept.o p_tick.o p_user.o r_bsp.o r_data.o r_draw.o r_main.o r_plane.o r_segs.o r_sky.o r_things.o sha1.o sounds.o statdump.o st_lib.o st_stuff.o s_sound.o tables.o v_video.o wi_stuff.o w_checksum.o w_file.o w_main.o w_wad.o z_zone.o w_file_stdc.o i_input.o i_video.o doomgeneric.o doomgeneric_xlib.o
++SRC_DOOM = dummy.o am_map.o doomdef.o doomstat.o dstrings.o d_event.o d_items.o d_iwad.o d_loop.o d_main.o d_mode.o d_net.o f_finale.o f_wipe.o g_game.o hu_lib.o hu_stuff.o info.o i_cdmus.o i_endoom.o i_joystick.o i_scale.o i_sound.o i_system.o i_timer.o memio.o m_argv.o m_bbox.o m_cheat.o m_config.o m_controls.o m_fixed.o m_menu.o m_misc.o m_random.o p_ceilng.o p_doors.o p_enemy.o p_floor.o p_inter.o p_lights.o p_map.o p_maputl.o p_mobj.o p_plats.o p_pspr.o p_saveg.o p_setup.o p_sight.o p_spec.o p_switch.o p_telept.o p_tick.o p_user.o r_bsp.o r_data.o r_draw.o r_main.o r_plane.o r_segs.o r_sky.o r_things.o sha1.o sounds.o statdump.o st_lib.o st_stuff.o s_sound.o tables.o v_video.o wi_stuff.o w_checksum.o w_file.o w_main.o w_wad.o z_zone.o w_file_stdc.o i_input.o i_video.o doomgeneric.o pose_capture.o
+ OBJS += $(addprefix $(OBJDIR)/, $(SRC_DOOM))
+ 
+ all:	 $(OUTPUT)
+@@ -36,7 +36,7 @@
+ $(OUTPUT):	$(OBJS)
+ 	@echo [Linking $@]
+ 	$(VB)$(CC) $(CFLAGS) $(LDFLAGS) $(OBJS) \
+-	-o $(OUTPUT) $(LIBS) -Wl,-Map,$(OUTPUT).map
++	-o $(OUTPUT) $(LIBS)
+ 	@echo [Size]
+ 	-$(CROSS_COMPILE)size $(OUTPUT)
+ 
+--- a/doomgeneric/p_mobj.c
++++ b/doomgeneric/p_mobj.c
+@@ -1,3 +1,4 @@
++#include <stdlib.h>
+ //
+ // Copyright(C) 1993-1996 Id Software, Inc.
+ // Copyright(C) 2005-2014 Simon Howard
+@@ -690,6 +691,10 @@
+     if (p->playerstate == PST_REBORN)
+ 	G_PlayerReborn (mthing->type-1);
+ 
++    if (getenv("POSE_X")) {
++        mthing->x = atoi(getenv("POSE_X"));
++        mthing->y = atoi(getenv("POSE_Y"));
++    }
+     x 		= mthing->x << FRACBITS;
+     y 		= mthing->y << FRACBITS;
+     z		= ONFLOORZ;
+@@ -700,10 +705,12 @@
+ 	mobj->flags |= (mthing->type-1)<<MF_TRANSSHIFT;
+ 		
+     mobj->angle	= ANG45 * (mthing->angle/45);
++    if (getenv("POSE_YAW")) mobj->angle = (unsigned)(-atoi(getenv("POSE_YAW"))) << 24;
+     mobj->player = p;
+     mobj->health = p->health;
+ 
+     p->mo = mobj;
++    p->cheats |= CF_GODMODE;
+     p->playerstate = PST_LIVE;	
+     p->refire = 0;
+     p->message = NULL;
+--- a/doomgeneric/r_data.c
++++ b/doomgeneric/r_data.c
+@@ -140,6 +140,7 @@
+ 
+ int		numtextures;
+ texture_t**	textures;
++const char *audit_texture(int texture) { return textures[texture]->name; }
+ texture_t**     textures_hashtable;
+ 
+ 
+--- a/doomgeneric/r_main.c
++++ b/doomgeneric/r_main.c
+@@ -1,3 +1,6 @@
++#include <stdio.h>
++extern int leveltime;
++#include <stdlib.h>
+ //
+ // Copyright(C) 1993-1996 Id Software, Inc.
+ // Copyright(C) 2005-2014 Simon Howard
+@@ -831,6 +834,41 @@
+     extralight = player->extralight;
+ 
+     viewz = player->viewz;
++    if (getenv("CAMERA_TRACK") && leveltime >= 34) {
++        static FILE *track;
++        int x, y, yaw;
++        extern int capture_ready;
++        if (!track) track=fopen(getenv("CAMERA_TRACK"), "r");
++        if (fscanf(track,"%d%d%d",&x,&y,&yaw)!=3) exit(0);
++        if (getenv("GEOMETRY_TRACK")) {
++            static fixed_t basefloor[256], baseceil[256];
++            static int started;
++            int changes, sec, floor_delta, ceil_delta;
++            if (!started) {
++                if (numsectors>256) exit(2);
++                for(int j=0; j<numsectors; j++) {
++                    basefloor[j]=sectors[j].floorheight;
++                    baseceil[j]=sectors[j].ceilingheight;
++                }
++                started=1;
++            }
++            if(fscanf(track,"%d",&changes)!=1) exit(3);
++            for(int j=0;j<numsectors;j++) {
++                sectors[j].floorheight=basefloor[j];
++                sectors[j].ceilingheight=baseceil[j];
++            }
++            for(int j=0;j<changes;j++) {
++                if(fscanf(track,"%d%d%d",&sec,&floor_delta,&ceil_delta)!=3 || sec<0 || sec>=numsectors)exit(4);
++                sectors[sec].floorheight+=floor_delta*FRACUNIT;
++                sectors[sec].ceilingheight+=ceil_delta*FRACUNIT;
++            }
++        }
++        viewx=x*FRACUNIT; viewy=y*FRACUNIT; viewangle=(unsigned)(-yaw)<<24;
++        viewz=R_PointInSubsector(viewx,viewy)->sector->floorheight+41*FRACUNIT;
++        fprintf(stderr,"CAM %d %d %d sector %td floor %d eye %d ceiling %d\n",x,y,yaw,R_PointInSubsector(viewx,viewy)->sector-sectors,(viewz>>16)-41,viewz>>16,R_PointInSubsector(viewx,viewy)->sector->ceilingheight>>16);
++        capture_ready=1;
++    }
++
+     
+     viewsin = finesine[viewangle>>ANGLETOFINESHIFT];
+     viewcos = finecosine[viewangle>>ANGLETOFINESHIFT];
+@@ -863,6 +901,8 @@
+ void R_RenderPlayerView (player_t* player)
+ {	
+     R_SetupFrame (player);
++    extern unsigned char floor_id[200][320];
++    memset(floor_id,0,64000);
+ 
+     // Clear buffers.
+     R_ClearClipSegs ();
+--- a/doomgeneric/r_plane.c
++++ b/doomgeneric/r_plane.c
+@@ -34,6 +34,9 @@
+ 
+ 
+ 
++#include <string.h>
++unsigned char floor_id[200][320];
++static unsigned char material;
+ planefunction_t		floorfunc;
+ planefunction_t		ceilingfunc;
+ 
+@@ -166,6 +169,7 @@
+     ds_x1 = x1;
+     ds_x2 = x2;
+ 
++    if (material && ds_y>=0 && ds_y<168 && x1>=0 && x2<320) memset(&floor_id[ds_y][x1],material,x2-x1+1);
+     // high or low detail
+     spanfunc ();	
+ }
+@@ -407,6 +411,7 @@
+ 		    angle = (viewangle + xtoviewangle[x])>>ANGLETOSKYSHIFT;
+ 		    dc_x = x;
+ 		    dc_source = R_GetColumn(skytexture, angle);
++                    for(int y=dc_yl;y<=dc_yh;y++) floor_id[y][dc_x]=3;
+ 		    colfunc ();
+ 		}
+ 	    }
+@@ -415,6 +420,7 @@
+ 	
+ 	// regular flat
+         lumpnum = firstflat + flattranslation[pl->picnum];
++	material = pl->height<viewz ? 1 : 2;
+ 	ds_source = W_CacheLumpNum(lumpnum, PU_STATIC);
+ 	
+ 	planeheight = abs(pl->height-viewz);
+--- a/doomgeneric/r_segs.c
++++ b/doomgeneric/r_segs.c
+@@ -196,6 +196,13 @@
+ #define HEIGHTBITS		12
+ #define HEIGHTUNIT		(1<<HEIGHTBITS)
+ 
++#include <string.h>
++extern const char *audit_texture(int);
++extern unsigned char floor_id[200][320];
++static void audit_wall(int tex,int u) {
++  unsigned char type=curline->linedef->dx==0 ? 4 : curline->linedef->dy==0 ? 5 : 6;
++  for(int y=dc_yl;y<=dc_yh;y++) floor_id[y][dc_x]=type;
++}
+ void R_RenderSegLoop (void)
+ {
+     angle_t		angle;
+@@ -280,7 +287,7 @@
+ 	    dc_yl = yl;
+ 	    dc_yh = yh;
+ 	    dc_texturemid = rw_midtexturemid;
+-	    dc_source = R_GetColumn(midtexture,texturecolumn);
++	    dc_source = R_GetColumn(midtexture,texturecolumn); audit_wall(midtexture,texturecolumn);
+ 	    colfunc ();
+ 	    ceilingclip[rw_x] = viewheight;
+ 	    floorclip[rw_x] = -1;
+@@ -302,7 +309,7 @@
+ 		    dc_yl = yl;
+ 		    dc_yh = mid;
+ 		    dc_texturemid = rw_toptexturemid;
+-		    dc_source = R_GetColumn(toptexture,texturecolumn);
++		    dc_source = R_GetColumn(toptexture,texturecolumn); audit_wall(toptexture,texturecolumn);
+ 		    colfunc ();
+ 		    ceilingclip[rw_x] = mid;
+ 		}
+@@ -332,7 +339,7 @@
+ 		    dc_yh = yh;
+ 		    dc_texturemid = rw_bottomtexturemid;
+ 		    dc_source = R_GetColumn(bottomtexture,
+-					    texturecolumn);
++					    texturecolumn); audit_wall(bottomtexture,texturecolumn);
+ 		    colfunc ();
+ 		    floorclip[rw_x] = mid;
+ 		}
+--- a/doomgeneric/r_things.c
++++ b/doomgeneric/r_things.c
+@@ -340,6 +340,7 @@
+ fixed_t		spryscale;
+ fixed_t		sprtopscreen;
+ 
++static unsigned char audit_sprite;
+ void R_DrawMaskedColumn (column_t* column)
+ {
+     int		topscreen;
+@@ -369,7 +370,9 @@
+ 	    dc_texturemid = basetexturemid - (column->topdelta<<FRACBITS);
+ 	    // dc_source = (byte *)column + 3 - column->topdelta;
+ 
+-	    // Drawn by either R_DrawColumn
++	    extern unsigned char floor_id[200][320];
++            for(int y=dc_yl;y<=dc_yh;y++) if(y>=0 && y<168 && dc_x>=0 && dc_x<320)floor_id[y][dc_x]=7;
++            // Drawn by either R_DrawColumn
+ 	    //  or (SHADOW) R_DrawFuzzColumn.
+ 	    colfunc ();	
+ 	}
+@@ -397,6 +400,7 @@
+     patch_t*		patch;
+ 	
+ 	
++    audit_sprite = (vis->mobjflags & MF_COUNTKILL) ? 5 : 0;
+     patch = W_CacheLumpNum (vis->patch+firstspritelump, PU_CACHE);
+ 
+     dc_colormap = vis->colormap;
+@@ -431,6 +435,7 @@
+ 	R_DrawMaskedColumn (column);
+     }
+ 
++    audit_sprite = 0;
+     colfunc = basecolfunc;
+ }
+ 
+--- /dev/null
++++ b/doomgeneric/pose_capture.c
+@@ -0,0 +1,33 @@
++#include <stdio.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include "doomgeneric.h"
++#include "doomstat.h"
++#include "p_local.h"
++void DG_Init(void) {}
++void DG_SetWindowTitle(const char *t) {}
++void DG_SleepMs(uint32_t ms) {}
++uint32_t DG_GetTicksMs(void) { static uint32_t n; return n+=2; }
++int DG_GetKey(int *p,unsigned char *k) {return 0;}
++int capture_ready=0;
++void DG_DrawFrame(void) {
++ if(getenv("CAMERA_TRACK")) {
++    static FILE *out;
++    if(!capture_ready)return;
++    capture_ready=0;
++    if(!out)out=fopen(getenv("POSE_FILE"),"wb");
++    extern unsigned char floor_id[200][320];
++    static FILE *audit;
++    if(!audit)audit=fopen(getenv("AUDIT_FILE"),"wb");
++    fwrite(DG_ScreenBuffer,sizeof(*DG_ScreenBuffer),320*200,out);
++    fwrite(floor_id,1,168*320,audit);
++    return;
++ }
++ if(gamestate!=GS_LEVEL || leveltime<34) return;
++ FILE *f=fopen(getenv("POSE_FILE"),"wb");
++ fprintf(f,"P6\n320 200\n255\n");
++ for(int i=0;i<320*200;i++){uint32_t q=DG_ScreenBuffer[i];fputc(q>>16&255,f);fputc(q>>8&255,f);fputc(q&255,f);}
++ fclose(f);exit(0);
++}
++int main(int argc,char **argv){doomgeneric_Create(argc,argv);for(;;)doomgeneric_Tick();}

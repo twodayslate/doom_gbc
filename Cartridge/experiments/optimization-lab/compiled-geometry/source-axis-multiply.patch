@@ -1,0 +1,105 @@
+--- v49/source_bsp.c
++++ axis-multiply/source_bsp.c
+@@ -5,6 +5,59 @@
+ #include "source_trig.inc"
+ #include "shore_math.inc"
+ #include "shore_divide.inc"
++
++/* Lab-only specialization of the exact signed16x16 ABI. Its first operand
++   is frequently an axis normal (0/+1/-1); all other values tail-call v49. */
++static int32_t source_multiply16(int16_t value,int16_t factor) NAKED {
++    value;factor;
++    __asm
++        ld a,d
++        or e
++        jr z,53090$
++        ld a,d
++        or a
++        jr nz,53091$
++        ld a,e
++        cp #1
++        jr z,53092$
++        jp _shore_multiply16
++53091$:
++        inc a
++        jp nz,_shore_multiply16
++        ld a,e
++        inc a
++        jp nz,_shore_multiply16
++        ld a,b
++        add a,a
++        sbc a,a
++        ld d,a
++        ld e,a
++        xor a
++        sub c
++        ld c,a
++        ld a,#0
++        sbc b
++        ld b,a
++        ld a,#0
++        sbc e
++        ld e,a
++        ld a,#0
++        sbc d
++        ld d,a
++        ret
++53090$:
++        ld bc,#0
++        ld de,#0
++        ret
++53092$:
++        ld a,b
++        add a,a
++        sbc a,a
++        ld d,a
++        ld e,a
++        ret
++    __endasm;
++}
+ 
+ /* This path owns the old geometry-only plane workspace for one draw. The
+    normal renderer, gameplay line cache, and persisted room fan never run
+@@ -77,7 +130,7 @@
+     int16_t y=(int16_t)(G.y-NODE->y);
+     if (!NODE->dx) return x<=0 ? NODE->dy<0 : NODE->dy>0;
+     if (!NODE->dy) return y>=0 ? NODE->dx<0 : NODE->dx>0;
+-    return shore_multiply16(NODE->dx,y)-shore_multiply16(NODE->dy,x)<=0;
++    return source_multiply16(NODE->dx,y)-source_multiply16(NODE->dy,x)<=0;
+ }
+ static void read_vertex(uint16_t id,ProjectedVertex *out) {
+     SWITCH_RAM(1);
+@@ -88,10 +141,10 @@
+     }
+     SWITCH_RAM(3);
+     copy_rom(&source,SOURCE_BSP_VERTICES_OFFSET+id*SOURCE_BSP_VERTEX_BYTES,out,4u);
+-    out->z=shore_multiply16((int16_t)(out->x-G.x),S->cs)+
+-           shore_multiply16((int16_t)(out->y-G.y),S->sn);
+-    out->l=shore_multiply16((int16_t)(out->y-G.y),S->cs)-
+-           shore_multiply16((int16_t)(out->x-G.x),S->sn);
++    out->z=source_multiply16((int16_t)(out->x-G.x),S->cs)+
++           source_multiply16((int16_t)(out->y-G.y),S->sn);
++    out->l=source_multiply16((int16_t)(out->y-G.y),S->cs)-
++           source_multiply16((int16_t)(out->x-G.x),S->sn);
+     if (out->z>0) {
+         int32_t n=scale32(out->l,80);
+         int32_t q=divide(n,out->z);
+@@ -149,14 +202,14 @@
+         S->nx=S->dy/(int16_t)a;
+         S->ny=-S->dx/(int16_t)a;
+     }
+-    S->plane=shore_multiply16(S->nx,(int16_t)(A->x-G.x))+
+-             shore_multiply16(S->ny,(int16_t)(A->y-G.y));
++    S->plane=source_multiply16(S->nx,(int16_t)(A->x-G.x))+
++             source_multiply16(S->ny,(int16_t)(A->y-G.y));
+     if (S->plane<=0) return 0;
+     S->start=A->z>0?A->screen:-64;
+     S->end=B->z>0?B->screen:224;
+     if (S->start>=S->end || S->end<=4 || S->start>156) return 0;
+-    S->along=shore_multiply16(S->nx,S->cs)+shore_multiply16(S->ny,S->sn);
+-    S->across=shore_multiply16(S->ny,S->cs)-shore_multiply16(S->nx,S->sn);
++    S->along=source_multiply16(S->nx,S->cs)+source_multiply16(S->ny,S->sn);
++    S->across=source_multiply16(S->ny,S->cs)-source_multiply16(S->nx,S->sn);
+     return 1;
+ }
+ static uint8_t paint_segment(void) {

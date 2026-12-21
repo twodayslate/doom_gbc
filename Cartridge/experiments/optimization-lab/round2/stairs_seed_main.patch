@@ -1,0 +1,49 @@
+--- build/optimization-lab/round2/stairs/baseline/source_bsp.c	2026-12-06 01:07:20
++++ experiments/optimization-lab/round2/stairs_seed_main.c	2026-12-06 01:32:51
+@@ -45,6 +45,17 @@
+ #define VALID ((uint8_t *)0xa100u)
+ #define VERTICES ((ProjectedVertex *)0xa2d4u)
+ typedef char SourceStateFit[(sizeof(SourceState)<=1024u)?1:-1];
++/* Shared SRAM ABI of the separately banked seeder. Keep these beside the
++   state definition so a later layout edit fails compilation. */
++typedef char SourceSeedNodeOffset[(offsetof(SourceState,node)==0u)?1:-1];
++typedef char SourceSeedLeafOffset[(offsetof(SourceState,leaf)==0x1cu)?1:-1];
++typedef char SourceSeedOwnerOffset[(offsetof(SourceState,owner)==0x9eu)?1:-1];
++typedef char SourceSeedCosOffset[(offsetof(SourceState,cs)==0xb2u)?1:-1];
++typedef char SourceSeedSinOffset[(offsetof(SourceState,sn)==0xb4u)?1:-1];
++typedef char SourceSeedRayXOffset[(offsetof(SourceState,dx)==0xb6u)?1:-1];
++typedef char SourceSeedRayYOffset[(offsetof(SourceState,dy)==0xb8u)?1:-1];
++typedef char SourceSeedTieOffset[(offsetof(SourceState,nx)==0xbau)?1:-1];
++typedef char SourceSeedCountOffset[(offsetof(SourceState,owner_count)==0xdfu)?1:-1];
+ typedef char SourceVertexSize[(sizeof(ProjectedVertex)==14u)?1:-1];
+ typedef char SourceVertexPoolFit[(0xa2d4u+14u*SOURCE_BSP_VERTEX_COUNT<=0xbe00u)?1:-1];
+ static const Rom source=SOURCE_BSP_ROM;
+@@ -293,6 +304,7 @@
+     G.footing_block=65535u;
+     SWITCH_RAM(0);
+ }
++uint8_t lab_seed_owners(void) BANKED;
+ uint8_t render_source_bsp(void) BANKED {
+     if (G.mission) { SWITCH_RAM(0);return 0; }
+     SWITCH_RAM(1);
+@@ -302,19 +314,8 @@
+     memset(CANVAS,0,560u);
+     memset(S->bottom,28u,20u);
+     S->cs=source_sin[(uint8_t)(G.yaw+64u)];S->sn=source_sin[G.yaw];
+-    /* Locate the original leaf independently of the importer's canonical
+-       grid-sector aliases; source seg ownership uses original live IDs. */
++    if (!lab_seed_owners()) { release_workspace();return 0; }
+     S->child=SOURCE_BSP_ROOT;
+-    uint8_t guard=0;
+-    while (!(S->child&SOURCE_BSP_CHILD_LEAF)) {
+-        if (++guard>32u || S->child>=SOURCE_BSP_NODE_COUNT) { release_workspace();return 0; }
+-        copy_rom(&source,SOURCE_BSP_NODES_OFFSET+S->child*SOURCE_BSP_NODE_BYTES,NODE,SOURCE_BSP_NODE_BYTES);
+-        S->child=NODE->children[source_side()];
+-    }
+-    copy_rom(&source,SOURCE_BSP_LEAVES_OFFSET+(S->child&32767u)*4u,LEAF,4u);
+-    memset(S->owner,LEAF->sector,20u);
+-    S->owner_count[LEAF->sector]=20u;
+-    S->child=SOURCE_BSP_ROOT;
+     for (;;) {
+         while (!(S->child&SOURCE_BSP_CHILD_LEAF)) {
+             if (S->child>=SOURCE_BSP_NODE_COUNT || S->stack_count>=32u) { release_workspace();return 0; }

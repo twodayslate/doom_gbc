@@ -1,0 +1,51 @@
+# DOOM GBC
+
+A Game Boy Color project for the nine maps of Episode One. The [Phobos engine](Cartridge/plugins/phobos/engine) uses GBDK C and SM83 assembly inside a GB Studio project. Fast Play is the default renderer.
+
+## Build from source
+
+Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
+
+From the repository root, set `WAD` to the local file path and generate the cartridge data.
+
+```sh
+cd Cartridge
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install numpy pillow
+WAD=/path/to/DOOM1.WAD
+python tools/import_episode.py "$WAD"
+python tools/close_poses.py "$WAD" --engine plugins/phobos/engine
+```
+
+Open [project.gbsproj](Cartridge/project.gbsproj) in GB Studio and export a ROM, or use the GB Studio CLI from the same directory.
+
+```sh
+mkdir -p build
+gb-studio-cli make:rom project.gbsproj build/doom.gbc
+```
+
+The target is an 8 MiB Game Boy Color cartridge with an MBC5 mapper. The IWAD, generated game banks, ROMs, browser exports, recordings and saves stay local. The [license notice](Cartridge/LICENSE) covers the GB Studio starter material. Original game data belongs to its respective owners.
+
+## Controls
+
+| Button | Action |
+| --- | --- |
+| D-pad | Move forward and backward, turn left and right |
+| A | Fire |
+| B | Interact with doors and switches |
+| Select | Cycle weapons |
+| Start | Start the game or toggle the map during play |
+
+## Check the build
+
+The [tests](Cartridge/tests) include emulator checks for movement, combat, visibility and scrolling. For the visibility test, export matching debug symbols alongside the ROM.
+
+```sh
+python -m pip install pyboy
+python tests/test_ledge_visibility.py --rom build/doom.gbc --wad "$WAD" --symbols build/doom.gbc.debug/symbols.noi
+```
+
+In v84, Fast Play keeps raised enemies inside the active map grid during the approach to the zigzag walkway. The imp was visible on all 348 sampled LCD refreshes across six short approaches in PyBoy. The 45 movement and combat runs averaged 15.38 visible updates per second. Hardware timing remains unverified.
+
+The [development log](Cartridge/README.md), [episode audit](Cartridge/EPISODE_PARITY.md) and [experiments](Cartridge/experiments) document earlier builds. Historical comparisons and some test scripts refer to local captures, test fixtures and previous ROMs outside the source checkout.

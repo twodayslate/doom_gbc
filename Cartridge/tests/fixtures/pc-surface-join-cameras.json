@@ -1,0 +1,4225 @@
+{
+  "selection": "Original-PC confirmed lower-face visibility from legal original-WAD low-side cameras. Geometry expectations are not derived from the native renderer.",
+  "wad_sha256": "1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771",
+  "pc_renderer_sha256": "495fb503af47d10f442cf163a6c803b18973277e9dea3c5c66caa7fd776328f5",
+  "sources": [
+    "/tmp/visible-joins-accepted.json",
+    "/tmp/visible-owner-joins-accepted.json",
+    "/tmp/visible-owner-faces-accepted.json"
+  ],
+  "cases": [
+    {
+      "case": [
+        1,
+        316,
+        -3301,
+        136,
+        [
+          91,
+          95
+        ],
+        "E1M1 sector35 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 35,
+      "canonical_owner": 35
+    },
+    {
+      "case": [
+        1,
+        316,
+        -3163,
+        120,
+        [
+          91,
+          92
+        ],
+        "E1M1 sector35 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 35,
+      "canonical_owner": 35
+    },
+    {
+      "case": [
+        1,
+        305,
+        -3191,
+        112,
+        [
+          91,
+          95
+        ],
+        "E1M1 sector35 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 35,
+      "canonical_owner": 35
+    },
+    {
+      "case": [
+        1,
+        305,
+        -3273,
+        144,
+        [
+          91,
+          92
+        ],
+        "E1M1 sector35 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 35,
+      "canonical_owner": 35
+    },
+    {
+      "case": [
+        1,
+        264,
+        -3064,
+        96,
+        [
+          91,
+          92
+        ],
+        "E1M1 sector35 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 35,
+      "canonical_owner": 35
+    },
+    {
+      "case": [
+        1,
+        264,
+        -3400,
+        160,
+        [
+          91,
+          95
+        ],
+        "E1M1 sector35 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 35,
+      "canonical_owner": 35
+    },
+    {
+      "case": [
+        1,
+        1684,
+        -3167,
+        184,
+        [
+          164,
+          165
+        ],
+        "E1M1 sector5 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 5
+    },
+    {
+      "case": [
+        1,
+        1843,
+        -3184,
+        216,
+        [
+          165,
+          166
+        ],
+        "E1M1 sector5 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 5
+    },
+    {
+      "case": [
+        1,
+        -309,
+        -3180,
+        24,
+        [
+          357,
+          358
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -139,
+        -3284,
+        152,
+        [
+          353,
+          354
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -172,
+        -3147,
+        88,
+        [
+          355,
+          356
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -276,
+        -3317,
+        216,
+        [
+          352,
+          359
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -228,
+        -3327,
+        184,
+        [
+          352,
+          359
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -319,
+        -3228,
+        248,
+        [
+          357,
+          358
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        1896,
+        -3168,
+        192,
+        [
+          165,
+          166
+        ],
+        "E1M1 sector5 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 5
+    },
+    {
+      "case": [
+        1,
+        1672,
+        -3248,
+        192,
+        [
+          164,
+          165
+        ],
+        "E1M1 sector5 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 5
+    },
+    {
+      "case": [
+        1,
+        1896,
+        -3248,
+        192,
+        [
+          165,
+          166
+        ],
+        "E1M1 sector5 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 5
+    },
+    {
+      "case": [
+        1,
+        1727,
+        -3237,
+        176,
+        [
+          164,
+          165
+        ],
+        "E1M1 sector5 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 5
+    },
+    {
+      "case": [
+        1,
+        -276,
+        -3147,
+        40,
+        [
+          356,
+          357
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -172,
+        -3317,
+        168,
+        [
+          352,
+          353
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -139,
+        -3180,
+        104,
+        [
+          354,
+          355
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -309,
+        -3284,
+        232,
+        [
+          358,
+          359
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -72,
+        -3328,
+        152,
+        [
+          353,
+          354
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -228,
+        -3137,
+        72,
+        [
+          356,
+          357
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -319,
+        -3236,
+        8,
+        [
+          358,
+          359
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -220,
+        -3137,
+        56,
+        [
+          355,
+          356
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -72,
+        -3136,
+        104,
+        [
+          354,
+          355
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -220,
+        -3327,
+        200,
+        [
+          352,
+          353
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -96,
+        -3248,
+        128,
+        [
+          353,
+          354
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        1,
+        -96,
+        -3216,
+        128,
+        [
+          354,
+          355
+        ],
+        "E1M1 sector32 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 32
+    },
+    {
+      "case": [
+        2,
+        187,
+        328,
+        144,
+        [
+          391,
+          392
+        ],
+        "E1M2 sector111 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 111,
+      "canonical_owner": 111
+    },
+    {
+      "case": [
+        2,
+        187,
+        440,
+        112,
+        [
+          394,
+          395
+        ],
+        "E1M2 sector111 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 111,
+      "canonical_owner": 111
+    },
+    {
+      "case": [
+        2,
+        2299,
+        -201,
+        16,
+        [
+          508,
+          647
+        ],
+        "E1M2 sector3 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 3
+    },
+    {
+      "case": [
+        2,
+        -1541,
+        1113,
+        48,
+        [
+          916,
+          917
+        ],
+        "E1M2 sector142 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 142
+    },
+    {
+      "case": [
+        2,
+        -1664,
+        808,
+        216,
+        [
+          909,
+          910
+        ],
+        "E1M2 sector142 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 142
+    },
+    {
+      "case": [
+        2,
+        -2108,
+        917,
+        88,
+        [
+          642,
+          643
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2052,
+        907,
+        216,
+        [
+          638,
+          639
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -1612,
+        787,
+        200,
+        [
+          909,
+          910
+        ],
+        "E1M2 sector142 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 142
+    },
+    {
+      "case": [
+        2,
+        -1492,
+        1087,
+        72,
+        [
+          916,
+          917
+        ],
+        "E1M2 sector142 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 142
+    },
+    {
+      "case": [
+        2,
+        2299,
+        1177,
+        240,
+        [
+          507,
+          508
+        ],
+        "E1M2 sector3 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 3
+    },
+    {
+      "case": [
+        2,
+        -1608,
+        869,
+        208,
+        [
+          909,
+          910
+        ],
+        "E1M2 sector142 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 142
+    },
+    {
+      "case": [
+        2,
+        -2080,
+        960,
+        128,
+        [
+          643,
+          644
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2112,
+        928,
+        192,
+        [
+          637,
+          644
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2048,
+        928,
+        192,
+        [
+          637,
+          638
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2080,
+        864,
+        128,
+        [
+          642,
+          643
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2093,
+        947,
+        224,
+        [
+          637,
+          638
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2067,
+        947,
+        160,
+        [
+          637,
+          644
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2052,
+        917,
+        40,
+        [
+          639,
+          640
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2108,
+        907,
+        168,
+        [
+          643,
+          644
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        2288,
+        1232,
+        0,
+        [
+          507,
+          508
+        ],
+        "E1M2 sector3 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 3
+    },
+    {
+      "case": [
+        2,
+        2288,
+        -256,
+        0,
+        [
+          508,
+          647
+        ],
+        "E1M2 sector3 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 3
+    },
+    {
+      "case": [
+        2,
+        2240,
+        -256,
+        0,
+        [
+          508,
+          647
+        ],
+        "E1M2 sector3 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 3
+    },
+    {
+      "case": [
+        2,
+        2240,
+        1232,
+        0,
+        [
+          507,
+          508
+        ],
+        "E1M2 sector3 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 3
+    },
+    {
+      "case": [
+        2,
+        -1436,
+        1092,
+        96,
+        [
+          916,
+          917
+        ],
+        "E1M2 sector142 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 142
+    },
+    {
+      "case": [
+        2,
+        -2080,
+        960,
+        0,
+        [
+          638,
+          639
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2080,
+        864,
+        0,
+        [
+          639,
+          640
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2048,
+        896,
+        64,
+        [
+          640,
+          641
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2112,
+        896,
+        64,
+        [
+          641,
+          642
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2067,
+        877,
+        96,
+        [
+          641,
+          642
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        2,
+        -2093,
+        877,
+        32,
+        [
+          640,
+          641
+        ],
+        "E1M2 sector169 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 169
+    },
+    {
+      "case": [
+        3,
+        -868,
+        -2129,
+        56,
+        [
+          486,
+          487
+        ],
+        "E1M3 sector56 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 56
+    },
+    {
+      "case": [
+        3,
+        -3223,
+        -1012,
+        248,
+        [
+          283,
+          284
+        ],
+        "E1M3 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        3,
+        -3301,
+        -868,
+        8,
+        [
+          282,
+          283
+        ],
+        "E1M3 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        3,
+        -919,
+        -399,
+        80,
+        [
+          680,
+          681
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1143,
+        -687,
+        80,
+        [
+          711,
+          712
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1065,
+        -849,
+        208,
+        [
+          714,
+          715
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -3249,
+        -933,
+        240,
+        [
+          282,
+          283
+        ],
+        "E1M3 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        3,
+        -1117,
+        -832,
+        168,
+        [
+          713,
+          714
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -727,
+        -527,
+        80,
+        [
+          678,
+          679
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1481,
+        -1009,
+        208,
+        [
+          671,
+          672
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -819,
+        -2103,
+        80,
+        [
+          486,
+          487
+        ],
+        "E1M3 sector56 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 56
+    },
+    {
+      "case": [
+        3,
+        -3223,
+        -884,
+        8,
+        [
+          282,
+          283
+        ],
+        "E1M3 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        3,
+        -3301,
+        -1028,
+        248,
+        [
+          283,
+          284
+        ],
+        "E1M3 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        3,
+        -1289,
+        -399,
+        48,
+        [
+          681,
+          682
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1187,
+        -860,
+        184,
+        [
+          713,
+          714
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1065,
+        -687,
+        48,
+        [
+          710,
+          711
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -3249,
+        -963,
+        16,
+        [
+          283,
+          284
+        ],
+        "E1M3 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        3,
+        -1481,
+        -527,
+        48,
+        [
+          683,
+          684
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -727,
+        -1009,
+        176,
+        [
+          676,
+          677
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1128,
+        -808,
+        224,
+        [
+          714,
+          715
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1077,
+        -2176,
+        144,
+        [
+          482,
+          483
+        ],
+        "E1M3 sector56 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 56
+    },
+    {
+      "case": [
+        3,
+        -1408,
+        -1024,
+        192,
+        [
+          671,
+          672
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -856,
+        -2048,
+        64,
+        [
+          486,
+          487
+        ],
+        "E1M3 sector56 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 56
+    },
+    {
+      "case": [
+        3,
+        -1216,
+        -672,
+        64,
+        [
+          711,
+          712
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -992,
+        -672,
+        64,
+        [
+          710,
+          711
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1080,
+        -728,
+        96,
+        [
+          711,
+          712
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1128,
+        -728,
+        32,
+        [
+          710,
+          711
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -1216,
+        -384,
+        64,
+        [
+          681,
+          682
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        3,
+        -800,
+        -512,
+        64,
+        [
+          678,
+          679
+        ],
+        "E1M3 sector47 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 47
+    },
+    {
+      "case": [
+        4,
+        -492,
+        87,
+        56,
+        [
+          616,
+          618
+        ],
+        "E1M4 sector22 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 22
+    },
+    {
+      "case": [
+        4,
+        -800,
+        -171,
+        24,
+        [
+          617,
+          619
+        ],
+        "E1M4 sector22 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 22
+    },
+    {
+      "case": [
+        4,
+        -800,
+        -277,
+        232,
+        [
+          617,
+          619
+        ],
+        "E1M4 sector22 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 22
+    },
+    {
+      "case": [
+        4,
+        -784,
+        -224,
+        0,
+        [
+          617,
+          619
+        ],
+        "E1M4 sector22 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 22
+    },
+    {
+      "case": [
+        4,
+        -480,
+        168,
+        64,
+        [
+          616,
+          618
+        ],
+        "E1M4 sector22 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 22
+    },
+    {
+      "case": [
+        4,
+        -480,
+        216,
+        64,
+        [
+          616,
+          618
+        ],
+        "E1M4 sector22 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 22
+    },
+    {
+      "case": [
+        5,
+        -1729,
+        588,
+        120,
+        [
+          584,
+          585
+        ],
+        "E1M5 sector11 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 11
+    },
+    {
+      "case": [
+        5,
+        -1659,
+        1033,
+        144,
+        [
+          181,
+          601
+        ],
+        "E1M5 sector34 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 34
+    },
+    {
+      "case": [
+        5,
+        -647,
+        1565,
+        112,
+        [
+          802,
+          803
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -877,
+        1368,
+        216,
+        [
+          805,
+          806
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -1729,
+        1076,
+        136,
+        [
+          181,
+          601
+        ],
+        "E1M5 sector34 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 34
+    },
+    {
+      "case": [
+        5,
+        -1648,
+        1088,
+        128,
+        [
+          181,
+          601
+        ],
+        "E1M5 sector34 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 34
+    },
+    {
+      "case": [
+        5,
+        -1659,
+        631,
+        112,
+        [
+          584,
+          585
+        ],
+        "E1M5 sector11 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 11
+    },
+    {
+      "case": [
+        5,
+        -953,
+        1565,
+        16,
+        [
+          798,
+          799
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -723,
+        1368,
+        168,
+        [
+          806,
+          807
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -932,
+        1412,
+        224,
+        [
+          799,
+          800
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -668,
+        1412,
+        160,
+        [
+          801,
+          802
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -926,
+        1346,
+        224,
+        [
+          805,
+          806
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -674,
+        1346,
+        160,
+        [
+          806,
+          807
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -776,
+        1352,
+        192,
+        [
+          806,
+          807
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -824,
+        1352,
+        192,
+        [
+          805,
+          806
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -634,
+        1378,
+        160,
+        [
+          801,
+          802
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -1724,
+        644,
+        96,
+        [
+          584,
+          585
+        ],
+        "E1M5 sector11 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 11
+    },
+    {
+      "case": [
+        5,
+        -984,
+        1608,
+        24,
+        [
+          798,
+          799
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -616,
+        1608,
+        104,
+        [
+          802,
+          803
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -1005,
+        1556,
+        8,
+        [
+          798,
+          799
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -966,
+        1378,
+        224,
+        [
+          799,
+          800
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -595,
+        1556,
+        120,
+        [
+          802,
+          803
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -603,
+        1425,
+        144,
+        [
+          801,
+          802
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -997,
+        1425,
+        240,
+        [
+          799,
+          800
+        ],
+        "E1M5 sector55 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 55
+    },
+    {
+      "case": [
+        5,
+        -1952,
+        1096,
+        0,
+        [
+          602,
+          603
+        ],
+        "E1M5 sector34 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 34
+    },
+    {
+      "case": [
+        5,
+        -1928,
+        488,
+        232,
+        [
+          590,
+          591
+        ],
+        "E1M5 sector11 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 11
+    },
+    {
+      "case": [
+        5,
+        -1867,
+        1120,
+        16,
+        [
+          602,
+          603
+        ],
+        "E1M5 sector34 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 34
+    },
+    {
+      "case": [
+        5,
+        -1871,
+        556,
+        248,
+        [
+          590,
+          591
+        ],
+        "E1M5 sector11 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 11
+    },
+    {
+      "case": [
+        5,
+        -1941,
+        1151,
+        16,
+        [
+          602,
+          603
+        ],
+        "E1M5 sector34 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 34
+    },
+    {
+      "case": [
+        5,
+        -1949,
+        540,
+        248,
+        [
+          590,
+          591
+        ],
+        "E1M5 sector11 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 11
+    },
+    {
+      "case": [
+        6,
+        -129,
+        1356,
+        120,
+        [
+          686,
+          687
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        144,
+        -984,
+        216,
+        [
+          171,
+          217
+        ],
+        "E1M6 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        6,
+        -156,
+        1397,
+        88,
+        [
+          686,
+          687
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        -728,
+        -645,
+        48,
+        [
+          176,
+          222
+        ],
+        "E1M6 sector120 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 120
+    },
+    {
+      "case": [
+        6,
+        375,
+        -571,
+        80,
+        [
+          172,
+          218
+        ],
+        "E1M6 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        6,
+        245,
+        1180,
+        152,
+        [
+          679,
+          680
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        -1677,
+        -1636,
+        8,
+        [
+          108,
+          109
+        ],
+        "E1M6 sector179 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 179
+    },
+    {
+      "case": [
+        6,
+        357,
+        -516,
+        72,
+        [
+          172,
+          218
+        ],
+        "E1M6 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        6,
+        -1500,
+        -1869,
+        200,
+        [
+          107,
+          111
+        ],
+        "E1M6 sector179 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 179
+    },
+    {
+      "case": [
+        6,
+        1,
+        1356,
+        8,
+        [
+          683,
+          684
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        -452,
+        -1005,
+        184,
+        [
+          177,
+          221
+        ],
+        "E1M6 sector120 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 120
+    },
+    {
+      "case": [
+        6,
+        156,
+        -932,
+        224,
+        [
+          171,
+          217
+        ],
+        "E1M6 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        6,
+        205,
+        -958,
+        200,
+        [
+          171,
+          217
+        ],
+        "E1M6 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        6,
+        -480,
+        -960,
+        192,
+        [
+          177,
+          221
+        ],
+        "E1M6 sector120 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 120
+    },
+    {
+      "case": [
+        6,
+        -427,
+        -944,
+        168,
+        [
+          177,
+          221
+        ],
+        "E1M6 sector120 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 120
+    },
+    {
+      "case": [
+        6,
+        344,
+        -645,
+        80,
+        [
+          172,
+          218
+        ],
+        "E1M6 sector154 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 154
+    },
+    {
+      "case": [
+        6,
+        28,
+        1397,
+        40,
+        [
+          683,
+          684
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        -373,
+        1180,
+        232,
+        [
+          681,
+          682
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        1972,
+        -3,
+        56,
+        [
+          282,
+          283
+        ],
+        "E1M6 sector244 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 244
+    },
+    {
+      "case": [
+        6,
+        -759,
+        -571,
+        48,
+        [
+          176,
+          222
+        ],
+        "E1M6 sector120 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 120
+    },
+    {
+      "case": [
+        6,
+        -1444,
+        -1869,
+        184,
+        [
+          107,
+          111
+        ],
+        "E1M6 sector179 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 179
+    },
+    {
+      "case": [
+        6,
+        1947,
+        -64,
+        40,
+        [
+          282,
+          283
+        ],
+        "E1M6 sector244 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 244
+    },
+    {
+      "case": [
+        6,
+        -1677,
+        -1692,
+        248,
+        [
+          108,
+          109
+        ],
+        "E1M6 sector179 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 179
+    },
+    {
+      "case": [
+        6,
+        0,
+        1376,
+        64,
+        [
+          684,
+          685
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        -128,
+        1376,
+        64,
+        [
+          685,
+          686
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        2000,
+        -80,
+        64,
+        [
+          282,
+          283
+        ],
+        "E1M6 sector244 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 244
+    },
+    {
+      "case": [
+        6,
+        1904,
+        -80,
+        64,
+        [
+          276,
+          283
+        ],
+        "E1M6 sector244 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 244
+    },
+    {
+      "case": [
+        6,
+        -83,
+        1357,
+        96,
+        [
+          685,
+          686
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        -45,
+        1357,
+        32,
+        [
+          684,
+          685
+        ],
+        "E1M6 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        6,
+        1904,
+        0,
+        64,
+        [
+          276,
+          283
+        ],
+        "E1M6 sector244 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 244
+    },
+    {
+      "case": [
+        7,
+        -924,
+        447,
+        56,
+        [
+          885,
+          886
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        -820,
+        177,
+        184,
+        [
+          881,
+          882
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        -779,
+        204,
+        152,
+        [
+          881,
+          882
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        -967,
+        235,
+        208,
+        [
+          887,
+          888
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        -901,
+        292,
+        24,
+        [
+          889,
+          892
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        -968,
+        336,
+        24,
+        [
+          889,
+          892
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        -885,
+        345,
+        48,
+        [
+          889,
+          892
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        1075,
+        -704,
+        216,
+        [
+          427,
+          428
+        ],
+        "E1M7 sector28 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 28
+    },
+    {
+      "case": [
+        7,
+        1073,
+        -757,
+        208,
+        [
+          427,
+          428
+        ],
+        "E1M7 sector28 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 28
+    },
+    {
+      "case": [
+        7,
+        -924,
+        305,
+        200,
+        [
+          887,
+          888
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        -967,
+        517,
+        48,
+        [
+          885,
+          886
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        -736,
+        240,
+        128,
+        [
+          881,
+          882
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        -876,
+        315,
+        168,
+        [
+          887,
+          888
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        1075,
+        -320,
+        40,
+        [
+          426,
+          427
+        ],
+        "E1M7 sector28 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 28
+    },
+    {
+      "case": [
+        7,
+        1026,
+        -726,
+        224,
+        [
+          427,
+          428
+        ],
+        "E1M7 sector28 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 28
+    },
+    {
+      "case": [
+        7,
+        1039,
+        -363,
+        16,
+        [
+          426,
+          427
+        ],
+        "E1M7 sector28 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 28
+    },
+    {
+      "case": [
+        7,
+        -912,
+        528,
+        64,
+        [
+          885,
+          886
+        ],
+        "E1M7 sector76 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 76
+    },
+    {
+      "case": [
+        7,
+        987,
+        -372,
+        8,
+        [
+          426,
+          427
+        ],
+        "E1M7 sector28 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 28
+    },
+    {
+      "case": [
+        8,
+        459,
+        -220,
+        24,
+        [
+          17,
+          18
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        373,
+        -228,
+        152,
+        [
+          13,
+          14
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        420,
+        -267,
+        88,
+        [
+          19,
+          20
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        412,
+        -181,
+        216,
+        [
+          15,
+          16
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        372,
+        -257,
+        56,
+        [
+          19,
+          20
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        383,
+        -180,
+        120,
+        [
+          13,
+          14
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        460,
+        -191,
+        184,
+        [
+          15,
+          16
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        449,
+        -268,
+        248,
+        [
+          17,
+          18
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        357,
+        -281,
+        176,
+        [
+          13,
+          14
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        359,
+        -165,
+        240,
+        [
+          15,
+          16
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        475,
+        -167,
+        48,
+        [
+          17,
+          18
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        473,
+        -283,
+        112,
+        [
+          19,
+          20
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        412,
+        -267,
+        40,
+        [
+          18,
+          19
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        373,
+        -220,
+        104,
+        [
+          13,
+          20
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        420,
+        -181,
+        168,
+        [
+          14,
+          15
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        459,
+        -228,
+        232,
+        [
+          16,
+          17
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        372,
+        -191,
+        200,
+        [
+          14,
+          15
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        449,
+        -180,
+        8,
+        [
+          16,
+          17
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        460,
+        -257,
+        72,
+        [
+          18,
+          19
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        383,
+        -268,
+        136,
+        [
+          13,
+          20
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        475,
+        -281,
+        208,
+        [
+          16,
+          17
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        359,
+        -283,
+        16,
+        [
+          18,
+          19
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        357,
+        -167,
+        80,
+        [
+          13,
+          20
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        473,
+        -165,
+        144,
+        [
+          14,
+          15
+        ],
+        "E1M8 sector1 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 1
+    },
+    {
+      "case": [
+        8,
+        699,
+        2664,
+        144,
+        [
+          225,
+          226
+        ],
+        "E1M8 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        8,
+        133,
+        2664,
+        240,
+        [
+          201,
+          225
+        ],
+        "E1M8 sector41 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 41
+    },
+    {
+      "case": [
+        9,
+        -389,
+        1209,
+        48,
+        [
+          472,
+          473
+        ],
+        "E1M9 sector39 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 39
+    },
+    {
+      "case": [
+        9,
+        -432,
+        1173,
+        24,
+        [
+          472,
+          473
+        ],
+        "E1M9 sector39 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 39
+    },
+    {
+      "case": [
+        9,
+        -365,
+        1122,
+        184,
+        [
+          491,
+          492
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -286,
+        1021,
+        248,
+        [
+          483,
+          484
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -387,
+        1054,
+        56,
+        [
+          486,
+          487
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -315,
+        1040,
+        88,
+        [
+          486,
+          487
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -315,
+        985,
+        144,
+        [
+          488,
+          489
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -281,
+        1123,
+        240,
+        [
+          481,
+          482
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -354,
+        1179,
+        120,
+        [
+          490,
+          491
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -217,
+        1093,
+        80,
+        [
+          485,
+          486
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -245,
+        1080,
+        216,
+        [
+          481,
+          482
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -251,
+        1209,
+        80,
+        [
+          470,
+          471
+        ],
+        "E1M9 sector39 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 39
+    },
+    {
+      "case": [
+        9,
+        -208,
+        1173,
+        104,
+        [
+          470,
+          471
+        ],
+        "E1M9 sector39 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 39
+    },
+    {
+      "case": [
+        9,
+        -275,
+        1122,
+        200,
+        [
+          480,
+          481
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -354,
+        1021,
+        136,
+        [
+          488,
+          489
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -253,
+        1054,
+        72,
+        [
+          485,
+          486
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -325,
+        1040,
+        40,
+        [
+          485,
+          486
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -421,
+        1127,
+        208,
+        [
+          491,
+          492
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -325,
+        985,
+        240,
+        [
+          483,
+          484
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -359,
+        1123,
+        144,
+        [
+          490,
+          491
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -286,
+        1179,
+        8,
+        [
+          481,
+          482
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -423,
+        1093,
+        48,
+        [
+          486,
+          487
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -395,
+        1080,
+        168,
+        [
+          490,
+          491
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -219,
+        1127,
+        176,
+        [
+          480,
+          481
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -345,
+        1179,
+        240,
+        [
+          480,
+          481
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -295,
+        1179,
+        144,
+        [
+          491,
+          492
+        ],
+        "E1M9 sector38 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 38
+    },
+    {
+      "case": [
+        9,
+        -333,
+        1214,
+        72,
+        [
+          472,
+          473
+        ],
+        "E1M9 sector39 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 39
+    },
+    {
+      "case": [
+        9,
+        -307,
+        1214,
+        56,
+        [
+          470,
+          471
+        ],
+        "E1M9 sector39 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 39
+    },
+    {
+      "case": [
+        5,
+        -1973,
+        620,
+        232,
+        [
+          625,
+          626
+        ],
+        "E1M5 sector2 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 2,
+      "canonical_owner": 2
+    },
+    {
+      "case": [
+        5,
+        -1811,
+        611,
+        160,
+        [
+          624,
+          626
+        ],
+        "E1M5 sector2 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 2,
+      "canonical_owner": 2
+    },
+    {
+      "case": [
+        5,
+        -2040,
+        576,
+        232,
+        [
+          625,
+          626
+        ],
+        "E1M5 sector2 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 2,
+      "canonical_owner": 2
+    },
+    {
+      "case": [
+        5,
+        -2080,
+        549,
+        232,
+        [
+          625,
+          626
+        ],
+        "E1M5 sector2 visible join"
+      ],
+      "kind": "joined rises",
+      "original_high_sector": 2,
+      "canonical_owner": 2
+    },
+    {
+      "case": [
+        7,
+        368,
+        -248,
+        40,
+        [
+          7,
+          20
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        -16,
+        -248,
+        40,
+        [
+          8,
+          11
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        16,
+        -504,
+        168,
+        [
+          15,
+          19
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        400,
+        -504,
+        168,
+        [
+          16,
+          17
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        328,
+        -288,
+        24,
+        [
+          7,
+          20
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        400,
+        -248,
+        88,
+        [
+          7,
+          12
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        -56,
+        -288,
+        24,
+        [
+          8,
+          11
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        16,
+        -248,
+        88,
+        [
+          8,
+          19
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        56,
+        -464,
+        152,
+        [
+          15,
+          19
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        77,
+        -412,
+        136,
+        [
+          15,
+          19
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        -16,
+        -504,
+        216,
+        [
+          15,
+          18
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        440,
+        -464,
+        152,
+        [
+          16,
+          17
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        461,
+        -412,
+        136,
+        [
+          16,
+          17
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        368,
+        -504,
+        216,
+        [
+          16,
+          20
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        440,
+        -288,
+        104,
+        [
+          7,
+          12
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        56,
+        -288,
+        104,
+        [
+          8,
+          19
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        -77,
+        -412,
+        248,
+        [
+          15,
+          18
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        -56,
+        -464,
+        232,
+        [
+          15,
+          18
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        307,
+        -412,
+        248,
+        [
+          16,
+          20
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        328,
+        -464,
+        232,
+        [
+          16,
+          20
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        307,
+        -340,
+        8,
+        [
+          7,
+          20
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        461,
+        -340,
+        120,
+        [
+          7,
+          12
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 46,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        -77,
+        -340,
+        8,
+        [
+          8,
+          11
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        7,
+        77,
+        -340,
+        120,
+        [
+          8,
+          19
+        ],
+        "E1M7 canonicalowner46 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 50,
+      "canonical_owner": 46
+    },
+    {
+      "case": [
+        9,
+        -63,
+        140,
+        8,
+        [
+          21,
+          25
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 90,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        -53,
+        208,
+        40,
+        [
+          21,
+          25
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 90,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        1472,
+        0,
+        128,
+        [
+          63,
+          60
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 57,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        628,
+        -703,
+        200,
+        [
+          102,
+          90
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 123,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        560,
+        -693,
+        232,
+        [
+          102,
+          90
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 123,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        -53,
+        48,
+        216,
+        [
+          21,
+          25
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 90,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        -37,
+        89,
+        48,
+        [
+          21,
+          31
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 90,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        -53,
+        36,
+        24,
+        [
+          21,
+          31
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 90,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        1463,
+        133,
+        80,
+        [
+          63,
+          60
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 57,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        1461,
+        80,
+        88,
+        [
+          63,
+          60
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 57,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        1445,
+        39,
+        176,
+        [
+          63,
+          54
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 57,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        720,
+        -693,
+        152,
+        [
+          102,
+          90
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 123,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        679,
+        -677,
+        240,
+        [
+          102,
+          89
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 123,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        732,
+        -693,
+        216,
+        [
+          102,
+          89
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 123,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        627,
+        796,
+        8,
+        [
+          133,
+          124
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 28,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        827,
+        792,
+        112,
+        [
+          133,
+          124
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 28,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        -28,
+        141,
+        56,
+        [
+          21,
+          31
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 90,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        1436,
+        -13,
+        184,
+        [
+          63,
+          54
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 57,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        1472,
+        128,
+        128,
+        [
+          63,
+          54
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 57,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        627,
+        -668,
+        248,
+        [
+          102,
+          89
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 123,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        781,
+        796,
+        120,
+        [
+          133,
+          122
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 28,
+      "canonical_owner": 28
+    },
+    {
+      "case": [
+        9,
+        581,
+        792,
+        16,
+        [
+          133,
+          122
+        ],
+        "E1M9 canonicalowner28 wall-ended rise"
+      ],
+      "kind": "wall-ended rise",
+      "original_high_sector": 28,
+      "canonical_owner": 28
+    }
+  ]
+}

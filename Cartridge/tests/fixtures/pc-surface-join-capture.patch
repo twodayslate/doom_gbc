@@ -1,0 +1,50 @@
+--- a/r_segs.c
++++ b/r_segs.c
+@@ -199,8 +199,8 @@
+ #include <string.h>
+ extern const char *audit_texture(int);
+ extern unsigned char floor_id[200][320];
+-static void audit_wall(int tex,int u) {
+-  unsigned char type=curline->linedef->dx==0 ? 4 : curline->linedef->dy==0 ? 5 : 6;
++static void audit_wall(int tex,int u,int lower) {
++  unsigned char type=lower ? 8 : curline->linedef->dx==0 ? 4 : curline->linedef->dy==0 ? 5 : 6;
+   for(int y=dc_yl;y<=dc_yh;y++) floor_id[y][dc_x]=type;
+ }
+ void R_RenderSegLoop (void)
+@@ -287,7 +287,7 @@
+ 	    dc_yl = yl;
+ 	    dc_yh = yh;
+ 	    dc_texturemid = rw_midtexturemid;
+-	    dc_source = R_GetColumn(midtexture,texturecolumn); audit_wall(midtexture,texturecolumn);
++	    dc_source = R_GetColumn(midtexture,texturecolumn); audit_wall(midtexture,texturecolumn,0);
+ 	    colfunc ();
+ 	    ceilingclip[rw_x] = viewheight;
+ 	    floorclip[rw_x] = -1;
+@@ -309,7 +309,7 @@
+ 		    dc_yl = yl;
+ 		    dc_yh = mid;
+ 		    dc_texturemid = rw_toptexturemid;
+-		    dc_source = R_GetColumn(toptexture,texturecolumn); audit_wall(toptexture,texturecolumn);
++		    dc_source = R_GetColumn(toptexture,texturecolumn); audit_wall(toptexture,texturecolumn,0);
+ 		    colfunc ();
+ 		    ceilingclip[rw_x] = mid;
+ 		}
+@@ -339,7 +339,7 @@
+ 		    dc_yh = yh;
+ 		    dc_texturemid = rw_bottomtexturemid;
+ 		    dc_source = R_GetColumn(bottomtexture,
+-					    texturecolumn); audit_wall(bottomtexture,texturecolumn);
++					    texturecolumn); audit_wall(bottomtexture,texturecolumn,1);
+ 		    colfunc ();
+ 		    floorclip[rw_x] = mid;
+ 		}
+--- a/r_things.c
++++ b/r_things.c
+@@ -742,6 +742,7 @@
+ //
+ void R_DrawPlayerSprites (void)
+ {
++    if (getenv("AUDIT_HIDE_WEAPON")) return;
+     int		i;
+     int		lightnum;
+     pspdef_t*	psp;

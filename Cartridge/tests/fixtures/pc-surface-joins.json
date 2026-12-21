@@ -1,0 +1,6931 @@
+{
+  "wad": "/private/tmp/doom-sprite-splicing/doom1.wad",
+  "wad_sha256": "1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771",
+  "pc_renderer": "/private/tmp/doom-surface-joins-reference/doomgeneric",
+  "pc_renderer_sha256": "495fb503af47d10f442cf163a6c803b18973277e9dea3c5c66caa7fd776328f5",
+  "capture_patch_sha256": "5c74fd05945f85607790e13f505059000935b8c895bc6a026febc61179380739",
+  "case_catalog_sha256": "25a67106aa240ff9f02a3086b5b2d6ea3e26ec161b82eef1fbcb0347b14ecb53",
+  "cases": [
+    {
+      "index": 0,
+      "mission": 1,
+      "camera": [
+        235,
+        -3248,
+        124
+      ],
+      "lines": [
+        91,
+        95
+      ],
+      "scene": "Hangar landing left turn",
+      "original_sector": 25,
+      "eye": 81,
+      "join": [
+        128,
+        -3264
+      ],
+      "projected_join_x": 75.97596024209409,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 1,
+      "mission": 1,
+      "camera": [
+        235,
+        -3248,
+        128
+      ],
+      "lines": [
+        91,
+        95
+      ],
+      "scene": "Hangar landing reported join",
+      "original_sector": 25,
+      "eye": 81,
+      "join": [
+        128,
+        -3264
+      ],
+      "projected_join_x": 68.0373831775701,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 2,
+      "mission": 1,
+      "camera": [
+        235,
+        -3248,
+        132
+      ],
+      "lines": [
+        91,
+        95
+      ],
+      "scene": "Hangar landing right turn",
+      "original_sector": 25,
+      "eye": 81,
+      "join": [
+        128,
+        -3264
+      ],
+      "projected_join_x": 59.86147705685326,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 3,
+      "mission": 1,
+      "camera": [
+        235,
+        -3232,
+        128
+      ],
+      "lines": [
+        91,
+        95
+      ],
+      "scene": "Hangar landing center",
+      "original_sector": 25,
+      "eye": 81,
+      "join": [
+        128,
+        -3264
+      ],
+      "projected_join_x": 56.0747663551402,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 4,
+      "mission": 1,
+      "camera": [
+        235,
+        -3216,
+        128
+      ],
+      "lines": [
+        91,
+        92
+      ],
+      "scene": "Hangar landing opposite corner",
+      "original_sector": 25,
+      "eye": 81,
+      "join": [
+        128,
+        -3200
+      ],
+      "projected_join_x": 91.96261682242992,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 5,
+      "mission": 1,
+      "camera": [
+        325,
+        -3232,
+        128
+      ],
+      "lines": [
+        91,
+        95
+      ],
+      "scene": "Hangar landing lower approach",
+      "original_sector": 24,
+      "eye": 33,
+      "join": [
+        128,
+        -3264
+      ],
+      "projected_join_x": 67.00507614213198,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 27,
+      "mission": 1,
+      "camera": [
+        316,
+        -3301,
+        136
+      ],
+      "lines": [
+        91,
+        95
+      ],
+      "scene": "E1M1 sector35 visible join",
+      "original_sector": 24,
+      "eye": 33,
+      "join": [
+        128,
+        -3264
+      ],
+      "projected_join_x": 79.83803212196868,
+      "selected_columns": 26,
+      "kind": "joined rises",
+      "canonical_owner": 35
+    },
+    {
+      "index": 28,
+      "mission": 1,
+      "camera": [
+        316,
+        -3163,
+        120
+      ],
+      "lines": [
+        91,
+        92
+      ],
+      "scene": "E1M1 sector35 visible join",
+      "original_sector": 24,
+      "eye": 33,
+      "join": [
+        128,
+        -3200
+      ],
+      "projected_join_x": 80.16196787803133,
+      "selected_columns": 26,
+      "kind": "joined rises",
+      "canonical_owner": 35
+    },
+    {
+      "index": 29,
+      "mission": 1,
+      "camera": [
+        305,
+        -3191,
+        112
+      ],
+      "lines": [
+        91,
+        95
+      ],
+      "scene": "E1M1 sector35 visible join",
+      "original_sector": 24,
+      "eye": 33,
+      "join": [
+        128,
+        -3264
+      ],
+      "projected_join_x": 80.1219085938827,
+      "selected_columns": 17,
+      "kind": "joined rises",
+      "canonical_owner": 35
+    },
+    {
+      "index": 30,
+      "mission": 1,
+      "camera": [
+        305,
+        -3273,
+        144
+      ],
+      "lines": [
+        91,
+        92
+      ],
+      "scene": "E1M1 sector35 visible join",
+      "original_sector": 24,
+      "eye": 33,
+      "join": [
+        128,
+        -3200
+      ],
+      "projected_join_x": 79.87809140611732,
+      "selected_columns": 16,
+      "kind": "joined rises",
+      "canonical_owner": 35
+    },
+    {
+      "index": 31,
+      "mission": 1,
+      "camera": [
+        264,
+        -3064,
+        96
+      ],
+      "lines": [
+        91,
+        92
+      ],
+      "scene": "E1M1 sector35 visible join",
+      "original_sector": 24,
+      "eye": 33,
+      "join": [
+        128,
+        -3200
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 13,
+      "kind": "joined rises",
+      "canonical_owner": 35
+    },
+    {
+      "index": 32,
+      "mission": 1,
+      "camera": [
+        264,
+        -3400,
+        160
+      ],
+      "lines": [
+        91,
+        95
+      ],
+      "scene": "E1M1 sector35 visible join",
+      "original_sector": 24,
+      "eye": 33,
+      "join": [
+        128,
+        -3264
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 12,
+      "kind": "joined rises",
+      "canonical_owner": 35
+    },
+    {
+      "index": 33,
+      "mission": 1,
+      "camera": [
+        1684,
+        -3167,
+        184
+      ],
+      "lines": [
+        164,
+        165
+      ],
+      "scene": "E1M1 sector5 visible join",
+      "original_sector": 13,
+      "eye": -39,
+      "join": [
+        1672,
+        -3104
+      ],
+      "projected_join_x": 80.65025716336864,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 34,
+      "mission": 1,
+      "camera": [
+        1843,
+        -3184,
+        216
+      ],
+      "lines": [
+        165,
+        166
+      ],
+      "scene": "E1M1 sector5 visible join",
+      "original_sector": 13,
+      "eye": -39,
+      "join": [
+        1896,
+        -3104
+      ],
+      "projected_join_x": 79.68510362461835,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 35,
+      "mission": 1,
+      "camera": [
+        -309,
+        -3180,
+        24
+      ],
+      "lines": [
+        357,
+        358
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -256,
+        -3216
+      ],
+      "projected_join_x": 80.60895362712404,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 36,
+      "mission": 1,
+      "camera": [
+        -139,
+        -3284,
+        152
+      ],
+      "lines": [
+        353,
+        354
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -192,
+        -3248
+      ],
+      "projected_join_x": 80.60895362712405,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 37,
+      "mission": 1,
+      "camera": [
+        -172,
+        -3147,
+        88
+      ],
+      "lines": [
+        355,
+        356
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -208,
+        -3200
+      ],
+      "projected_join_x": 80.60895362712405,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 38,
+      "mission": 1,
+      "camera": [
+        -276,
+        -3317,
+        216
+      ],
+      "lines": [
+        352,
+        359
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -240,
+        -3264
+      ],
+      "projected_join_x": 80.60895362712407,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 39,
+      "mission": 1,
+      "camera": [
+        -228,
+        -3327,
+        184
+      ],
+      "lines": [
+        352,
+        359
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -240,
+        -3264
+      ],
+      "projected_join_x": 80.65025716336864,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 40,
+      "mission": 1,
+      "camera": [
+        -319,
+        -3228,
+        248
+      ],
+      "lines": [
+        357,
+        358
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -256,
+        -3216
+      ],
+      "projected_join_x": 80.65025716336864,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 41,
+      "mission": 1,
+      "camera": [
+        1896,
+        -3168,
+        192
+      ],
+      "lines": [
+        165,
+        166
+      ],
+      "scene": "E1M1 sector5 visible join",
+      "original_sector": 13,
+      "eye": -39,
+      "join": [
+        1896,
+        -3104
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 42,
+      "mission": 1,
+      "camera": [
+        1672,
+        -3248,
+        192
+      ],
+      "lines": [
+        164,
+        165
+      ],
+      "scene": "E1M1 sector5 visible join",
+      "original_sector": 13,
+      "eye": -39,
+      "join": [
+        1672,
+        -3104
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 43,
+      "mission": 1,
+      "camera": [
+        1896,
+        -3248,
+        192
+      ],
+      "lines": [
+        165,
+        166
+      ],
+      "scene": "E1M1 sector5 visible join",
+      "original_sector": 13,
+      "eye": -39,
+      "join": [
+        1896,
+        -3104
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 44,
+      "mission": 1,
+      "camera": [
+        1727,
+        -3237,
+        176
+      ],
+      "lines": [
+        164,
+        165
+      ],
+      "scene": "E1M1 sector5 visible join",
+      "original_sector": 13,
+      "eye": -39,
+      "join": [
+        1672,
+        -3104
+      ],
+      "projected_join_x": 80.04642587362555,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 45,
+      "mission": 1,
+      "camera": [
+        -276,
+        -3147,
+        40
+      ],
+      "lines": [
+        356,
+        357
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -240,
+        -3200
+      ],
+      "projected_join_x": 79.39104637287598,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 46,
+      "mission": 1,
+      "camera": [
+        -172,
+        -3317,
+        168
+      ],
+      "lines": [
+        352,
+        353
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -208,
+        -3264
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 47,
+      "mission": 1,
+      "camera": [
+        -139,
+        -3180,
+        104
+      ],
+      "lines": [
+        354,
+        355
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -192,
+        -3216
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 48,
+      "mission": 1,
+      "camera": [
+        -309,
+        -3284,
+        232
+      ],
+      "lines": [
+        358,
+        359
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -256,
+        -3248
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 49,
+      "mission": 1,
+      "camera": [
+        -72,
+        -3328,
+        152
+      ],
+      "lines": [
+        353,
+        354
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -192,
+        -3248
+      ],
+      "projected_join_x": 79.91631844943831,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 50,
+      "mission": 1,
+      "camera": [
+        -228,
+        -3137,
+        72
+      ],
+      "lines": [
+        356,
+        357
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -240,
+        -3200
+      ],
+      "projected_join_x": 79.3497428366314,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 51,
+      "mission": 1,
+      "camera": [
+        -319,
+        -3236,
+        8
+      ],
+      "lines": [
+        358,
+        359
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -256,
+        -3248
+      ],
+      "projected_join_x": 79.3497428366314,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 52,
+      "mission": 1,
+      "camera": [
+        -220,
+        -3137,
+        56
+      ],
+      "lines": [
+        355,
+        356
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -208,
+        -3200
+      ],
+      "projected_join_x": 80.65025716336861,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 53,
+      "mission": 1,
+      "camera": [
+        -72,
+        -3136,
+        104
+      ],
+      "lines": [
+        354,
+        355
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -192,
+        -3216
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 24,
+      "kind": "joined rises"
+    },
+    {
+      "index": 54,
+      "mission": 1,
+      "camera": [
+        -220,
+        -3327,
+        200
+      ],
+      "lines": [
+        352,
+        353
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -208,
+        -3264
+      ],
+      "projected_join_x": 79.34974283663139,
+      "selected_columns": 24,
+      "kind": "joined rises"
+    },
+    {
+      "index": 55,
+      "mission": 1,
+      "camera": [
+        -96,
+        -3248,
+        128
+      ],
+      "lines": [
+        353,
+        354
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -192,
+        -3248
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 56,
+      "mission": 1,
+      "camera": [
+        -96,
+        -3216,
+        128
+      ],
+      "lines": [
+        354,
+        355
+      ],
+      "scene": "E1M1 sector32 visible join",
+      "original_sector": 29,
+      "eye": 145,
+      "join": [
+        -192,
+        -3216
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 23,
+      "kind": "joined rises"
+    },
+    {
+      "index": 8,
+      "mission": 2,
+      "camera": [
+        40,
+        -8,
+        192
+      ],
+      "lines": [
+        115,
+        116
+      ],
+      "scene": "Nuclear Plant shallow step",
+      "original_sector": 38,
+      "eye": 65,
+      "join": [
+        80,
+        72
+      ],
+      "projected_join_x": 120.00000000000003,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 21,
+      "mission": 2,
+      "camera": [
+        187,
+        328,
+        144
+      ],
+      "lines": [
+        391,
+        392
+      ],
+      "scene": "Nuclear Plant visible three-sector join",
+      "original_sector": 110,
+      "eye": 81,
+      "join": [
+        128,
+        352
+      ],
+      "projected_join_x": 79.49104378340098,
+      "selected_columns": 24,
+      "kind": "joined rises",
+      "canonical_owner": 111
+    },
+    {
+      "index": 57,
+      "mission": 2,
+      "camera": [
+        187,
+        440,
+        112
+      ],
+      "lines": [
+        394,
+        395
+      ],
+      "scene": "E1M2 sector111 visible join",
+      "original_sector": 110,
+      "eye": 81,
+      "join": [
+        128,
+        416
+      ],
+      "projected_join_x": 80.50895621659905,
+      "selected_columns": 23,
+      "kind": "joined rises",
+      "canonical_owner": 111
+    },
+    {
+      "index": 58,
+      "mission": 2,
+      "camera": [
+        2299,
+        -201,
+        16
+      ],
+      "lines": [
+        508,
+        647
+      ],
+      "scene": "E1M2 sector3 visible join",
+      "original_sector": 2,
+      "eye": 137,
+      "join": [
+        2432,
+        -256
+      ],
+      "projected_join_x": 79.95357412637449,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 59,
+      "mission": 2,
+      "camera": [
+        -1541,
+        1113,
+        48
+      ],
+      "lines": [
+        916,
+        917
+      ],
+      "scene": "E1M2 sector142 visible join",
+      "original_sector": 141,
+      "eye": 265,
+      "join": [
+        -1504,
+        1024
+      ],
+      "projected_join_x": 79.89648365634588,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 60,
+      "mission": 2,
+      "camera": [
+        -1664,
+        808,
+        216
+      ],
+      "lines": [
+        909,
+        910
+      ],
+      "scene": "E1M2 sector142 visible join",
+      "original_sector": 163,
+      "eye": 265,
+      "join": [
+        -1584,
+        928
+      ],
+      "projected_join_x": 79.91631844943832,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 61,
+      "mission": 2,
+      "camera": [
+        -2108,
+        917,
+        88
+      ],
+      "lines": [
+        642,
+        643
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2144,
+        864
+      ],
+      "projected_join_x": 80.60895362712405,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 62,
+      "mission": 2,
+      "camera": [
+        -2052,
+        907,
+        216
+      ],
+      "lines": [
+        638,
+        639
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2016,
+        960
+      ],
+      "projected_join_x": 80.60895362712407,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 63,
+      "mission": 2,
+      "camera": [
+        -1612,
+        787,
+        200
+      ],
+      "lines": [
+        909,
+        910
+      ],
+      "scene": "E1M2 sector142 visible join",
+      "original_sector": 163,
+      "eye": 265,
+      "join": [
+        -1584,
+        928
+      ],
+      "projected_join_x": 79.97454106847513,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 64,
+      "mission": 2,
+      "camera": [
+        -1492,
+        1087,
+        72
+      ],
+      "lines": [
+        916,
+        917
+      ],
+      "scene": "E1M2 sector142 visible join",
+      "original_sector": 141,
+      "eye": 265,
+      "join": [
+        -1504,
+        1024
+      ],
+      "projected_join_x": 79.3497428366314,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 65,
+      "mission": 2,
+      "camera": [
+        2299,
+        1177,
+        240
+      ],
+      "lines": [
+        507,
+        508
+      ],
+      "scene": "E1M2 sector3 visible join",
+      "original_sector": 2,
+      "eye": 137,
+      "join": [
+        2432,
+        1232
+      ],
+      "projected_join_x": 80.04642587362557,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 66,
+      "mission": 2,
+      "camera": [
+        -1608,
+        869,
+        208
+      ],
+      "lines": [
+        909,
+        910
+      ],
+      "scene": "E1M2 sector142 visible join",
+      "original_sector": 163,
+      "eye": 265,
+      "join": [
+        -1584,
+        928
+      ],
+      "projected_join_x": 79.49104378340095,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 67,
+      "mission": 2,
+      "camera": [
+        -2080,
+        960,
+        128
+      ],
+      "lines": [
+        643,
+        644
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2144,
+        960
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 68,
+      "mission": 2,
+      "camera": [
+        -2112,
+        928,
+        192
+      ],
+      "lines": [
+        637,
+        644
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2112,
+        992
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 69,
+      "mission": 2,
+      "camera": [
+        -2048,
+        928,
+        192
+      ],
+      "lines": [
+        637,
+        638
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2048,
+        992
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 70,
+      "mission": 2,
+      "camera": [
+        -2080,
+        864,
+        128
+      ],
+      "lines": [
+        642,
+        643
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2144,
+        864
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 71,
+      "mission": 2,
+      "camera": [
+        -2093,
+        947,
+        224
+      ],
+      "lines": [
+        637,
+        638
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2048,
+        992
+      ],
+      "projected_join_x": 80.00000000000003,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 72,
+      "mission": 2,
+      "camera": [
+        -2067,
+        947,
+        160
+      ],
+      "lines": [
+        637,
+        644
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2112,
+        992
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 73,
+      "mission": 2,
+      "camera": [
+        -2052,
+        917,
+        40
+      ],
+      "lines": [
+        639,
+        640
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2016,
+        864
+      ],
+      "projected_join_x": 79.39104637287598,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 74,
+      "mission": 2,
+      "camera": [
+        -2108,
+        907,
+        168
+      ],
+      "lines": [
+        643,
+        644
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2144,
+        960
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 75,
+      "mission": 2,
+      "camera": [
+        2288,
+        1232,
+        0
+      ],
+      "lines": [
+        507,
+        508
+      ],
+      "scene": "E1M2 sector3 visible join",
+      "original_sector": 2,
+      "eye": 137,
+      "join": [
+        2432,
+        1232
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 76,
+      "mission": 2,
+      "camera": [
+        2288,
+        -256,
+        0
+      ],
+      "lines": [
+        508,
+        647
+      ],
+      "scene": "E1M2 sector3 visible join",
+      "original_sector": 2,
+      "eye": 137,
+      "join": [
+        2432,
+        -256
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 77,
+      "mission": 2,
+      "camera": [
+        2240,
+        -256,
+        0
+      ],
+      "lines": [
+        508,
+        647
+      ],
+      "scene": "E1M2 sector3 visible join",
+      "original_sector": 2,
+      "eye": 137,
+      "join": [
+        2432,
+        -256
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 78,
+      "mission": 2,
+      "camera": [
+        2240,
+        1232,
+        0
+      ],
+      "lines": [
+        507,
+        508
+      ],
+      "scene": "E1M2 sector3 visible join",
+      "original_sector": 2,
+      "eye": 137,
+      "join": [
+        2432,
+        1232
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 79,
+      "mission": 2,
+      "camera": [
+        -1436,
+        1092,
+        96
+      ],
+      "lines": [
+        916,
+        917
+      ],
+      "scene": "E1M2 sector142 visible join",
+      "original_sector": 141,
+      "eye": 265,
+      "join": [
+        -1504,
+        1024
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 80,
+      "mission": 2,
+      "camera": [
+        -2080,
+        960,
+        0
+      ],
+      "lines": [
+        638,
+        639
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2016,
+        960
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 81,
+      "mission": 2,
+      "camera": [
+        -2080,
+        864,
+        0
+      ],
+      "lines": [
+        639,
+        640
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2016,
+        864
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 82,
+      "mission": 2,
+      "camera": [
+        -2048,
+        896,
+        64
+      ],
+      "lines": [
+        640,
+        641
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2048,
+        832
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 83,
+      "mission": 2,
+      "camera": [
+        -2112,
+        896,
+        64
+      ],
+      "lines": [
+        641,
+        642
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2112,
+        832
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 84,
+      "mission": 2,
+      "camera": [
+        -2067,
+        877,
+        96
+      ],
+      "lines": [
+        641,
+        642
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2112,
+        832
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 85,
+      "mission": 2,
+      "camera": [
+        -2093,
+        877,
+        32
+      ],
+      "lines": [
+        640,
+        641
+      ],
+      "scene": "E1M2 sector169 visible join",
+      "original_sector": 175,
+      "eye": 145,
+      "join": [
+        -2048,
+        832
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 22,
+      "mission": 3,
+      "camera": [
+        -868,
+        -2129,
+        56
+      ],
+      "lines": [
+        486,
+        487
+      ],
+      "scene": "Toxin Refinery visible angled platform",
+      "original_sector": 58,
+      "eye": 81,
+      "join": [
+        -856,
+        -2192
+      ],
+      "projected_join_x": 80.65025716336861,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 86,
+      "mission": 3,
+      "camera": [
+        -3223,
+        -1012,
+        248
+      ],
+      "lines": [
+        283,
+        284
+      ],
+      "scene": "E1M3 sector154 visible join",
+      "original_sector": 153,
+      "eye": 145,
+      "join": [
+        -3160,
+        -1000
+      ],
+      "projected_join_x": 80.65025716336864,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 87,
+      "mission": 3,
+      "camera": [
+        -3301,
+        -868,
+        8
+      ],
+      "lines": [
+        282,
+        283
+      ],
+      "scene": "E1M3 sector154 visible join",
+      "original_sector": 153,
+      "eye": 145,
+      "join": [
+        -3160,
+        -896
+      ],
+      "projected_join_x": 79.97454106847513,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 88,
+      "mission": 3,
+      "camera": [
+        -919,
+        -399,
+        80
+      ],
+      "lines": [
+        680,
+        681
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 46,
+      "eye": 9,
+      "join": [
+        -992,
+        -576
+      ],
+      "projected_join_x": 79.87809140611732,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 89,
+      "mission": 3,
+      "camera": [
+        -1143,
+        -687,
+        80
+      ],
+      "lines": [
+        711,
+        712
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -1216,
+        -864
+      ],
+      "projected_join_x": 79.87809140611732,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 90,
+      "mission": 3,
+      "camera": [
+        -1065,
+        -849,
+        208
+      ],
+      "lines": [
+        714,
+        715
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -992,
+        -672
+      ],
+      "projected_join_x": 79.87809140611729,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 91,
+      "mission": 3,
+      "camera": [
+        -3249,
+        -933,
+        240
+      ],
+      "lines": [
+        282,
+        283
+      ],
+      "scene": "E1M3 sector154 visible join",
+      "original_sector": 153,
+      "eye": 145,
+      "join": [
+        -3160,
+        -896
+      ],
+      "projected_join_x": 79.89648365634592,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 92,
+      "mission": 3,
+      "camera": [
+        -1117,
+        -832,
+        168
+      ],
+      "lines": [
+        713,
+        714
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -1224,
+        -672
+      ],
+      "projected_join_x": 79.96840782296233,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 93,
+      "mission": 3,
+      "camera": [
+        -727,
+        -527,
+        80
+      ],
+      "lines": [
+        678,
+        679
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 46,
+      "eye": 9,
+      "join": [
+        -800,
+        -704
+      ],
+      "projected_join_x": 79.87809140611732,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 94,
+      "mission": 3,
+      "camera": [
+        -1481,
+        -1009,
+        208
+      ],
+      "lines": [
+        671,
+        672
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 39,
+      "eye": 9,
+      "join": [
+        -1408,
+        -832
+      ],
+      "projected_join_x": 79.87809140611729,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 95,
+      "mission": 3,
+      "camera": [
+        -819,
+        -2103,
+        80
+      ],
+      "lines": [
+        486,
+        487
+      ],
+      "scene": "E1M3 sector56 visible join",
+      "original_sector": 58,
+      "eye": 81,
+      "join": [
+        -856,
+        -2192
+      ],
+      "projected_join_x": 80.10351634365412,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 96,
+      "mission": 3,
+      "camera": [
+        -3223,
+        -884,
+        8
+      ],
+      "lines": [
+        282,
+        283
+      ],
+      "scene": "E1M3 sector154 visible join",
+      "original_sector": 153,
+      "eye": 145,
+      "join": [
+        -3160,
+        -896
+      ],
+      "projected_join_x": 79.3497428366314,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 97,
+      "mission": 3,
+      "camera": [
+        -3301,
+        -1028,
+        248
+      ],
+      "lines": [
+        283,
+        284
+      ],
+      "scene": "E1M3 sector154 visible join",
+      "original_sector": 153,
+      "eye": 145,
+      "join": [
+        -3160,
+        -1000
+      ],
+      "projected_join_x": 80.02545893152491,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 98,
+      "mission": 3,
+      "camera": [
+        -1289,
+        -399,
+        48
+      ],
+      "lines": [
+        681,
+        682
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 46,
+      "eye": 9,
+      "join": [
+        -1216,
+        -576
+      ],
+      "projected_join_x": 80.1219085938827,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 99,
+      "mission": 3,
+      "camera": [
+        -1187,
+        -860,
+        184
+      ],
+      "lines": [
+        713,
+        714
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -1224,
+        -672
+      ],
+      "projected_join_x": 80.16196787803133,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 100,
+      "mission": 3,
+      "camera": [
+        -1065,
+        -687,
+        48
+      ],
+      "lines": [
+        710,
+        711
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -992,
+        -864
+      ],
+      "projected_join_x": 80.1219085938827,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 101,
+      "mission": 3,
+      "camera": [
+        -3249,
+        -963,
+        16
+      ],
+      "lines": [
+        283,
+        284
+      ],
+      "scene": "E1M3 sector154 visible join",
+      "original_sector": 153,
+      "eye": 145,
+      "join": [
+        -3160,
+        -1000
+      ],
+      "projected_join_x": 80.10351634365412,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 102,
+      "mission": 3,
+      "camera": [
+        -1481,
+        -527,
+        48
+      ],
+      "lines": [
+        683,
+        684
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 46,
+      "eye": 9,
+      "join": [
+        -1408,
+        -704
+      ],
+      "projected_join_x": 80.1219085938827,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 103,
+      "mission": 3,
+      "camera": [
+        -727,
+        -1009,
+        176
+      ],
+      "lines": [
+        676,
+        677
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 39,
+      "eye": 9,
+      "join": [
+        -800,
+        -832
+      ],
+      "projected_join_x": 80.12190859388272,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 104,
+      "mission": 3,
+      "camera": [
+        -1128,
+        -808,
+        224
+      ],
+      "lines": [
+        714,
+        715
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -992,
+        -672
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 105,
+      "mission": 3,
+      "camera": [
+        -1077,
+        -2176,
+        144
+      ],
+      "lines": [
+        482,
+        483
+      ],
+      "scene": "E1M3 sector56 visible join",
+      "original_sector": 58,
+      "eye": 81,
+      "join": [
+        -1136,
+        -2152
+      ],
+      "projected_join_x": 79.49104378340098,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 106,
+      "mission": 3,
+      "camera": [
+        -1408,
+        -1024,
+        192
+      ],
+      "lines": [
+        671,
+        672
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 39,
+      "eye": 9,
+      "join": [
+        -1408,
+        -832
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 107,
+      "mission": 3,
+      "camera": [
+        -856,
+        -2048,
+        64
+      ],
+      "lines": [
+        486,
+        487
+      ],
+      "scene": "E1M3 sector56 visible join",
+      "original_sector": 58,
+      "eye": 81,
+      "join": [
+        -856,
+        -2192
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 108,
+      "mission": 3,
+      "camera": [
+        -1216,
+        -672,
+        64
+      ],
+      "lines": [
+        711,
+        712
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -1216,
+        -864
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 109,
+      "mission": 3,
+      "camera": [
+        -992,
+        -672,
+        64
+      ],
+      "lines": [
+        710,
+        711
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -992,
+        -864
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 110,
+      "mission": 3,
+      "camera": [
+        -1080,
+        -728,
+        96
+      ],
+      "lines": [
+        711,
+        712
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -1216,
+        -864
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 111,
+      "mission": 3,
+      "camera": [
+        -1128,
+        -728,
+        32
+      ],
+      "lines": [
+        710,
+        711
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 48,
+      "eye": 9,
+      "join": [
+        -992,
+        -864
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 112,
+      "mission": 3,
+      "camera": [
+        -1216,
+        -384,
+        64
+      ],
+      "lines": [
+        681,
+        682
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 46,
+      "eye": 9,
+      "join": [
+        -1216,
+        -576
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 113,
+      "mission": 3,
+      "camera": [
+        -800,
+        -512,
+        64
+      ],
+      "lines": [
+        678,
+        679
+      ],
+      "scene": "E1M3 sector47 visible join",
+      "original_sector": 46,
+      "eye": 9,
+      "join": [
+        -800,
+        -704
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 23,
+      "mission": 4,
+      "camera": [
+        -492,
+        87,
+        56
+      ],
+      "lines": [
+        616,
+        618
+      ],
+      "scene": "Command Control visible tall platform",
+      "original_sector": 3,
+      "eye": 169,
+      "join": [
+        -480,
+        24
+      ],
+      "projected_join_x": 80.65025716336861,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 114,
+      "mission": 4,
+      "camera": [
+        -800,
+        -171,
+        24
+      ],
+      "lines": [
+        617,
+        619
+      ],
+      "scene": "E1M4 sector22 visible join",
+      "original_sector": 3,
+      "eye": 169,
+      "join": [
+        -720,
+        -224
+      ],
+      "projected_join_x": 79.6851036246183,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 115,
+      "mission": 4,
+      "camera": [
+        -800,
+        -277,
+        232
+      ],
+      "lines": [
+        617,
+        619
+      ],
+      "scene": "E1M4 sector22 visible join",
+      "original_sector": 3,
+      "eye": 169,
+      "join": [
+        -720,
+        -224
+      ],
+      "projected_join_x": 80.3148963753817,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 116,
+      "mission": 4,
+      "camera": [
+        -784,
+        -224,
+        0
+      ],
+      "lines": [
+        617,
+        619
+      ],
+      "scene": "E1M4 sector22 visible join",
+      "original_sector": 3,
+      "eye": 169,
+      "join": [
+        -720,
+        -224
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 117,
+      "mission": 4,
+      "camera": [
+        -480,
+        168,
+        64
+      ],
+      "lines": [
+        616,
+        618
+      ],
+      "scene": "E1M4 sector22 visible join",
+      "original_sector": 3,
+      "eye": 169,
+      "join": [
+        -480,
+        24
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 118,
+      "mission": 4,
+      "camera": [
+        -480,
+        216,
+        64
+      ],
+      "lines": [
+        616,
+        618
+      ],
+      "scene": "E1M4 sector22 visible join",
+      "original_sector": 3,
+      "eye": 169,
+      "join": [
+        -480,
+        24
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 12,
+      "mission": 5,
+      "camera": [
+        -760,
+        1240,
+        192
+      ],
+      "lines": [
+        806,
+        807
+      ],
+      "scene": "Phobos Lab shallow join",
+      "original_sector": 51,
+      "eye": 33,
+      "join": [
+        -776,
+        1448
+      ],
+      "projected_join_x": 73.84615384615387,
+      "selected_columns": 20,
+      "kind": "joined rises"
+    },
+    {
+      "index": 119,
+      "mission": 5,
+      "camera": [
+        -1729,
+        588,
+        120
+      ],
+      "lines": [
+        584,
+        585
+      ],
+      "scene": "E1M5 sector11 visible join",
+      "original_sector": 9,
+      "eye": -143,
+      "join": [
+        -1792,
+        576
+      ],
+      "projected_join_x": 80.65025716336862,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 120,
+      "mission": 5,
+      "camera": [
+        -1659,
+        1033,
+        144
+      ],
+      "lines": [
+        181,
+        601
+      ],
+      "scene": "E1M5 sector34 visible join",
+      "original_sector": 9,
+      "eye": -143,
+      "join": [
+        -1792,
+        1088
+      ],
+      "projected_join_x": 79.9535741263745,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 121,
+      "mission": 5,
+      "camera": [
+        -647,
+        1565,
+        112
+      ],
+      "lines": [
+        802,
+        803
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -736,
+        1528
+      ],
+      "projected_join_x": 79.89648365634588,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 122,
+      "mission": 5,
+      "camera": [
+        -877,
+        1368,
+        216
+      ],
+      "lines": [
+        805,
+        806
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -824,
+        1448
+      ],
+      "projected_join_x": 79.68510362461835,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 123,
+      "mission": 5,
+      "camera": [
+        -1729,
+        1076,
+        136
+      ],
+      "lines": [
+        181,
+        601
+      ],
+      "scene": "E1M5 sector34 visible join",
+      "original_sector": 9,
+      "eye": -143,
+      "join": [
+        -1792,
+        1088
+      ],
+      "projected_join_x": 79.34974283663139,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 124,
+      "mission": 5,
+      "camera": [
+        -1648,
+        1088,
+        128
+      ],
+      "lines": [
+        181,
+        601
+      ],
+      "scene": "E1M5 sector34 visible join",
+      "original_sector": 9,
+      "eye": -143,
+      "join": [
+        -1792,
+        1088
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 125,
+      "mission": 5,
+      "camera": [
+        -1659,
+        631,
+        112
+      ],
+      "lines": [
+        584,
+        585
+      ],
+      "scene": "E1M5 sector11 visible join",
+      "original_sector": 9,
+      "eye": -143,
+      "join": [
+        -1792,
+        576
+      ],
+      "projected_join_x": 80.04642587362552,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 126,
+      "mission": 5,
+      "camera": [
+        -953,
+        1565,
+        16
+      ],
+      "lines": [
+        798,
+        799
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -864,
+        1528
+      ],
+      "projected_join_x": 80.10351634365412,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 127,
+      "mission": 5,
+      "camera": [
+        -723,
+        1368,
+        168
+      ],
+      "lines": [
+        806,
+        807
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -776,
+        1448
+      ],
+      "projected_join_x": 80.3148963753817,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 128,
+      "mission": 5,
+      "camera": [
+        -932,
+        1412,
+        224
+      ],
+      "lines": [
+        799,
+        800
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -864,
+        1480
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 129,
+      "mission": 5,
+      "camera": [
+        -668,
+        1412,
+        160
+      ],
+      "lines": [
+        801,
+        802
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -736,
+        1480
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 130,
+      "mission": 5,
+      "camera": [
+        -926,
+        1346,
+        224
+      ],
+      "lines": [
+        805,
+        806
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -824,
+        1448
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 131,
+      "mission": 5,
+      "camera": [
+        -674,
+        1346,
+        160
+      ],
+      "lines": [
+        806,
+        807
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -776,
+        1448
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 132,
+      "mission": 5,
+      "camera": [
+        -776,
+        1352,
+        192
+      ],
+      "lines": [
+        806,
+        807
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -776,
+        1448
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 133,
+      "mission": 5,
+      "camera": [
+        -824,
+        1352,
+        192
+      ],
+      "lines": [
+        805,
+        806
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -824,
+        1448
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 134,
+      "mission": 5,
+      "camera": [
+        -634,
+        1378,
+        160
+      ],
+      "lines": [
+        801,
+        802
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -736,
+        1480
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 135,
+      "mission": 5,
+      "camera": [
+        -1724,
+        644,
+        96
+      ],
+      "lines": [
+        584,
+        585
+      ],
+      "scene": "E1M5 sector11 visible join",
+      "original_sector": 9,
+      "eye": -143,
+      "join": [
+        -1792,
+        576
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 136,
+      "mission": 5,
+      "camera": [
+        -984,
+        1608,
+        24
+      ],
+      "lines": [
+        798,
+        799
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -864,
+        1528
+      ],
+      "projected_join_x": 79.9163184494383,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 137,
+      "mission": 5,
+      "camera": [
+        -616,
+        1608,
+        104
+      ],
+      "lines": [
+        802,
+        803
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -736,
+        1528
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 138,
+      "mission": 5,
+      "camera": [
+        -1005,
+        1556,
+        8
+      ],
+      "lines": [
+        798,
+        799
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -864,
+        1528
+      ],
+      "projected_join_x": 79.97454106847513,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 139,
+      "mission": 5,
+      "camera": [
+        -966,
+        1378,
+        224
+      ],
+      "lines": [
+        799,
+        800
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -864,
+        1480
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 24,
+      "kind": "joined rises"
+    },
+    {
+      "index": 140,
+      "mission": 5,
+      "camera": [
+        -595,
+        1556,
+        120
+      ],
+      "lines": [
+        802,
+        803
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -736,
+        1528
+      ],
+      "projected_join_x": 80.0254589315249,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 141,
+      "mission": 5,
+      "camera": [
+        -603,
+        1425,
+        144
+      ],
+      "lines": [
+        801,
+        802
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -736,
+        1480
+      ],
+      "projected_join_x": 79.9535741263745,
+      "selected_columns": 22,
+      "kind": "joined rises"
+    },
+    {
+      "index": 142,
+      "mission": 5,
+      "camera": [
+        -997,
+        1425,
+        240
+      ],
+      "lines": [
+        799,
+        800
+      ],
+      "scene": "E1M5 sector55 visible join",
+      "original_sector": 54,
+      "eye": 33,
+      "join": [
+        -864,
+        1480
+      ],
+      "projected_join_x": 80.04642587362557,
+      "selected_columns": 21,
+      "kind": "joined rises"
+    },
+    {
+      "index": 143,
+      "mission": 5,
+      "camera": [
+        -1952,
+        1096,
+        0
+      ],
+      "lines": [
+        602,
+        603
+      ],
+      "scene": "E1M5 sector34 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1808,
+        1096
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 13,
+      "kind": "joined rises"
+    },
+    {
+      "index": 144,
+      "mission": 5,
+      "camera": [
+        -1928,
+        488,
+        232
+      ],
+      "lines": [
+        590,
+        591
+      ],
+      "scene": "E1M5 sector11 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1808,
+        568
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 15,
+      "kind": "joined rises"
+    },
+    {
+      "index": 145,
+      "mission": 5,
+      "camera": [
+        -1867,
+        1120,
+        16
+      ],
+      "lines": [
+        602,
+        603
+      ],
+      "scene": "E1M5 sector34 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1808,
+        1096
+      ],
+      "projected_join_x": 79.49104378340097,
+      "selected_columns": 11,
+      "kind": "joined rises"
+    },
+    {
+      "index": 146,
+      "mission": 5,
+      "camera": [
+        -1871,
+        556,
+        248
+      ],
+      "lines": [
+        590,
+        591
+      ],
+      "scene": "E1M5 sector11 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1808,
+        568
+      ],
+      "projected_join_x": 80.65025716336864,
+      "selected_columns": 11,
+      "kind": "joined rises"
+    },
+    {
+      "index": 147,
+      "mission": 5,
+      "camera": [
+        -1941,
+        1151,
+        16
+      ],
+      "lines": [
+        602,
+        603
+      ],
+      "scene": "E1M5 sector34 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1808,
+        1096
+      ],
+      "projected_join_x": 79.95357412637449,
+      "selected_columns": 11,
+      "kind": "joined rises"
+    },
+    {
+      "index": 148,
+      "mission": 5,
+      "camera": [
+        -1949,
+        540,
+        248
+      ],
+      "lines": [
+        590,
+        591
+      ],
+      "scene": "E1M5 sector11 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1808,
+        568
+      ],
+      "projected_join_x": 80.02545893152491,
+      "selected_columns": 10,
+      "kind": "joined rises"
+    },
+    {
+      "index": 248,
+      "mission": 5,
+      "camera": [
+        -1973,
+        620,
+        232
+      ],
+      "lines": [
+        625,
+        626
+      ],
+      "scene": "E1M5 sector2 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1920,
+        656
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises",
+      "canonical_owner": 2
+    },
+    {
+      "index": 249,
+      "mission": 5,
+      "camera": [
+        -1811,
+        611,
+        160
+      ],
+      "lines": [
+        624,
+        626
+      ],
+      "scene": "E1M5 sector2 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1856,
+        656
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises",
+      "canonical_owner": 2
+    },
+    {
+      "index": 250,
+      "mission": 5,
+      "camera": [
+        -2040,
+        576,
+        232
+      ],
+      "lines": [
+        625,
+        626
+      ],
+      "scene": "E1M5 sector2 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1920,
+        656
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 24,
+      "kind": "joined rises",
+      "canonical_owner": 2
+    },
+    {
+      "index": 251,
+      "mission": 5,
+      "camera": [
+        -2080,
+        549,
+        232
+      ],
+      "lines": [
+        625,
+        626
+      ],
+      "scene": "E1M5 sector2 visible join",
+      "original_sector": 0,
+      "eye": -175,
+      "join": [
+        -1920,
+        656
+      ],
+      "projected_join_x": 79.96840782296233,
+      "selected_columns": 17,
+      "kind": "joined rises",
+      "canonical_owner": 2
+    },
+    {
+      "index": 13,
+      "mission": 6,
+      "camera": [
+        280,
+        1192,
+        128
+      ],
+      "lines": [
+        679,
+        680
+      ],
+      "scene": "Central Processing platform",
+      "original_sector": 57,
+      "eye": 65,
+      "join": [
+        192,
+        1216
+      ],
+      "projected_join_x": 101.81818181818183,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 14,
+      "mission": 6,
+      "camera": [
+        1960,
+        -56,
+        64
+      ],
+      "lines": [
+        282,
+        283
+      ],
+      "scene": "Central Processing angled step",
+      "original_sector": 243,
+      "eye": 65,
+      "join": [
+        2000,
+        -144
+      ],
+      "projected_join_x": 43.63636363636364,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 149,
+      "mission": 6,
+      "camera": [
+        -129,
+        1356,
+        120
+      ],
+      "lines": [
+        686,
+        687
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 52,
+      "eye": 65,
+      "join": [
+        -192,
+        1344
+      ],
+      "projected_join_x": 80.65025716336862,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 150,
+      "mission": 6,
+      "camera": [
+        144,
+        -984,
+        216
+      ],
+      "lines": [
+        171,
+        217
+      ],
+      "scene": "E1M6 sector154 visible join",
+      "original_sector": 153,
+      "eye": 73,
+      "join": [
+        224,
+        -864
+      ],
+      "projected_join_x": 79.91631844943832,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 151,
+      "mission": 6,
+      "camera": [
+        -156,
+        1397,
+        88
+      ],
+      "lines": [
+        686,
+        687
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 52,
+      "eye": 65,
+      "join": [
+        -192,
+        1344
+      ],
+      "projected_join_x": 80.60895362712405,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 152,
+      "mission": 6,
+      "camera": [
+        -728,
+        -645,
+        48
+      ],
+      "lines": [
+        176,
+        222
+      ],
+      "scene": "E1M6 sector120 visible join",
+      "original_sector": 118,
+      "eye": 73,
+      "join": [
+        -704,
+        -704
+      ],
+      "projected_join_x": 80.50895621659903,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 153,
+      "mission": 6,
+      "camera": [
+        375,
+        -571,
+        80
+      ],
+      "lines": [
+        172,
+        218
+      ],
+      "scene": "E1M6 sector154 visible join",
+      "original_sector": 150,
+      "eye": 73,
+      "join": [
+        320,
+        -704
+      ],
+      "projected_join_x": 79.95357412637449,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 154,
+      "mission": 6,
+      "camera": [
+        245,
+        1180,
+        152
+      ],
+      "lines": [
+        679,
+        680
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 57,
+      "eye": 65,
+      "join": [
+        192,
+        1216
+      ],
+      "projected_join_x": 80.60895362712405,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 155,
+      "mission": 6,
+      "camera": [
+        -1677,
+        -1636,
+        8
+      ],
+      "lines": [
+        108,
+        109
+      ],
+      "scene": "E1M6 sector179 visible join",
+      "original_sector": 178,
+      "eye": -7,
+      "join": [
+        -1536,
+        -1664
+      ],
+      "projected_join_x": 79.97454106847513,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 156,
+      "mission": 6,
+      "camera": [
+        357,
+        -516,
+        72
+      ],
+      "lines": [
+        172,
+        218
+      ],
+      "scene": "E1M6 sector154 visible join",
+      "original_sector": 150,
+      "eye": 73,
+      "join": [
+        320,
+        -704
+      ],
+      "projected_join_x": 79.8380321219687,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 157,
+      "mission": 6,
+      "camera": [
+        -1500,
+        -1869,
+        200
+      ],
+      "lines": [
+        107,
+        111
+      ],
+      "scene": "E1M6 sector179 visible join",
+      "original_sector": 178,
+      "eye": -7,
+      "join": [
+        -1472,
+        -1728
+      ],
+      "projected_join_x": 79.97454106847513,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 158,
+      "mission": 6,
+      "camera": [
+        1,
+        1356,
+        8
+      ],
+      "lines": [
+        683,
+        684
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 52,
+      "eye": 65,
+      "join": [
+        64,
+        1344
+      ],
+      "projected_join_x": 79.3497428366314,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 159,
+      "mission": 6,
+      "camera": [
+        -452,
+        -1005,
+        184
+      ],
+      "lines": [
+        177,
+        221
+      ],
+      "scene": "E1M6 sector120 visible join",
+      "original_sector": 119,
+      "eye": 73,
+      "join": [
+        -480,
+        -864
+      ],
+      "projected_join_x": 80.02545893152491,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 160,
+      "mission": 6,
+      "camera": [
+        156,
+        -932,
+        224
+      ],
+      "lines": [
+        171,
+        217
+      ],
+      "scene": "E1M6 sector154 visible join",
+      "original_sector": 153,
+      "eye": 73,
+      "join": [
+        224,
+        -864
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 161,
+      "mission": 6,
+      "camera": [
+        205,
+        -958,
+        200
+      ],
+      "lines": [
+        171,
+        217
+      ],
+      "scene": "E1M6 sector154 visible join",
+      "original_sector": 153,
+      "eye": 73,
+      "join": [
+        224,
+        -864
+      ],
+      "projected_join_x": 80.24728126152488,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 162,
+      "mission": 6,
+      "camera": [
+        -480,
+        -960,
+        192
+      ],
+      "lines": [
+        177,
+        221
+      ],
+      "scene": "E1M6 sector120 visible join",
+      "original_sector": 119,
+      "eye": 73,
+      "join": [
+        -480,
+        -864
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 163,
+      "mission": 6,
+      "camera": [
+        -427,
+        -944,
+        168
+      ],
+      "lines": [
+        177,
+        221
+      ],
+      "scene": "E1M6 sector120 visible join",
+      "original_sector": 119,
+      "eye": 73,
+      "join": [
+        -480,
+        -864
+      ],
+      "projected_join_x": 80.3148963753817,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 164,
+      "mission": 6,
+      "camera": [
+        344,
+        -645,
+        80
+      ],
+      "lines": [
+        172,
+        218
+      ],
+      "scene": "E1M6 sector154 visible join",
+      "original_sector": 150,
+      "eye": 73,
+      "join": [
+        320,
+        -704
+      ],
+      "projected_join_x": 79.49104378340097,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 165,
+      "mission": 6,
+      "camera": [
+        28,
+        1397,
+        40
+      ],
+      "lines": [
+        683,
+        684
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 52,
+      "eye": 65,
+      "join": [
+        64,
+        1344
+      ],
+      "projected_join_x": 79.39104637287598,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 166,
+      "mission": 6,
+      "camera": [
+        -373,
+        1180,
+        232
+      ],
+      "lines": [
+        681,
+        682
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 34,
+      "eye": 65,
+      "join": [
+        -320,
+        1216
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 167,
+      "mission": 6,
+      "camera": [
+        1972,
+        -3,
+        56
+      ],
+      "lines": [
+        282,
+        283
+      ],
+      "scene": "E1M6 sector244 visible join",
+      "original_sector": 243,
+      "eye": 65,
+      "join": [
+        2000,
+        -144
+      ],
+      "projected_join_x": 80.02545893152487,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 168,
+      "mission": 6,
+      "camera": [
+        -759,
+        -571,
+        48
+      ],
+      "lines": [
+        176,
+        222
+      ],
+      "scene": "E1M6 sector120 visible join",
+      "original_sector": 118,
+      "eye": 73,
+      "join": [
+        -704,
+        -704
+      ],
+      "projected_join_x": 80.04642587362551,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 169,
+      "mission": 6,
+      "camera": [
+        -1444,
+        -1869,
+        184
+      ],
+      "lines": [
+        107,
+        111
+      ],
+      "scene": "E1M6 sector179 visible join",
+      "original_sector": 178,
+      "eye": -7,
+      "join": [
+        -1472,
+        -1728
+      ],
+      "projected_join_x": 80.02545893152491,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 170,
+      "mission": 6,
+      "camera": [
+        1947,
+        -64,
+        40
+      ],
+      "lines": [
+        282,
+        283
+      ],
+      "scene": "E1M6 sector244 visible join",
+      "original_sector": 243,
+      "eye": 65,
+      "join": [
+        2000,
+        -144
+      ],
+      "projected_join_x": 80.3148963753817,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 171,
+      "mission": 6,
+      "camera": [
+        -1677,
+        -1692,
+        248
+      ],
+      "lines": [
+        108,
+        109
+      ],
+      "scene": "E1M6 sector179 visible join",
+      "original_sector": 178,
+      "eye": -7,
+      "join": [
+        -1536,
+        -1664
+      ],
+      "projected_join_x": 80.02545893152491,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 172,
+      "mission": 6,
+      "camera": [
+        0,
+        1376,
+        64
+      ],
+      "lines": [
+        684,
+        685
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 52,
+      "eye": 65,
+      "join": [
+        0,
+        1312
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 173,
+      "mission": 6,
+      "camera": [
+        -128,
+        1376,
+        64
+      ],
+      "lines": [
+        685,
+        686
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 52,
+      "eye": 65,
+      "join": [
+        -128,
+        1312
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 174,
+      "mission": 6,
+      "camera": [
+        2000,
+        -80,
+        64
+      ],
+      "lines": [
+        282,
+        283
+      ],
+      "scene": "E1M6 sector244 visible join",
+      "original_sector": 243,
+      "eye": 65,
+      "join": [
+        2000,
+        -144
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 175,
+      "mission": 6,
+      "camera": [
+        1904,
+        -80,
+        64
+      ],
+      "lines": [
+        276,
+        283
+      ],
+      "scene": "E1M6 sector244 visible join",
+      "original_sector": 243,
+      "eye": 65,
+      "join": [
+        1904,
+        -144
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 176,
+      "mission": 6,
+      "camera": [
+        -83,
+        1357,
+        96
+      ],
+      "lines": [
+        685,
+        686
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 52,
+      "eye": 65,
+      "join": [
+        -128,
+        1312
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 177,
+      "mission": 6,
+      "camera": [
+        -45,
+        1357,
+        32
+      ],
+      "lines": [
+        684,
+        685
+      ],
+      "scene": "E1M6 sector41 visible join",
+      "original_sector": 52,
+      "eye": 65,
+      "join": [
+        0,
+        1312
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 178,
+      "mission": 6,
+      "camera": [
+        1904,
+        0,
+        64
+      ],
+      "lines": [
+        276,
+        283
+      ],
+      "scene": "E1M6 sector244 visible join",
+      "original_sector": 243,
+      "eye": 65,
+      "join": [
+        1904,
+        -144
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 24,
+      "mission": 7,
+      "camera": [
+        -924,
+        447,
+        56
+      ],
+      "lines": [
+        885,
+        886
+      ],
+      "scene": "Computer Station visible tall platform",
+      "original_sector": 74,
+      "eye": 17,
+      "join": [
+        -912,
+        384
+      ],
+      "projected_join_x": 80.65025716336861,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 179,
+      "mission": 7,
+      "camera": [
+        -820,
+        177,
+        184
+      ],
+      "lines": [
+        881,
+        882
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 74,
+      "eye": 17,
+      "join": [
+        -832,
+        240
+      ],
+      "projected_join_x": 80.65025716336864,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 180,
+      "mission": 7,
+      "camera": [
+        -779,
+        204,
+        152
+      ],
+      "lines": [
+        881,
+        882
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 74,
+      "eye": 17,
+      "join": [
+        -832,
+        240
+      ],
+      "projected_join_x": 80.60895362712405,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 181,
+      "mission": 7,
+      "camera": [
+        -967,
+        235,
+        208
+      ],
+      "lines": [
+        887,
+        888
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 77,
+      "eye": 41,
+      "join": [
+        -912,
+        368
+      ],
+      "projected_join_x": 79.95357412637448,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 182,
+      "mission": 7,
+      "camera": [
+        -901,
+        292,
+        24
+      ],
+      "lines": [
+        889,
+        892
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 77,
+      "eye": 41,
+      "join": [
+        -848,
+        256
+      ],
+      "projected_join_x": 80.60895362712404,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 183,
+      "mission": 7,
+      "camera": [
+        -968,
+        336,
+        24
+      ],
+      "lines": [
+        889,
+        892
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 77,
+      "eye": 41,
+      "join": [
+        -848,
+        256
+      ],
+      "projected_join_x": 79.9163184494383,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 184,
+      "mission": 7,
+      "camera": [
+        -885,
+        345,
+        48
+      ],
+      "lines": [
+        889,
+        892
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 77,
+      "eye": 41,
+      "join": [
+        -848,
+        256
+      ],
+      "projected_join_x": 79.89648365634588,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 185,
+      "mission": 7,
+      "camera": [
+        1075,
+        -704,
+        216
+      ],
+      "lines": [
+        427,
+        428
+      ],
+      "scene": "E1M7 sector28 visible join",
+      "original_sector": 24,
+      "eye": 41,
+      "join": [
+        1128,
+        -624
+      ],
+      "projected_join_x": 79.68510362461835,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 186,
+      "mission": 7,
+      "camera": [
+        1073,
+        -757,
+        208
+      ],
+      "lines": [
+        427,
+        428
+      ],
+      "scene": "E1M7 sector28 visible join",
+      "original_sector": 24,
+      "eye": 41,
+      "join": [
+        1128,
+        -624
+      ],
+      "projected_join_x": 79.95357412637448,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 187,
+      "mission": 7,
+      "camera": [
+        -924,
+        305,
+        200
+      ],
+      "lines": [
+        887,
+        888
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 77,
+      "eye": 41,
+      "join": [
+        -912,
+        368
+      ],
+      "projected_join_x": 79.34974283663139,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 188,
+      "mission": 7,
+      "camera": [
+        -967,
+        517,
+        48
+      ],
+      "lines": [
+        885,
+        886
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 74,
+      "eye": 17,
+      "join": [
+        -912,
+        384
+      ],
+      "projected_join_x": 80.04642587362551,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 189,
+      "mission": 7,
+      "camera": [
+        -736,
+        240,
+        128
+      ],
+      "lines": [
+        881,
+        882
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 74,
+      "eye": 17,
+      "join": [
+        -832,
+        240
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 190,
+      "mission": 7,
+      "camera": [
+        -876,
+        315,
+        168
+      ],
+      "lines": [
+        887,
+        888
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 77,
+      "eye": 41,
+      "join": [
+        -912,
+        368
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 191,
+      "mission": 7,
+      "camera": [
+        1075,
+        -320,
+        40
+      ],
+      "lines": [
+        426,
+        427
+      ],
+      "scene": "E1M7 sector28 visible join",
+      "original_sector": 24,
+      "eye": 41,
+      "join": [
+        1128,
+        -400
+      ],
+      "projected_join_x": 80.3148963753817,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 192,
+      "mission": 7,
+      "camera": [
+        1026,
+        -726,
+        224
+      ],
+      "lines": [
+        427,
+        428
+      ],
+      "scene": "E1M7 sector28 visible join",
+      "original_sector": 24,
+      "eye": 41,
+      "join": [
+        1128,
+        -624
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 193,
+      "mission": 7,
+      "camera": [
+        1039,
+        -363,
+        16
+      ],
+      "lines": [
+        426,
+        427
+      ],
+      "scene": "E1M7 sector28 visible join",
+      "original_sector": 24,
+      "eye": 41,
+      "join": [
+        1128,
+        -400
+      ],
+      "projected_join_x": 80.10351634365412,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 194,
+      "mission": 7,
+      "camera": [
+        -912,
+        528,
+        64
+      ],
+      "lines": [
+        885,
+        886
+      ],
+      "scene": "E1M7 sector76 visible join",
+      "original_sector": 74,
+      "eye": 17,
+      "join": [
+        -912,
+        384
+      ],
+      "projected_join_x": 80.0,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 195,
+      "mission": 7,
+      "camera": [
+        987,
+        -372,
+        8
+      ],
+      "lines": [
+        426,
+        427
+      ],
+      "scene": "E1M7 sector28 visible join",
+      "original_sector": 24,
+      "eye": 41,
+      "join": [
+        1128,
+        -400
+      ],
+      "projected_join_x": 79.97454106847513,
+      "selected_columns": 21,
+      "kind": "joined rises"
+    },
+    {
+      "index": 252,
+      "mission": 7,
+      "camera": [
+        368,
+        -248,
+        40
+      ],
+      "lines": [
+        7,
+        20
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 45,
+      "eye": 41,
+      "join": [
+        448,
+        -368
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 14,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 253,
+      "mission": 7,
+      "camera": [
+        -16,
+        -248,
+        40
+      ],
+      "lines": [
+        8,
+        11
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 49,
+      "eye": 41,
+      "join": [
+        64,
+        -368
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 14,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 254,
+      "mission": 7,
+      "camera": [
+        16,
+        -504,
+        168
+      ],
+      "lines": [
+        15,
+        19
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        -64,
+        -384
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 14,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 255,
+      "mission": 7,
+      "camera": [
+        400,
+        -504,
+        168
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        320,
+        -384
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 14,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 256,
+      "mission": 7,
+      "camera": [
+        328,
+        -288,
+        24
+      ],
+      "lines": [
+        7,
+        20
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 45,
+      "eye": 41,
+      "join": [
+        448,
+        -368
+      ],
+      "projected_join_x": 79.9163184494383,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 257,
+      "mission": 7,
+      "camera": [
+        400,
+        -248,
+        88
+      ],
+      "lines": [
+        7,
+        12
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 45,
+      "eye": 41,
+      "join": [
+        320,
+        -368
+      ],
+      "projected_join_x": 79.91631844943831,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 258,
+      "mission": 7,
+      "camera": [
+        -56,
+        -288,
+        24
+      ],
+      "lines": [
+        8,
+        11
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 49,
+      "eye": 41,
+      "join": [
+        64,
+        -368
+      ],
+      "projected_join_x": 79.9163184494383,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 259,
+      "mission": 7,
+      "camera": [
+        16,
+        -248,
+        88
+      ],
+      "lines": [
+        8,
+        19
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 49,
+      "eye": 41,
+      "join": [
+        -64,
+        -368
+      ],
+      "projected_join_x": 79.91631844943831,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 260,
+      "mission": 7,
+      "camera": [
+        56,
+        -464,
+        152
+      ],
+      "lines": [
+        15,
+        19
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        -64,
+        -384
+      ],
+      "projected_join_x": 79.91631844943831,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 261,
+      "mission": 7,
+      "camera": [
+        77,
+        -412,
+        136
+      ],
+      "lines": [
+        15,
+        19
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        -64,
+        -384
+      ],
+      "projected_join_x": 79.97454106847512,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 262,
+      "mission": 7,
+      "camera": [
+        -16,
+        -504,
+        216
+      ],
+      "lines": [
+        15,
+        18
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        64,
+        -384
+      ],
+      "projected_join_x": 79.91631844943832,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 263,
+      "mission": 7,
+      "camera": [
+        440,
+        -464,
+        152
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        320,
+        -384
+      ],
+      "projected_join_x": 79.91631844943831,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 264,
+      "mission": 7,
+      "camera": [
+        461,
+        -412,
+        136
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        320,
+        -384
+      ],
+      "projected_join_x": 79.97454106847512,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 265,
+      "mission": 7,
+      "camera": [
+        368,
+        -504,
+        216
+      ],
+      "lines": [
+        16,
+        20
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        448,
+        -384
+      ],
+      "projected_join_x": 79.91631844943832,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 266,
+      "mission": 7,
+      "camera": [
+        440,
+        -288,
+        104
+      ],
+      "lines": [
+        7,
+        12
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 45,
+      "eye": 41,
+      "join": [
+        320,
+        -368
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 267,
+      "mission": 7,
+      "camera": [
+        56,
+        -288,
+        104
+      ],
+      "lines": [
+        8,
+        19
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 49,
+      "eye": 41,
+      "join": [
+        -64,
+        -368
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 268,
+      "mission": 7,
+      "camera": [
+        -77,
+        -412,
+        248
+      ],
+      "lines": [
+        15,
+        18
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        64,
+        -384
+      ],
+      "projected_join_x": 80.02545893152491,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 269,
+      "mission": 7,
+      "camera": [
+        -56,
+        -464,
+        232
+      ],
+      "lines": [
+        15,
+        18
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        64,
+        -384
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 270,
+      "mission": 7,
+      "camera": [
+        307,
+        -412,
+        248
+      ],
+      "lines": [
+        16,
+        20
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        448,
+        -384
+      ],
+      "projected_join_x": 80.02545893152491,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 271,
+      "mission": 7,
+      "camera": [
+        328,
+        -464,
+        232
+      ],
+      "lines": [
+        16,
+        20
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 12,
+      "eye": 97,
+      "join": [
+        448,
+        -384
+      ],
+      "projected_join_x": 80.0836815505617,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 272,
+      "mission": 7,
+      "camera": [
+        307,
+        -340,
+        8
+      ],
+      "lines": [
+        7,
+        20
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 45,
+      "eye": 41,
+      "join": [
+        448,
+        -368
+      ],
+      "projected_join_x": 79.97454106847513,
+      "selected_columns": 8,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 273,
+      "mission": 7,
+      "camera": [
+        461,
+        -340,
+        120
+      ],
+      "lines": [
+        7,
+        12
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 45,
+      "eye": 41,
+      "join": [
+        320,
+        -368
+      ],
+      "projected_join_x": 80.0254589315249,
+      "selected_columns": 8,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 274,
+      "mission": 7,
+      "camera": [
+        -77,
+        -340,
+        8
+      ],
+      "lines": [
+        8,
+        11
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 49,
+      "eye": 41,
+      "join": [
+        64,
+        -368
+      ],
+      "projected_join_x": 79.97454106847513,
+      "selected_columns": 8,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 275,
+      "mission": 7,
+      "camera": [
+        77,
+        -340,
+        120
+      ],
+      "lines": [
+        8,
+        19
+      ],
+      "scene": "E1M7 canonicalowner46 wall-ended rise",
+      "original_sector": 49,
+      "eye": 41,
+      "join": [
+        -64,
+        -368
+      ],
+      "projected_join_x": 80.0254589315249,
+      "selected_columns": 8,
+      "kind": "wall-ended rise",
+      "canonical_owner": 46
+    },
+    {
+      "index": 25,
+      "mission": 8,
+      "camera": [
+        459,
+        -220,
+        24
+      ],
+      "lines": [
+        17,
+        18
+      ],
+      "scene": "Phobos Anomaly visible entrance join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        512,
+        -256
+      ],
+      "projected_join_x": 80.60895362712404,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 196,
+      "mission": 8,
+      "camera": [
+        373,
+        -228,
+        152
+      ],
+      "lines": [
+        13,
+        14
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        320,
+        -192
+      ],
+      "projected_join_x": 80.60895362712405,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 197,
+      "mission": 8,
+      "camera": [
+        420,
+        -267,
+        88
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        384,
+        -320
+      ],
+      "projected_join_x": 80.60895362712405,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 198,
+      "mission": 8,
+      "camera": [
+        412,
+        -181,
+        216
+      ],
+      "lines": [
+        15,
+        16
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        448,
+        -128
+      ],
+      "projected_join_x": 80.60895362712407,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 199,
+      "mission": 8,
+      "camera": [
+        372,
+        -257,
+        56
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        384,
+        -320
+      ],
+      "projected_join_x": 80.65025716336861,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 200,
+      "mission": 8,
+      "camera": [
+        383,
+        -180,
+        120
+      ],
+      "lines": [
+        13,
+        14
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        320,
+        -192
+      ],
+      "projected_join_x": 80.65025716336862,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 201,
+      "mission": 8,
+      "camera": [
+        460,
+        -191,
+        184
+      ],
+      "lines": [
+        15,
+        16
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        448,
+        -128
+      ],
+      "projected_join_x": 80.65025716336864,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 202,
+      "mission": 8,
+      "camera": [
+        449,
+        -268,
+        248
+      ],
+      "lines": [
+        17,
+        18
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        512,
+        -256
+      ],
+      "projected_join_x": 80.65025716336864,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 203,
+      "mission": 8,
+      "camera": [
+        357,
+        -281,
+        176
+      ],
+      "lines": [
+        13,
+        14
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        320,
+        -192
+      ],
+      "projected_join_x": 79.89648365634592,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 204,
+      "mission": 8,
+      "camera": [
+        359,
+        -165,
+        240
+      ],
+      "lines": [
+        15,
+        16
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        448,
+        -128
+      ],
+      "projected_join_x": 79.89648365634592,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 205,
+      "mission": 8,
+      "camera": [
+        475,
+        -167,
+        48
+      ],
+      "lines": [
+        17,
+        18
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        512,
+        -256
+      ],
+      "projected_join_x": 79.89648365634588,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 206,
+      "mission": 8,
+      "camera": [
+        473,
+        -283,
+        112
+      ],
+      "lines": [
+        19,
+        20
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        384,
+        -320
+      ],
+      "projected_join_x": 79.89648365634588,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 207,
+      "mission": 8,
+      "camera": [
+        412,
+        -267,
+        40
+      ],
+      "lines": [
+        18,
+        19
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        448,
+        -320
+      ],
+      "projected_join_x": 79.39104637287598,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 208,
+      "mission": 8,
+      "camera": [
+        373,
+        -220,
+        104
+      ],
+      "lines": [
+        13,
+        20
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        320,
+        -256
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 209,
+      "mission": 8,
+      "camera": [
+        420,
+        -181,
+        168
+      ],
+      "lines": [
+        14,
+        15
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        384,
+        -128
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 210,
+      "mission": 8,
+      "camera": [
+        459,
+        -228,
+        232
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        512,
+        -192
+      ],
+      "projected_join_x": 79.39104637287596,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 211,
+      "mission": 8,
+      "camera": [
+        372,
+        -191,
+        200
+      ],
+      "lines": [
+        14,
+        15
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        384,
+        -128
+      ],
+      "projected_join_x": 79.34974283663139,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 212,
+      "mission": 8,
+      "camera": [
+        449,
+        -180,
+        8
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        512,
+        -192
+      ],
+      "projected_join_x": 79.3497428366314,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 213,
+      "mission": 8,
+      "camera": [
+        460,
+        -257,
+        72
+      ],
+      "lines": [
+        18,
+        19
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        448,
+        -320
+      ],
+      "projected_join_x": 79.3497428366314,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 214,
+      "mission": 8,
+      "camera": [
+        383,
+        -268,
+        136
+      ],
+      "lines": [
+        13,
+        20
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        320,
+        -256
+      ],
+      "projected_join_x": 79.34974283663139,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 215,
+      "mission": 8,
+      "camera": [
+        475,
+        -281,
+        208
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        512,
+        -192
+      ],
+      "projected_join_x": 80.1035163436541,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 216,
+      "mission": 8,
+      "camera": [
+        359,
+        -283,
+        16
+      ],
+      "lines": [
+        18,
+        19
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        448,
+        -320
+      ],
+      "projected_join_x": 80.10351634365412,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 217,
+      "mission": 8,
+      "camera": [
+        357,
+        -167,
+        80
+      ],
+      "lines": [
+        13,
+        20
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        320,
+        -256
+      ],
+      "projected_join_x": 80.10351634365412,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 218,
+      "mission": 8,
+      "camera": [
+        473,
+        -165,
+        144
+      ],
+      "lines": [
+        14,
+        15
+      ],
+      "scene": "E1M8 sector1 visible join",
+      "original_sector": 0,
+      "eye": 17,
+      "join": [
+        384,
+        -128
+      ],
+      "projected_join_x": 80.10351634365414,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 219,
+      "mission": 8,
+      "camera": [
+        699,
+        2664,
+        144
+      ],
+      "lines": [
+        225,
+        226
+      ],
+      "scene": "E1M8 sector41 visible join",
+      "original_sector": 31,
+      "eye": 41,
+      "join": [
+        640,
+        2688
+      ],
+      "projected_join_x": 79.49104378340098,
+      "selected_columns": 15,
+      "kind": "joined rises"
+    },
+    {
+      "index": 220,
+      "mission": 8,
+      "camera": [
+        133,
+        2664,
+        240
+      ],
+      "lines": [
+        201,
+        225
+      ],
+      "scene": "E1M8 sector41 visible join",
+      "original_sector": 31,
+      "eye": 41,
+      "join": [
+        192,
+        2688
+      ],
+      "projected_join_x": 80.50895621659907,
+      "selected_columns": 15,
+      "kind": "joined rises"
+    },
+    {
+      "index": 26,
+      "mission": 9,
+      "camera": [
+        -389,
+        1209,
+        48
+      ],
+      "lines": [
+        472,
+        473
+      ],
+      "scene": "Military Base visible shallow join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -352,
+        1120
+      ],
+      "projected_join_x": 79.89648365634588,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 221,
+      "mission": 9,
+      "camera": [
+        -432,
+        1173,
+        24
+      ],
+      "lines": [
+        472,
+        473
+      ],
+      "scene": "E1M9 sector39 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -352,
+        1120
+      ],
+      "projected_join_x": 79.6851036246183,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 222,
+      "mission": 9,
+      "camera": [
+        -365,
+        1122,
+        184
+      ],
+      "lines": [
+        491,
+        492
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -384,
+        1216
+      ],
+      "projected_join_x": 79.75271873847514,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 223,
+      "mission": 9,
+      "camera": [
+        -286,
+        1021,
+        248
+      ],
+      "lines": [
+        483,
+        484
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -192,
+        1040
+      ],
+      "projected_join_x": 79.75271873847515,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 224,
+      "mission": 9,
+      "camera": [
+        -387,
+        1054,
+        56
+      ],
+      "lines": [
+        486,
+        487
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -368,
+        960
+      ],
+      "projected_join_x": 79.75271873847512,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 225,
+      "mission": 9,
+      "camera": [
+        -315,
+        1040,
+        88
+      ],
+      "lines": [
+        486,
+        487
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -368,
+        960
+      ],
+      "projected_join_x": 79.68510362461834,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 226,
+      "mission": 9,
+      "camera": [
+        -315,
+        985,
+        144
+      ],
+      "lines": [
+        488,
+        489
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -448,
+        1040
+      ],
+      "projected_join_x": 79.9535741263745,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 227,
+      "mission": 9,
+      "camera": [
+        -281,
+        1123,
+        240
+      ],
+      "lines": [
+        481,
+        482
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -192,
+        1160
+      ],
+      "projected_join_x": 79.89648365634592,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 228,
+      "mission": 9,
+      "camera": [
+        -354,
+        1179,
+        120
+      ],
+      "lines": [
+        490,
+        491
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -448,
+        1160
+      ],
+      "projected_join_x": 79.75271873847514,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 229,
+      "mission": 9,
+      "camera": [
+        -217,
+        1093,
+        80
+      ],
+      "lines": [
+        485,
+        486
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -272,
+        960
+      ],
+      "projected_join_x": 79.95357412637449,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 230,
+      "mission": 9,
+      "camera": [
+        -245,
+        1080,
+        216
+      ],
+      "lines": [
+        481,
+        482
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -192,
+        1160
+      ],
+      "projected_join_x": 79.68510362461835,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 231,
+      "mission": 9,
+      "camera": [
+        -251,
+        1209,
+        80
+      ],
+      "lines": [
+        470,
+        471
+      ],
+      "scene": "E1M9 sector39 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -288,
+        1120
+      ],
+      "projected_join_x": 80.10351634365412,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 232,
+      "mission": 9,
+      "camera": [
+        -208,
+        1173,
+        104
+      ],
+      "lines": [
+        470,
+        471
+      ],
+      "scene": "E1M9 sector39 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -288,
+        1120
+      ],
+      "projected_join_x": 80.31489637538168,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 233,
+      "mission": 9,
+      "camera": [
+        -275,
+        1122,
+        200
+      ],
+      "lines": [
+        480,
+        481
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -256,
+        1216
+      ],
+      "projected_join_x": 80.24728126152488,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 234,
+      "mission": 9,
+      "camera": [
+        -354,
+        1021,
+        136
+      ],
+      "lines": [
+        488,
+        489
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -448,
+        1040
+      ],
+      "projected_join_x": 80.24728126152488,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 235,
+      "mission": 9,
+      "camera": [
+        -253,
+        1054,
+        72
+      ],
+      "lines": [
+        485,
+        486
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -272,
+        960
+      ],
+      "projected_join_x": 80.24728126152489,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 236,
+      "mission": 9,
+      "camera": [
+        -325,
+        1040,
+        40
+      ],
+      "lines": [
+        485,
+        486
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -272,
+        960
+      ],
+      "projected_join_x": 80.3148963753817,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 237,
+      "mission": 9,
+      "camera": [
+        -421,
+        1127,
+        208
+      ],
+      "lines": [
+        491,
+        492
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -384,
+        1216
+      ],
+      "projected_join_x": 80.1035163436541,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 238,
+      "mission": 9,
+      "camera": [
+        -325,
+        985,
+        240
+      ],
+      "lines": [
+        483,
+        484
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -192,
+        1040
+      ],
+      "projected_join_x": 80.04642587362557,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 239,
+      "mission": 9,
+      "camera": [
+        -359,
+        1123,
+        144
+      ],
+      "lines": [
+        490,
+        491
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -448,
+        1160
+      ],
+      "projected_join_x": 80.10351634365414,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 240,
+      "mission": 9,
+      "camera": [
+        -286,
+        1179,
+        8
+      ],
+      "lines": [
+        481,
+        482
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -192,
+        1160
+      ],
+      "projected_join_x": 80.24728126152489,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 241,
+      "mission": 9,
+      "camera": [
+        -423,
+        1093,
+        48
+      ],
+      "lines": [
+        486,
+        487
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -368,
+        960
+      ],
+      "projected_join_x": 80.04642587362551,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 242,
+      "mission": 9,
+      "camera": [
+        -395,
+        1080,
+        168
+      ],
+      "lines": [
+        490,
+        491
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -448,
+        1160
+      ],
+      "projected_join_x": 80.3148963753817,
+      "selected_columns": 26,
+      "kind": "joined rises"
+    },
+    {
+      "index": 243,
+      "mission": 9,
+      "camera": [
+        -219,
+        1127,
+        176
+      ],
+      "lines": [
+        480,
+        481
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -256,
+        1216
+      ],
+      "projected_join_x": 79.89648365634592,
+      "selected_columns": 25,
+      "kind": "joined rises"
+    },
+    {
+      "index": 244,
+      "mission": 9,
+      "camera": [
+        -345,
+        1179,
+        240
+      ],
+      "lines": [
+        480,
+        481
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -256,
+        1216
+      ],
+      "projected_join_x": 79.89648365634592,
+      "selected_columns": 24,
+      "kind": "joined rises"
+    },
+    {
+      "index": 245,
+      "mission": 9,
+      "camera": [
+        -295,
+        1179,
+        144
+      ],
+      "lines": [
+        491,
+        492
+      ],
+      "scene": "E1M9 sector38 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -384,
+        1216
+      ],
+      "projected_join_x": 80.10351634365414,
+      "selected_columns": 23,
+      "kind": "joined rises"
+    },
+    {
+      "index": 246,
+      "mission": 9,
+      "camera": [
+        -333,
+        1214,
+        72
+      ],
+      "lines": [
+        472,
+        473
+      ],
+      "scene": "E1M9 sector39 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -352,
+        1120
+      ],
+      "projected_join_x": 80.24728126152489,
+      "selected_columns": 17,
+      "kind": "joined rises"
+    },
+    {
+      "index": 247,
+      "mission": 9,
+      "camera": [
+        -307,
+        1214,
+        56
+      ],
+      "lines": [
+        470,
+        471
+      ],
+      "scene": "E1M9 sector39 visible join",
+      "original_sector": 37,
+      "eye": 9,
+      "join": [
+        -288,
+        1120
+      ],
+      "projected_join_x": 79.75271873847512,
+      "selected_columns": 16,
+      "kind": "joined rises"
+    },
+    {
+      "index": 276,
+      "mission": 9,
+      "camera": [
+        -63,
+        140,
+        8
+      ],
+      "lines": [
+        21,
+        25
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 86,
+      "eye": 161,
+      "join": [
+        0,
+        128
+      ],
+      "projected_join_x": 79.3497428366314,
+      "selected_columns": 14,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 277,
+      "mission": 9,
+      "camera": [
+        -53,
+        208,
+        40
+      ],
+      "lines": [
+        21,
+        25
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 86,
+      "eye": 161,
+      "join": [
+        0,
+        128
+      ],
+      "projected_join_x": 80.3148963753817,
+      "selected_columns": 14,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 278,
+      "mission": 9,
+      "camera": [
+        1472,
+        0,
+        128
+      ],
+      "lines": [
+        63,
+        60
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 56,
+      "eye": 161,
+      "join": [
+        1408,
+        0
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 14,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 279,
+      "mission": 9,
+      "camera": [
+        628,
+        -703,
+        200
+      ],
+      "lines": [
+        102,
+        90
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 122,
+      "eye": 161,
+      "join": [
+        640,
+        -640
+      ],
+      "projected_join_x": 79.34974283663139,
+      "selected_columns": 14,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 280,
+      "mission": 9,
+      "camera": [
+        560,
+        -693,
+        232
+      ],
+      "lines": [
+        102,
+        90
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 122,
+      "eye": 161,
+      "join": [
+        640,
+        -640
+      ],
+      "projected_join_x": 80.3148963753817,
+      "selected_columns": 14,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 281,
+      "mission": 9,
+      "camera": [
+        -53,
+        48,
+        216
+      ],
+      "lines": [
+        21,
+        25
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 86,
+      "eye": 161,
+      "join": [
+        0,
+        128
+      ],
+      "projected_join_x": 79.68510362461835,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 282,
+      "mission": 9,
+      "camera": [
+        -37,
+        89,
+        48
+      ],
+      "lines": [
+        21,
+        31
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 86,
+      "eye": 161,
+      "join": [
+        0,
+        0
+      ],
+      "projected_join_x": 79.89648365634588,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 283,
+      "mission": 9,
+      "camera": [
+        -53,
+        36,
+        24
+      ],
+      "lines": [
+        21,
+        31
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 86,
+      "eye": 161,
+      "join": [
+        0,
+        0
+      ],
+      "projected_join_x": 80.60895362712404,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 284,
+      "mission": 9,
+      "camera": [
+        1463,
+        133,
+        80
+      ],
+      "lines": [
+        63,
+        60
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 56,
+      "eye": 161,
+      "join": [
+        1408,
+        0
+      ],
+      "projected_join_x": 79.95357412637449,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 285,
+      "mission": 9,
+      "camera": [
+        1461,
+        80,
+        88
+      ],
+      "lines": [
+        63,
+        60
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 56,
+      "eye": 161,
+      "join": [
+        1408,
+        0
+      ],
+      "projected_join_x": 79.68510362461834,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 286,
+      "mission": 9,
+      "camera": [
+        1445,
+        39,
+        176
+      ],
+      "lines": [
+        63,
+        54
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 56,
+      "eye": 161,
+      "join": [
+        1408,
+        128
+      ],
+      "projected_join_x": 79.89648365634592,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 287,
+      "mission": 9,
+      "camera": [
+        720,
+        -693,
+        152
+      ],
+      "lines": [
+        102,
+        90
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 122,
+      "eye": 161,
+      "join": [
+        640,
+        -640
+      ],
+      "projected_join_x": 79.68510362461834,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 288,
+      "mission": 9,
+      "camera": [
+        679,
+        -677,
+        240
+      ],
+      "lines": [
+        102,
+        89
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 122,
+      "eye": 161,
+      "join": [
+        768,
+        -640
+      ],
+      "projected_join_x": 79.89648365634592,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 289,
+      "mission": 9,
+      "camera": [
+        732,
+        -693,
+        216
+      ],
+      "lines": [
+        102,
+        89
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 122,
+      "eye": 161,
+      "join": [
+        768,
+        -640
+      ],
+      "projected_join_x": 80.60895362712407,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 290,
+      "mission": 9,
+      "camera": [
+        627,
+        796,
+        8
+      ],
+      "lines": [
+        133,
+        124
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 25,
+      "eye": 161,
+      "join": [
+        768,
+        768
+      ],
+      "projected_join_x": 79.97454106847513,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 291,
+      "mission": 9,
+      "camera": [
+        827,
+        792,
+        112
+      ],
+      "lines": [
+        133,
+        124
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 25,
+      "eye": 161,
+      "join": [
+        768,
+        768
+      ],
+      "projected_join_x": 80.50895621659905,
+      "selected_columns": 13,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 292,
+      "mission": 9,
+      "camera": [
+        -28,
+        141,
+        56
+      ],
+      "lines": [
+        21,
+        31
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 86,
+      "eye": 161,
+      "join": [
+        0,
+        0
+      ],
+      "projected_join_x": 80.02545893152487,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 293,
+      "mission": 9,
+      "camera": [
+        1436,
+        -13,
+        184
+      ],
+      "lines": [
+        63,
+        54
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 56,
+      "eye": 161,
+      "join": [
+        1408,
+        128
+      ],
+      "projected_join_x": 80.02545893152491,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 294,
+      "mission": 9,
+      "camera": [
+        1472,
+        128,
+        128
+      ],
+      "lines": [
+        63,
+        54
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 56,
+      "eye": 161,
+      "join": [
+        1408,
+        128
+      ],
+      "projected_join_x": 80.00000000000001,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 295,
+      "mission": 9,
+      "camera": [
+        627,
+        -668,
+        248
+      ],
+      "lines": [
+        102,
+        89
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 122,
+      "eye": 161,
+      "join": [
+        768,
+        -640
+      ],
+      "projected_join_x": 80.02545893152491,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 296,
+      "mission": 9,
+      "camera": [
+        781,
+        796,
+        120
+      ],
+      "lines": [
+        133,
+        122
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 25,
+      "eye": 161,
+      "join": [
+        640,
+        768
+      ],
+      "projected_join_x": 80.0254589315249,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    },
+    {
+      "index": 297,
+      "mission": 9,
+      "camera": [
+        581,
+        792,
+        16
+      ],
+      "lines": [
+        133,
+        122
+      ],
+      "scene": "E1M9 canonicalowner28 wall-ended rise",
+      "original_sector": 25,
+      "eye": 161,
+      "join": [
+        640,
+        768
+      ],
+      "projected_join_x": 79.49104378340097,
+      "selected_columns": 12,
+      "kind": "wall-ended rise",
+      "canonical_owner": 28
+    }
+  ],
+  "rejected": [
+    {
+      "index": 6,
+      "mission": 1,
+      "camera": [
+        1368,
+        -3144,
+        0
+      ],
+      "lines": [
+        164,
+        165
+      ],
+      "scene": "Hangar side platform",
+      "original_sector": 15,
+      "eye": 49,
+      "join": [
+        1672,
+        -3104
+      ],
+      "projected_join_x": 69.47368421052632,
+      "selected_columns": 4,
+      "kind": "joined rises"
+    },
+    {
+      "index": 7,
+      "mission": 2,
+      "camera": [
+        104,
+        344,
+        192
+      ],
+      "lines": [
+        394,
+        395
+      ],
+      "scene": "Nuclear Plant three-sector join",
+      "original_sector": 112,
+      "eye": 81,
+      "join": [
+        128,
+        416
+      ],
+      "projected_join_x": 106.66666666666669,
+      "selected_columns": 0,
+      "kind": "joined rises"
+    },
+    {
+      "index": 9,
+      "mission": 3,
+      "camera": [
+        -3144,
+        -840,
+        64
+      ],
+      "lines": [
+        282,
+        283
+      ],
+      "scene": "Toxin Refinery raised step",
+      "original_sector": 153,
+      "eye": 145,
+      "join": [
+        -3160,
+        -896
+      ],
+      "projected_join_x": 102.85714285714286,
+      "selected_columns": 3,
+      "kind": "joined rises"
+    },
+    {
+      "index": 10,
+      "mission": 3,
+      "camera": [
+        -1224,
+        -2328,
+        224
+      ],
+      "lines": [
+        485,
+        486
+      ],
+      "scene": "Toxin Refinery angled platform",
+      "original_sector": 60,
+      "eye": 105,
+      "join": [
+        -1120,
+        -2192
+      ],
+      "projected_join_x": 69.33333333333334,
+      "selected_columns": 0,
+      "kind": "joined rises"
+    },
+    {
+      "index": 11,
+      "mission": 4,
+      "camera": [
+        -488,
+        -120,
+        192
+      ],
+      "lines": [
+        616,
+        618
+      ],
+      "scene": "Command Control tall platform",
+      "original_sector": 25,
+      "eye": 217,
+      "join": [
+        -480,
+        24
+      ],
+      "projected_join_x": 84.44444444444446,
+      "selected_columns": 0,
+      "kind": "joined rises"
+    },
+    {
+      "index": 15,
+      "mission": 7,
+      "camera": [
+        1272,
+        -504,
+        128
+      ],
+      "lines": [
+        426,
+        427
+      ],
+      "scene": "Computer Station shallow join",
+      "original_sector": 26,
+      "eye": 57,
+      "join": [
+        1128,
+        -400
+      ],
+      "projected_join_x": 137.7777777777778,
+      "selected_columns": 0,
+      "kind": "joined rises"
+    },
+    {
+      "index": 16,
+      "mission": 7,
+      "camera": [
+        -728,
+        408,
+        128
+      ],
+      "lines": [
+        885,
+        886
+      ],
+      "scene": "Computer Station tall platform",
+      "original_sector": 76,
+      "eye": 73,
+      "join": [
+        -912,
+        384
+      ],
+      "projected_join_x": 69.56521739130436,
+      "selected_columns": 3,
+      "kind": "joined rises"
+    },
+    {
+      "index": 17,
+      "mission": 8,
+      "camera": [
+        520,
+        2776,
+        32
+      ],
+      "lines": [
+        225,
+        226
+      ],
+      "scene": "Phobos Anomaly three-height join",
+      "original_sector": 46,
+      "eye": 97,
+      "join": [
+        640,
+        2688
+      ],
+      "projected_join_x": 67.69230769230771,
+      "selected_columns": 0,
+      "kind": "joined rises"
+    },
+    {
+      "index": 18,
+      "mission": 8,
+      "camera": [
+        40,
+        -216,
+        0
+      ],
+      "lines": [
+        13,
+        14
+      ],
+      "scene": "Phobos Anomaly entrance join",
+      "original_sector": 6,
+      "eye": 57,
+      "join": [
+        320,
+        -192
+      ],
+      "projected_join_x": 73.14285714285714,
+      "selected_columns": 0,
+      "kind": "joined rises"
+    },
+    {
+      "index": 19,
+      "mission": 9,
+      "camera": [
+        -568,
+        1224,
+        32
+      ],
+      "lines": [
+        490,
+        491
+      ],
+      "scene": "Military Base near shallow join",
+      "original_sector": 43,
+      "eye": 17,
+      "join": [
+        -448,
+        1160
+      ],
+      "projected_join_x": 55.652173913043484,
+      "selected_columns": 0,
+      "kind": "joined rises"
+    },
+    {
+      "index": 20,
+      "mission": 9,
+      "camera": [
+        -504,
+        1288,
+        32
+      ],
+      "lines": [
+        470,
+        471
+      ],
+      "scene": "Military Base angled shallow join",
+      "original_sector": 43,
+      "eye": 17,
+      "join": [
+        -288,
+        1120
+      ],
+      "projected_join_x": 70.0,
+      "selected_columns": 0,
+      "kind": "joined rises"
+    }
+  ],
+  "labels": {
+    "8": "original lower wall",
+    "1": "floor",
+    "2": "ceiling",
+    "3": "sky"
+  },
+  "native_measurement": "Published BG edge ink within two pixels of original visible crest; no native depth data."
+}

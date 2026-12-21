@@ -1,0 +1,325 @@
+--- v49/source_bsp.c
++++ compiled-fast-compact/source_bsp.c
+@@ -3,13 +3,194 @@
+ #include "source_bsp.h"
+ #include "source_render.h"
+ #include "source_trig.inc"
+-#include "shore_math.inc"
++/* Signed 16x8 multiplication for camera dot products and plane coefficients.
++   SDCC register ABI: DE=value, A=factor; DEBC=signed 32-bit product.
++   Magnitudes fit in 24 bits, including -32768 * -128. AFE8..AFE9 is scratch
++   while edges are prepared, before either the rasterizer or sorter uses it. */
++static int32_t shore_multiply16(int16_t value, int16_t factor) NAKED {
++    value; factor;
++    __asm
++        ld a,d
++        xor b
++        and #0x80
++        ld (#0xafef),a
++        bit 7,d
++        jr z,52500$
++        ld a,e
++        cpl
++        add a,#1
++        ld e,a
++        ld a,d
++        cpl
++        adc a,#0
++        ld d,a
++52500$:
++        bit 7,b
++        jr z,52501$
++        ld a,c
++        cpl
++        add a,#1
++        ld c,a
++        ld a,b
++        cpl
++        adc a,#0
++        ld b,a
++52501$:
++        ld hl,#0
++        ld a,#16
++52502$:
++        bit 0,c
++        jr z,52503$
++        add hl,de
++        jr 52504$
++52503$:
++        or a
++52504$:
++        rr h
++        rr l
++        rr b
++        rr c
++        dec a
++        jr nz,52502$
++        ld d,h
++        ld e,l
++        ld a,(#0xafef)
++        or a
++        ret z
++        xor a
++        sub c
++        ld c,a
++        ld a,#0
++        sbc a,b
++        ld b,a
++        ld a,#0
++        sbc a,e
++        ld e,a
++        ld a,#0
++        sbc a,d
++        ld d,a
++        ret
++    __endasm;
++}
++
++/* Multiply staged signed32 AF38..AF3B by signed8 AF3C, returning DEBC.
++   Horner arithmetic retains the low 32 product bits. The operand is read
++   directly in two's-complement form, so INT32_MIN requires no abs overflow.
++   No additional scratch is written, and the staged inputs remain unchanged. */
++static int32_t shore_scale(void) NAKED {
++    __asm
++        ld a,(#0xaf3c)
++        bit 7,a
++        jr z,52600$
++        cpl
++        inc a
++52600$:
++        ld c,a
++        ld b,#8
++        ld de,#0
++        ld hl,#0
++52601$:
++        add hl,hl
++        rl e
++        rl d
++        sla c
++        jr nc,52602$
++        ld a,(#0xaf38)
++        add a,l
++        ld l,a
++        ld a,(#0xaf39)
++        adc a,h
++        ld h,a
++        ld a,(#0xaf3a)
++        adc a,e
++        ld e,a
++        ld a,(#0xaf3b)
++        adc a,d
++        ld d,a
++52602$:
++        dec b
++        jr nz,52601$
++        ld b,h
++        ld c,l
++        ld a,(#0xaf3c)
++        bit 7,a
++        ret z
++        xor a
++        sub c
++        ld c,a
++        ld a,#0
++        sbc a,b
++        ld b,a
++        ld a,#0
++        sbc a,e
++        ld e,a
++        ld a,#0
++        sbc a,d
++        ld d,a
++        ret
++    __endasm;
++}
++
+ #include "shore_divide.inc"
++
++/* Lab-only specialization of the exact signed16x16 ABI. Its first operand
++   is frequently an axis normal (0/+1/-1); all other values tail-call v49. */
++static int32_t source_multiply16(int16_t value,int16_t factor) NAKED {
++    value;factor;
++    __asm
++        ld a,d
++        or e
++        jr z,53090$
++        ld a,d
++        or a
++        jr nz,53091$
++        ld a,e
++        cp #1
++        jr z,53092$
++        jp _shore_multiply16
++53091$:
++        inc a
++        jp nz,_shore_multiply16
++        ld a,e
++        inc a
++        jp nz,_shore_multiply16
++        ld a,b
++        add a,a
++        sbc a,a
++        ld d,a
++        ld e,a
++        xor a
++        sub c
++        ld c,a
++        ld a,#0
++        sbc b
++        ld b,a
++        ld a,#0
++        sbc e
++        ld e,a
++        ld a,#0
++        sbc d
++        ld d,a
++        ret
++53090$:
++        ld bc,#0
++        ld de,#0
++        ret
++53092$:
++        ld a,b
++        add a,a
++        sbc a,a
++        ld d,a
++        ld e,a
++        ret
++    __endasm;
++}
+ 
+ /* This path owns the old geometry-only plane workspace for one draw. The
+    normal renderer, gameplay line cache, and persisted room fan never run
+    while it is live. Original BSP ordering supplies the visibility order;
+    there is no grid marcher or post-render source-geometry repair here. */
++typedef struct { int16_t x,y,dx,dy;uint16_t children[2]; } SourceHotNode;
+ typedef struct {
+     uint16_t x,y;
+     int32_t z,l;
+@@ -32,7 +213,7 @@
+     uint8_t opaque,sky,same_planes;
+ } SourceState;
+ #define S ((SourceState *)0xa400u)
+-#define NODE ((SourceBspNode *)0xa400u)
++#define NODE ((SourceHotNode *)0xa400u)
+ #define LEAF ((SourceBspLeaf *)0xa41cu)
+ #define SEG ((SourceBspSeg *)0xa420u)
+ #define CANVAS ((uint8_t *)SOURCE_BSP_CANVAS_ADDR)
+@@ -77,7 +258,7 @@
+     int16_t y=(int16_t)(G.y-NODE->y);
+     if (!NODE->dx) return x<=0 ? NODE->dy<0 : NODE->dy>0;
+     if (!NODE->dy) return y>=0 ? NODE->dx<0 : NODE->dx>0;
+-    return shore_multiply16(NODE->dx,y)-shore_multiply16(NODE->dy,x)<=0;
++    return source_multiply16(NODE->dx,y)-source_multiply16(NODE->dy,x)<=0;
+ }
+ static void read_vertex(uint16_t id,ProjectedVertex *out) {
+     SWITCH_RAM(1);
+@@ -88,10 +269,10 @@
+     }
+     SWITCH_RAM(3);
+     copy_rom(&source,SOURCE_BSP_VERTICES_OFFSET+id*SOURCE_BSP_VERTEX_BYTES,out,4u);
+-    out->z=shore_multiply16((int16_t)(out->x-G.x),S->cs)+
+-           shore_multiply16((int16_t)(out->y-G.y),S->sn);
+-    out->l=shore_multiply16((int16_t)(out->y-G.y),S->cs)-
+-           shore_multiply16((int16_t)(out->x-G.x),S->sn);
++    out->z=source_multiply16((int16_t)(out->x-G.x),S->cs)+
++           source_multiply16((int16_t)(out->y-G.y),S->sn);
++    out->l=source_multiply16((int16_t)(out->y-G.y),S->cs)-
++           source_multiply16((int16_t)(out->x-G.x),S->sn);
+     if (out->z>0) {
+         int32_t n=scale32(out->l,80);
+         int32_t q=divide(n,out->z);
+@@ -116,40 +297,39 @@
+ static const int8_t far_floor[14]={3,1,-1,-4,-6,-9,-11,-13,-16,-18,-21,-23,-25,-28};
+ static const int8_t dark_floor[14]={4,3,2,0,-1,-2,-3,-4,-6,-7,-8,-9,-10,-12};
+ static const int8_t mid_floor[14]={4,4,3,3,2,1,1,0,0,-1,-2,-2,-3,-3};
+-static const uint8_t source_floor_rows[2048]={7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,1,1,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,1,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,1,1,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,1,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,1,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,1,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,0,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,0,0,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,0,0,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,1,0,0,0,0,0,0,0,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,1,0,0,0,0,0,0,2,2,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,0,0,0,0,0,2,2,2,2,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,0,0,0,0,0,2,2,2,2,2,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,0,0,0,0,2,2,2,2,2,2,2,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,1,0,0,2,2,2,2,2,2,2,2,2,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,0,0,2,2,2,2,2,2,2,2,2,2,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,1,0,2,2,2,2,2,2,2,2,2,2,2,2,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,2,2,2,2,2,2,2,2,2,2,2,2,2,2,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7};
+ static void floor_span(uint8_t first,uint8_t end,uint8_t sector) {
+     int16_t relative=(int16_t)SECT[sector].floor-G.view_floor;
++    uint8_t *dst=CANVAS+(uint16_t)S->col*28u+first;
+     if (relative< -32) relative=-32;
+     if (relative>31) relative=31;
+-    if(first<end) memcpy(CANVAS+(uint16_t)S->col*28u+first,
+-       source_floor_rows+(uint16_t)(relative+32)*32u+first,end-first);
++    for (;first<end;++first) {
++        uint8_t ink=7;
++        if (first>=14 && relative<6) {
++            uint8_t row=first-14;
++            ink=relative<=far_floor[row] ? 7 : relative<=dark_floor[row] ? 1 :
++                relative<=mid_floor[row] ? 0 : 2;
++        }
++        *dst++=ink;
++    }
+ }
+ static uint8_t minimum(uint8_t a,uint8_t b) { return a<b?a:b; }
+ static uint8_t maximum(uint8_t a,uint8_t b) { return a>b?a:b; }
++typedef struct {int16_t nx,ny;int32_t plane;} SourceCompiledPlane;
++#define DESC ((SourceCompiledPlane*)0xa400u)
++static const Rom lab_planes={241u,(const uint8_t*)0xc000u};
+ static uint8_t project_segment(void) {
+     read_vertex(SEG->a,A);
+     read_vertex(SEG->b,B);
+     if (A->z<=0 && B->z<=0) return 0;
+-    S->dx=(int16_t)(B->x-A->x);
+-    S->dy=(int16_t)(B->y-A->y);
+-    if (!S->dx && !S->dy) return 0;
+-    if (!S->dx) { S->nx=S->dy<0?-1:1;S->ny=0; }
+-    else if (!S->dy) { S->nx=0;S->ny=S->dx<0?1:-1; }
+-    else {
+-        uint16_t a=S->dx<0?-S->dx:S->dx;
+-        uint16_t b=S->dy<0?-S->dy:S->dy;
+-        while (b) { uint16_t remainder=a%b;a=b;b=remainder; }
+-        S->nx=S->dy/(int16_t)a;
+-        S->ny=-S->dx/(int16_t)a;
+-    }
+-    S->plane=shore_multiply16(S->nx,(int16_t)(A->x-G.x))+
+-             shore_multiply16(S->ny,(int16_t)(A->y-G.y));
++    copy_rom(&lab_planes,S->seg_id*8u,(void*)0xa400u,8u);
++    S->nx=DESC->nx;S->ny=DESC->ny;
++    S->plane=DESC->plane-source_multiply16(S->nx,(int16_t)G.x)-source_multiply16(S->ny,(int16_t)G.y);
+     if (S->plane<=0) return 0;
+     S->start=A->z>0?A->screen:-64;
+     S->end=B->z>0?B->screen:224;
+     if (S->start>=S->end || S->end<=4 || S->start>156) return 0;
+-    S->along=shore_multiply16(S->nx,S->cs)+shore_multiply16(S->ny,S->sn);
+-    S->across=shore_multiply16(S->ny,S->cs)-shore_multiply16(S->nx,S->sn);
++    S->along=source_multiply16(S->nx,S->cs)+source_multiply16(S->ny,S->sn);
++    S->across=source_multiply16(S->ny,S->cs)-source_multiply16(S->nx,S->sn);
+     return 1;
+ }
+ static uint8_t paint_segment(void) {
+@@ -254,29 +434,29 @@
+     uint8_t guard=0;
+     while (!(S->child&SOURCE_BSP_CHILD_LEAF)) {
+         if (++guard>32u || S->child>=SOURCE_BSP_NODE_COUNT) { release_workspace();return 0; }
+-        copy_rom(&source,SOURCE_BSP_NODES_OFFSET+S->child*28u,NODE,28u);
++        copy_rom(&source,SOURCE_BSP_NODES_OFFSET+S->child*12u,NODE,12u);
+         S->child=NODE->children[source_side()];
+     }
+-    copy_rom(&source,SOURCE_BSP_LEAVES_OFFSET+(S->child&32767u)*4u,LEAF,4u);
++    copy_rom(&source,4716u+(S->child&32767u)*4u,LEAF,4u);
+     memset(S->owner,LEAF->sector,20u);
+     S->owner_count[LEAF->sector]=20u;
+     S->child=SOURCE_BSP_ROOT;
+     for (;;) {
+         while (!(S->child&SOURCE_BSP_CHILD_LEAF)) {
+             if (S->child>=SOURCE_BSP_NODE_COUNT || S->stack_count>=32u) { release_workspace();return 0; }
+-            copy_rom(&source,SOURCE_BSP_NODES_OFFSET+S->child*28u,NODE,28u);
++            copy_rom(&source,SOURCE_BSP_NODES_OFFSET+S->child*12u,NODE,12u);
+             S->side=source_side();
+             S->stack[S->stack_count++]=NODE->children[S->side^1u];
+             S->child=NODE->children[S->side];
+         }
+         if ((S->child&32767u)>=SOURCE_BSP_LEAF_COUNT) { release_workspace();return 0; }
+-        copy_rom(&source,SOURCE_BSP_LEAVES_OFFSET+(S->child&32767u)*4u,LEAF,4u);
++        copy_rom(&source,4716u+(S->child&32767u)*4u,LEAF,4u);
+         /* All directed segs in a source leaf have its original sector.
+            With no open ray owning that sector none can alter this canvas. */
+         if (!S->owner_count[LEAF->sector]) goto next_leaf;
+         S->leaf_end=LEAF->first+LEAF->count;
+         for (S->seg_id=LEAF->first;S->seg_id<S->leaf_end;++S->seg_id) {
+-            copy_rom(&source,SOURCE_BSP_SEGS_OFFSET+S->seg_id*8u,SEG,8u);
++            copy_rom(&source,5664u+S->seg_id*8u,SEG,8u);
+             if (SEG->near==SEG->far || !S->owner_count[SEG->near]) continue;
+             if (SEG->a>=SOURCE_BSP_VERTEX_COUNT || SEG->b>=SOURCE_BSP_VERTEX_COUNT || !paint_segment()) {
+                 release_workspace();return 0;

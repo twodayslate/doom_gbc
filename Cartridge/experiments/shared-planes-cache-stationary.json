@@ -1,0 +1,337 @@
+{
+  "rom": "/private/tmp/doom-plane-audio-fixed/game.gbc",
+  "sha256": "978726b0fdc7b262e5d574cabb02794bf22b7180d3e8021f678ef19e61f38ac7",
+  "case": "stationary",
+  "phases": [
+    {
+      "phase": "stationary actor",
+      "position": [
+        1856,
+        1616
+      ],
+      "yaw": 0,
+      "snapshot_valid": 0,
+      "cache_valid": 1,
+      "visible_actors": 1,
+      "snapshot_hash": "646a73a11a69168d0d8b49a35a126babb051c9662cb9d767e757ecde59a368e9"
+    },
+    {
+      "phase": "actor moved",
+      "position": [
+        1856,
+        1616
+      ],
+      "yaw": 0,
+      "snapshot_valid": 0,
+      "cache_valid": 1,
+      "visible_actors": 1,
+      "snapshot_hash": "646a73a11a69168d0d8b49a35a126babb051c9662cb9d767e757ecde59a368e9"
+    },
+    {
+      "phase": "turn",
+      "position": [
+        1856,
+        1616
+      ],
+      "yaw": 58,
+      "snapshot_valid": 0,
+      "cache_valid": 1,
+      "visible_actors": 0,
+      "snapshot_hash": "646a73a11a69168d0d8b49a35a126babb051c9662cb9d767e757ecde59a368e9"
+    },
+    {
+      "phase": "move",
+      "position": [
+        1872,
+        1664
+      ],
+      "yaw": 58,
+      "snapshot_valid": 0,
+      "cache_valid": 1,
+      "visible_actors": 0,
+      "snapshot_hash": "1f376ab889fa69a0d3fcd657913acaec010fe961ed1c1781ab9c4043c3136919"
+    }
+  ],
+  "projected": [
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 0
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 1
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 5
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 11
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 18
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 26
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 28
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 33
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 38
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 41
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 43
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 46
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 51
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 53
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 56
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 58
+    },
+    {
+      "position": [
+        1856,
+        1616
+      ],
+      "key": [
+        1856,
+        1616
+      ],
+      "valid": 1,
+      "yaw": 58
+    },
+    {
+      "position": [
+        1856,
+        1620
+      ],
+      "key": [
+        1856,
+        1620
+      ],
+      "valid": 1,
+      "yaw": 58
+    },
+    {
+      "position": [
+        1858,
+        1633
+      ],
+      "key": [
+        1858,
+        1633
+      ],
+      "valid": 1,
+      "yaw": 58
+    },
+    {
+      "position": [
+        1862,
+        1659
+      ],
+      "key": [
+        1862,
+        1659
+      ],
+      "valid": 1,
+      "yaw": 58
+    },
+    {
+      "position": [
+        1865,
+        1664
+      ],
+      "key": [
+        1865,
+        1664
+      ],
+      "valid": 1,
+      "yaw": 58
+    },
+    {
+      "position": [
+        1869,
+        1664
+      ],
+      "key": [
+        1869,
+        1664
+      ],
+      "valid": 1,
+      "yaw": 58
+    },
+    {
+      "position": [
+        1872,
+        1664
+      ],
+      "key": [
+        1872,
+        1664
+      ],
+      "valid": 1,
+      "yaw": 58
+    }
+  ],
+  "stationary_snapshot_observed": false,
+  "minimum_observed_sp": 53048,
+  "first_crash": [],
+  "failure": null
+}

@@ -1,0 +1,793 @@
+{
+  "wad_sha256": "1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771",
+  "catalog_sha256": "db6e65130b4b82e7061bc6a2d67d26e32a90d97b534fcc531d3abe10187abf2a",
+  "pc_renderer": "/private/tmp/doom-upper-joins-reference/doomgeneric",
+  "pc_renderer_sha256": "c3f2090318f3681287c5c69298db27ec75ea717087c45dead5abe312b7e71ffa",
+  "clearance_renderer": "/private/tmp/doom-surface-joins-clearance/doomgeneric",
+  "clearance_renderer_sha256": "38dada4138b91bd6fdb4a16c305fb030deb7874ee344dfa4e3b96eceb69ec0b5",
+  "instrumentation_patches": {
+    "pc-surface-capture.patch": "fcb01dd490fb9d3ec11837162aa98cafc9d213821b80fd5805a575561e4d4477",
+    "pc-surface-join-capture.patch": "5c74fd05945f85607790e13f505059000935b8c895bc6a026febc61179380739",
+    "pc-upper-offer-capture.patch": "d5c30535e7e0d8b00411deb154ce34cfd3b5baf574ebe9a8c7935cf7172a14aa",
+    "pc-surface-join-clearance.patch": "dd5859b9186bb94f7e2aab7fe28df650dbac709b583119405d45cfc0cef8c1db"
+  },
+  "method": "Original software-renderer upper-wall tag9 and finite WAD rays. Actual original P_CheckPosition/P_TryMove clearance plus finite sector polygon containment. Non-player Things hidden. Every requested neighbor is retained, including ineligible probes.",
+  "cases": [
+    {
+      "case": 0,
+      "neighbor": "reported",
+      "mission": 3,
+      "camera": [
+        -2433,
+        -955,
+        72
+      ],
+      "lines": [
+        349,
+        350
+      ],
+      "owner": 156,
+      "scene": "Toxin Refinery ceiling fork",
+      "original_sector": 159,
+      "original_eye": 153,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          -2433,
+          -955,
+          72
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 112,
+        "support_floor": 112,
+        "support_eye_delta": 0,
+        "ceiling": 184,
+        "drop_floor": 112,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 78,
+      "core_samples": 54,
+      "expected_columns": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "case": 0,
+      "neighbor": "yaw_minus4",
+      "mission": 3,
+      "camera": [
+        -2433,
+        -955,
+        68
+      ],
+      "lines": [
+        349,
+        350
+      ],
+      "owner": 156,
+      "scene": "Toxin Refinery ceiling fork",
+      "original_sector": 159,
+      "original_eye": 153,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          -2433,
+          -955,
+          68
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 112,
+        "support_floor": 112,
+        "support_eye_delta": 0,
+        "ceiling": 184,
+        "drop_floor": 112,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 74,
+      "core_samples": 52,
+      "expected_columns": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "case": 0,
+      "neighbor": "yaw_plus4",
+      "mission": 3,
+      "camera": [
+        -2433,
+        -955,
+        76
+      ],
+      "lines": [
+        349,
+        350
+      ],
+      "owner": 156,
+      "scene": "Toxin Refinery ceiling fork",
+      "original_sector": 159,
+      "original_eye": 153,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          -2433,
+          -955,
+          76
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 112,
+        "support_floor": 112,
+        "support_eye_delta": 0,
+        "ceiling": 184,
+        "drop_floor": 112,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 85,
+      "core_samples": 59,
+      "expected_columns": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "case": 0,
+      "neighbor": "x_minus4",
+      "mission": 3,
+      "camera": [
+        -2437,
+        -955,
+        72
+      ],
+      "lines": [
+        349,
+        350
+      ],
+      "owner": 156,
+      "scene": "Toxin Refinery ceiling fork",
+      "original_sector": 159,
+      "original_eye": 153,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          -2437,
+          -955,
+          72
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 112,
+        "support_floor": 112,
+        "support_eye_delta": 0,
+        "ceiling": 184,
+        "drop_floor": 112,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 75,
+      "core_samples": 51,
+      "expected_columns": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "case": 0,
+      "neighbor": "x_plus4",
+      "mission": 3,
+      "camera": [
+        -2429,
+        -955,
+        72
+      ],
+      "lines": [
+        349,
+        350
+      ],
+      "owner": 156,
+      "scene": "Toxin Refinery ceiling fork",
+      "original_sector": 173,
+      "original_eye": 153,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          -2429,
+          -955,
+          72
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 112,
+        "support_floor": 112,
+        "support_eye_delta": 0,
+        "ceiling": 184,
+        "drop_floor": 112,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 74,
+      "core_samples": 50,
+      "expected_columns": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "case": 1,
+      "neighbor": "reported",
+      "mission": 8,
+      "camera": [
+        389,
+        2638,
+        240
+      ],
+      "lines": [
+        223,
+        226
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly left ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          389,
+          2638,
+          240
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 28,
+      "core_samples": 18,
+      "expected_columns": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "case": 1,
+      "neighbor": "yaw_minus4",
+      "mission": 8,
+      "camera": [
+        389,
+        2638,
+        236
+      ],
+      "lines": [
+        223,
+        226
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly left ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          389,
+          2638,
+          236
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 29,
+      "core_samples": 19,
+      "expected_columns": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "case": 1,
+      "neighbor": "yaw_plus4",
+      "mission": 8,
+      "camera": [
+        389,
+        2638,
+        244
+      ],
+      "lines": [
+        223,
+        226
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly left ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          389,
+          2638,
+          244
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 24,
+      "core_samples": 14,
+      "expected_columns": [
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "case": 1,
+      "neighbor": "x_minus4",
+      "mission": 8,
+      "camera": [
+        385,
+        2638,
+        240
+      ],
+      "lines": [
+        223,
+        226
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly left ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          385,
+          2638,
+          240
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 32,
+      "core_samples": 22,
+      "expected_columns": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "case": 1,
+      "neighbor": "x_plus4",
+      "mission": 8,
+      "camera": [
+        393,
+        2638,
+        240
+      ],
+      "lines": [
+        223,
+        226
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly left ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          393,
+          2638,
+          240
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 24,
+      "core_samples": 14,
+      "expected_columns": [
+        7,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "case": 2,
+      "neighbor": "reported",
+      "mission": 8,
+      "camera": [
+        389,
+        2638,
+        248
+      ],
+      "lines": [
+        228,
+        229
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly right ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          389,
+          2638,
+          248
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 27,
+      "core_samples": 19,
+      "expected_columns": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "case": 2,
+      "neighbor": "yaw_minus4",
+      "mission": 8,
+      "camera": [
+        389,
+        2638,
+        244
+      ],
+      "lines": [
+        228,
+        229
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly right ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          389,
+          2638,
+          244
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 23,
+      "core_samples": 16,
+      "expected_columns": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "case": 2,
+      "neighbor": "yaw_plus4",
+      "mission": 8,
+      "camera": [
+        389,
+        2638,
+        252
+      ],
+      "lines": [
+        228,
+        229
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly right ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          389,
+          2638,
+          252
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 30,
+      "core_samples": 22,
+      "expected_columns": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "case": 2,
+      "neighbor": "x_minus4",
+      "mission": 8,
+      "camera": [
+        385,
+        2638,
+        248
+      ],
+      "lines": [
+        228,
+        229
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly right ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          385,
+          2638,
+          248
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 30,
+      "core_samples": 22,
+      "expected_columns": [
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "case": 2,
+      "neighbor": "x_plus4",
+      "mission": 8,
+      "camera": [
+        393,
+        2638,
+        248
+      ],
+      "lines": [
+        228,
+        229
+      ],
+      "owner": 31,
+      "scene": "Phobos Anomaly right ceiling fork",
+      "original_sector": 40,
+      "original_eye": 65,
+      "inside_original_sector_polygon": true,
+      "clearance": {
+        "camera": [
+          393,
+          2638,
+          248
+        ],
+        "original_check_position": true,
+        "opening_fits": true,
+        "head_fits": true,
+        "step_reachable": true,
+        "bsp_floor": 24,
+        "support_floor": 24,
+        "support_eye_delta": 0,
+        "ceiling": 208,
+        "drop_floor": 8,
+        "radius": 16,
+        "height": 56,
+        "blocking_linedef": null,
+        "local_practical_footprint": true
+      },
+      "practical_player_footprint": true,
+      "reference_eye_eligible": true,
+      "visible_samples": 26,
+      "core_samples": 18,
+      "expected_columns": [
+        10,
+        11,
+        12
+      ]
+    }
+  ]
+}

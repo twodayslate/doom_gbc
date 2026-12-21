@@ -1,0 +1,7370 @@
+{
+  "mission": 6,
+  "wad_sha256": "1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771",
+  "pc_renderer": "/private/tmp/doom-surface-joins-clearance/doomgeneric",
+  "pc_renderer_sha256": "38dada4138b91bd6fdb4a16c305fb030deb7874ee344dfa4e3b96eceb69ec0b5",
+  "fixture_sha256": "bfa81e9c01c5b665bede87aa5eab4031dad1b560532297d7b964040b3ffdb9fe",
+  "original_pixels_sha256": "b24c27f7ef64073e9cd03cd7cb5677501906e1a03bade90dad9ad9f47de9b3eb",
+  "original_surface_labels_sha256": "cfbf58209fe3bf28769b4bc7ee2d6f22008c540424f94f9eec0db620bb32afd9",
+  "original_collision_log_sha256": "5b6f8cd0e5653a5bffe864530f6e430a5076dfb6956ee20490ae9799271c937f",
+  "method": "Fixed cameras, actual original PC pixel/surface output and original player collision; finite original WAD rays. Native geometry never selects expected labels.",
+  "labels": {
+    "1": "floor",
+    "2": "ceiling",
+    "3": "sky",
+    "4-6": "wall",
+    "8": "lower wall"
+  },
+  "scene": "Central Processing diagonal wall endpoint and ceiling opening",
+  "cases": [
+    {
+      "index": 0,
+      "mission": 6,
+      "camera": [
+        -1136,
+        -1520,
+        124
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 167,
+      "containing_sectors": [
+        167
+      ],
+      "boundary_sectors": [
+        167,
+        168
+      ],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 94,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 16.448120202039824
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 94,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 17.24329023673263
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.119249563835293
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 246.3270956279724
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 634.1737347342352
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 652.2929842980705
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 966.3601443866611
+            },
+            {
+              "linedef": 903,
+              "near": 181,
+              "far": 182,
+              "perpendicular_world_units": 989.5061662128495
+            },
+            {
+              "linedef": 154,
+              "near": 182,
+              "far": null,
+              "perpendicular_world_units": 1042.1530968875757
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 19.088969412671734
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 279.23690521605
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 668.1139294435106
+            },
+            {
+              "linedef": 148,
+              "near": 184,
+              "far": null,
+              "perpendicular_world_units": 686.0093697358989
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 20.1683548442798
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 322.2963665705834
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 705.8924195497931
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 21.37712393196708
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 448.91960257130864
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 748.1993376188478
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 22.74002325499879
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 477.5404883549746
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 795.9008139249577
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 24.288540017727968
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 412.0820641496281
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 850.0989006204788
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 26.06336482187251
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 407.9625495539347
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 912.2177687655379
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 28.11801932587096
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 403.92458390649506
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 630.1223508941323
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 30.524346624859838
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 399.96576945410646
+            },
+            {
+              "linedef": 123,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 941.3468625846785
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 33.381084660240944
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 361.8722820461484
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 36.82775096328567
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 328.0738837640573
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 41.068119583361586
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 300.0496395107013
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 46.41202734903393
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 276.4363045218465
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 53.35470237953773
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 256.26846458943436
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 62.739816099695474
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 238.843282001125
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 76.13135163210289
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 223.6369085913767
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 96.79095088848159
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 210.25091783007352
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 132.83924883038975
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 198.37688856406086
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "mission": 6,
+      "camera": [
+        -1136,
+        -1520,
+        128
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 167,
+      "containing_sectors": [
+        167
+      ],
+      "boundary_sectors": [
+        167,
+        168
+      ],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.410256410256412
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 218.94736842105263
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 574.3589743589744
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 590.7692307692308
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 858.9473684210526
+            },
+            {
+              "linedef": 903,
+              "near": 181,
+              "far": 182,
+              "perpendicular_world_units": 912.0000000000001
+            },
+            {
+              "linedef": 154,
+              "near": 182,
+              "far": null,
+              "perpendicular_world_units": 926.3157894736842
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 17.2972972972973
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 244.70588235294116
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 605.4054054054054
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 622.7027027027027
+            },
+            {
+              "linedef": 153,
+              "near": 183,
+              "far": null,
+              "perpendicular_world_units": 853.3333333333348
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.285714285714285
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 277.3333333333333
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 640.0
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 19.393939393939394
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 319.99999999999994
+            },
+            {
+              "linedef": 111,
+              "near": 178,
+              "far": 179,
+              "perpendicular_world_units": 365.71428571428595
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 407.2727272727273
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 678.7878787878789
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 20.64516129032258
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 433.5483870967742
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 722.5806451612902
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 22.068965517241377
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 463.4482758620689
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 772.4137931034483
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 23.7037037037037
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 400.0
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 829.6296296296296
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 25.599999999999998
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 400.0
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 895.9999999999999
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 27.82608695652174
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 400.0
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 624.0
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 30.476190476190474
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 400.0
+            },
+            {
+              "linedef": 123,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 943.1578947368422
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 33.68421052631578
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 365.7142857142858
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 37.647058823529406
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 333.9130434782609
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 42.66666666666666
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 307.20000000000005
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 49.23076923076922
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 284.44444444444446
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 58.18181818181817
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 264.82758620689657
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 71.1111111111111
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 247.74193548387095
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 91.4285714285714
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 232.72727272727275
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 127.99999999999993
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 219.42857142857142
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 213.33333333333326
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 393.8461538461538
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "mission": 6,
+      "camera": [
+        -1136,
+        -1520,
+        132
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 167,
+      "containing_sectors": [
+        167
+      ],
+      "boundary_sectors": [
+        167,
+        168
+      ],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.531407380338404
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 245.45427242696442
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 578.5992583118442
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 17.520909819172793
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 278.11581130003464
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 613.2318436710476
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.636409049281394
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 391.3645900349092
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 652.2743167248486
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 19.90360683342708
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 417.9757435019687
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 696.6262391699477
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 21.355705382452857
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 426.837619036302
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 747.44968838585
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 23.03635871015387
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 384.87723442795925
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 806.2725548553855
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 25.00413662589177
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 388.54162546632625
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 875.144781906212
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 27.33949031367143
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 392.2764640875327
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 611.9512839765509
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 30.15602350384569
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 396.0838015315422
+            },
+            {
+              "linedef": 123,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 934.6703704867466
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 33.61953080659565
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 366.2921594983181
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 37.98185804417887
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 337.41623191045153
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 43.645054579326526
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 312.76037786247014
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 51.292974088644755
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 291.4624802127356
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 62.19063404020964
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 272.88027905998547
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 78.96813401564152
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 256.5254871836049
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 108.14224617045325
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 242.02025813135762
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 171.5023424339744
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 229.0676329520608
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 414.15270532675527
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 1283,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 379.3523852081178
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 413.8389656815831
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 1283,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 361.85864444487606
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 394.7548848489557
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "mission": 6,
+      "camera": [
+        -1128,
+        -1512,
+        124
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 167,
+      "containing_sectors": [
+        167
+      ],
+      "boundary_sectors": [],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 8.224060101019912
+            },
+            {
+              "linedef": 94,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 24.672180303059736
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 8.621645118366315
+            },
+            {
+              "linedef": 94,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 25.864935355098943
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 9.059624781917645
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 27.178874345752938
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 255.80121469058673
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 643.2333595161529
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 661.3526090799882
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 975.8342634492755
+            },
+            {
+              "linedef": 903,
+              "near": 181,
+              "far": 182,
+              "perpendicular_world_units": 998.1860448638395
+            },
+            {
+              "linedef": 154,
+              "near": 182,
+              "far": null,
+              "perpendicular_world_units": 1051.62721595019
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 9.544484706335867
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 28.6334541190076
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 289.9767861858981
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 677.6584141498465
+            },
+            {
+              "linedef": 148,
+              "near": 184,
+              "far": null,
+              "perpendicular_world_units": 686.0093697358989
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 10.0841774221399
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 30.252532266419703
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 334.692380669452
+            },
+            {
+              "linedef": 111,
+              "near": 178,
+              "far": 179,
+              "perpendicular_world_units": 432.5689846818135
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 433.61962915201576
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 715.9765969719331
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 10.68856196598354
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 32.06568589795062
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 459.6081645372922
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 758.8878995848313
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 11.370011627499395
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 34.110034882498184
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 488.910499982474
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 807.270825552457
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 12.144270008863982
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 36.43281002659195
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 420.32370543262067
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 862.2431706293428
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 13.031682410936256
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 39.09504723280877
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 416.1218005450134
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 925.2494511764742
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 14.05900966293548
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 42.17702898880644
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 412.003075584625
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 638.2008425722622
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 15.262173312429919
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 45.786519937289754
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 403.43436967914795
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 16.690542330120472
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 50.07162699036142
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 361.8722820461484
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 18.413875481642837
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 55.241626444928514
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 328.0738837640573
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 20.534059791680793
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 61.602179375042375
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 300.0496395107013
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 23.206013674516964
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 69.61804102355089
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 276.4363045218465
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 26.677351189768864
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 80.03205356930658
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 256.26846458943436
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 31.369908049847734
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 94.10972414954321
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 238.843282001125
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 38.06567581605145
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 114.19702744815433
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 223.6369085913767
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 48.39547544424076
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 145.18642633272236
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 210.25091783007352
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 66.41962441519485
+            },
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 199.2588732455846
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "mission": 6,
+      "camera": [
+        -1128,
+        -1512,
+        128
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 167,
+      "containing_sectors": [
+        167
+      ],
+      "boundary_sectors": [],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 8.205128205128206
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 24.615384615384617
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 227.36842105263156
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 582.5641025641027
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 598.974358974359
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 867.3684210526316
+            },
+            {
+              "linedef": 903,
+              "near": 181,
+              "far": 182,
+              "perpendicular_world_units": 920.0000000000001
+            },
+            {
+              "linedef": 154,
+              "near": 182,
+              "far": null,
+              "perpendicular_world_units": 934.7368421052631
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 8.64864864864865
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 25.945945945945947
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 254.1176470588235
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 614.0540540540541
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 631.3513513513514
+            },
+            {
+              "linedef": 153,
+              "near": 183,
+              "far": null,
+              "perpendicular_world_units": 853.3333333333348
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 9.142857142857142
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 27.428571428571427
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 287.99999999999994
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 649.1428571428571
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 9.696969696969697
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 29.09090909090909
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 332.30769230769226
+            },
+            {
+              "linedef": 111,
+              "near": 178,
+              "far": 179,
+              "perpendicular_world_units": 365.71428571428595
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 416.969696969697
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 688.4848484848485
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 10.32258064516129
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 30.96774193548387
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 443.8709677419355
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 732.9032258064516
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 11.034482758620689
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 33.103448275862064
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 465.4545454545456
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 783.448275862069
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 11.851851851851851
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 35.55555555555555
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 408.0
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 841.4814814814814
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 12.8
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 38.4
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 408.0
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 908.7999999999998
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 13.91304347826087
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 41.73913043478261
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 408.0
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 632.0
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 15.238095238095235
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 45.71428571428571
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 404.21052631578954
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 16.842105263157894
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 50.52631578947368
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 365.7142857142858
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 18.823529411764703
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 56.47058823529411
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 333.9130434782609
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 21.33333333333333
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 63.999999999999986
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 307.20000000000005
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 24.615384615384613
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 73.84615384615383
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 284.44444444444446
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 29.090909090909083
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 87.27272727272725
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 264.82758620689657
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 35.55555555555555
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 106.66666666666666
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 247.74193548387095
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 45.714285714285694
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 137.1428571428571
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 232.72727272727275
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 63.99999999999997
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 191.9999999999999
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 219.42857142857142
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 106.6666666666666
+            },
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 319.9999999999999
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 319.9999999999975
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 393.8461538461538
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "mission": 6,
+      "camera": [
+        -1128,
+        -1512,
+        132
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 167,
+      "containing_sectors": [
+        167
+      ],
+      "boundary_sectors": [],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 8.265703690169202
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 24.797111070507608
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 254.89482136646305
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 586.8649620020134
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 8.760454909586395
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 26.28136472875919
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 288.8125732731129
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 621.9922985806339
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 9.318204524640695
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 27.95461357392209
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 400.6827945595499
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 661.5925212494893
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 9.951803416713538
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 29.85541025014062
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 427.9275469186822
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 706.5780425866612
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 10.67785269122643
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 32.03355807367929
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 426.837619036302
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 758.1275410770764
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 11.518179355076935
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 34.55453806523081
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 392.5747791165184
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 817.7907342104623
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 12.502068312945884
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 37.506204938837655
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 396.31245797565276
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 887.6468502191578
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 13.669745156835715
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 41.00923547050714
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 400.12199336928336
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 619.7968132583017
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 15.078011751922844
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 45.23403525576854
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 400.57301592289144
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 16.809765403297824
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 50.429296209893465
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 366.2921594983181
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 18.990929022089436
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 56.9727870662683
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 337.41623191045153
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 21.822527289663263
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 65.46758186898978
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 312.76037786247014
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 25.646487044322377
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 76.93946113296712
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 291.4624802127356
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 31.09531702010482
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 93.28595106031446
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 272.88027905998547
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 39.48406700782077
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 118.4522010234623
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 256.5254871836049
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 54.07112308522661
+            },
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 162.21336925567985
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 242.02025813135762
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 85.75117121698719
+            },
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 257.25351365096157
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 207.07635266337775
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 434.86198953204695
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 1283,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 379.3523852081178
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 413.8389656815831
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 1283,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 361.85864444487606
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 394.7548848489557
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "mission": 6,
+      "camera": [
+        -1144,
+        -1512,
+        124
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 167,
+      "containing_sectors": [
+        167
+      ],
+      "boundary_sectors": [
+        167,
+        168
+      ],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.448120202039824
+            },
+            {
+              "linedef": 97,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 113.17483272264666
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 17.24329023673263
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 228.83194393228743
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 603.515158285642
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 620.7584485223746
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 872.9514898157632
+            },
+            {
+              "linedef": 151,
+              "near": 181,
+              "far": null,
+              "perpendicular_world_units": 940.7535472771817
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.119249563835293
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 255.80121469058673
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 634.1737347342352
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 652.2929842980705
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 975.8342634492755
+            },
+            {
+              "linedef": 903,
+              "near": 181,
+              "far": 182,
+              "perpendicular_world_units": 980.8262875618597
+            },
+            {
+              "linedef": 155,
+              "near": 182,
+              "far": null,
+              "perpendicular_world_units": 1050.2653167697788
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 19.088969412671734
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 289.9767861858981
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 668.1139294435106
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 20.1683548442798
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 334.692380669452
+            },
+            {
+              "linedef": 111,
+              "near": 178,
+              "far": 179,
+              "perpendicular_world_units": 378.4978615965868
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 423.53545172987583
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 705.8924195497931
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 21.37712393196708
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 448.91960257130864
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 748.1993376188478
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 22.74002325499879
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 466.4297553015726
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 795.9008139249577
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 24.288540017727968
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 403.84042286663555
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 850.0989006204788
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 26.06336482187251
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 399.803298562856
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 912.2177687655379
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 28.11801932587096
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 395.84609222836514
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 622.0438592160024
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 30.524346624859838
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 386.6246042758501
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 33.381084660240944
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 346.7942702942256
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 36.82775096328567
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 314.40413860722157
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 41.068119583361586
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 287.5475711977554
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 46.41202734903393
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 264.9181251667696
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 53.35470237953773
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 245.59061189820795
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 62.739816099695474
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 228.89147858441146
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 76.13135163210289
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 214.31870406673602
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 96.79095088848159
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 201.49046292048712
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 132.83924883038975
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 190.11118487389166
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "mission": 6,
+      "camera": [
+        -1144,
+        -1512,
+        128
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 167,
+      "containing_sectors": [
+        167
+      ],
+      "boundary_sectors": [
+        167,
+        168
+      ],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.410256410256412
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 227.36842105263156
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 574.3589743589744
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 590.7692307692308
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 867.3684210526316
+            },
+            {
+              "linedef": 903,
+              "near": 181,
+              "far": 182,
+              "perpendicular_world_units": 904.0000000000001
+            },
+            {
+              "linedef": 154,
+              "near": 182,
+              "far": null,
+              "perpendicular_world_units": 934.7368421052631
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 17.2972972972973
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 254.1176470588235
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 605.4054054054054
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 622.7027027027027
+            },
+            {
+              "linedef": 153,
+              "near": 183,
+              "far": null,
+              "perpendicular_world_units": 746.666666666668
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.285714285714285
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 287.99999999999994
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 640.0
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 19.393939393939394
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 407.2727272727273
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 678.7878787878789
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 20.64516129032258
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 433.5483870967742
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 722.5806451612902
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 22.068965517241377
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 436.3636363636365
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 772.4137931034483
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 23.7037037037037
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 392.0
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 829.6296296296296
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 25.599999999999998
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 392.0
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 895.9999999999999
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 27.82608695652174
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 392.0
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 616.0
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 30.476190476190474
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 387.3684210526316
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 33.68421052631578
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 350.47619047619054
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 37.647058823529406
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 320.0
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 42.66666666666666
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 294.40000000000003
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 49.23076923076922
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 272.5925925925926
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 58.18181818181817
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 253.79310344827587
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 71.1111111111111
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 237.41935483870967
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 91.4285714285714
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 223.03030303030306
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 127.99999999999993
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 210.28571428571428
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 213.33333333333326
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 385.6410256410256
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "mission": 6,
+      "camera": [
+        -1144,
+        -1512,
+        132
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 167,
+      "containing_sectors": [
+        167
+      ],
+      "boundary_sectors": [
+        167,
+        168
+      ],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.531407380338404
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 254.89482136646305
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 578.5992583118442
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 17.520909819172793
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 288.8125732731129
+            },
+            {
+              "linedef": 111,
+              "near": 178,
+              "far": 179,
+              "perpendicular_world_units": 338.7683281096859
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 367.9391062026286
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 613.2318436710476
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.636409049281394
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 391.3645900349092
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 652.2743167248486
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 19.90360683342708
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 417.9757435019687
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 696.6262391699477
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 21.355705382452857
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 400.16026784653315
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 747.44968838585
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 23.03635871015387
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 377.17968973940003
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 806.2725548553855
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 25.00413662589177
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 380.77079295699974
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 875.144781906212
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 27.33949031367143
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 384.43093480578204
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 604.1057546948003
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 30.15602350384569
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 383.88247359277096
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 33.61953080659565
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 351.02998618588816
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 37.98185804417887
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 323.35722224751606
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 43.645054579326526
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 299.7286954515339
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 51.292974088644755
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 279.3182102038716
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 62.19063404020964
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 261.5102674324861
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 78.96813401564152
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 245.8369252176214
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 108.14224617045325
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 231.93608070921772
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 171.5023424339744
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 219.52314824572494
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 414.15270532675527
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 1283,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 370.7307400897515
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 405.2173205632168
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 1283,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 353.63458434385615
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 386.5308247479358
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "mission": 6,
+      "camera": [
+        -1160,
+        -1512,
+        124
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 168,
+      "containing_sectors": [
+        168
+      ],
+      "boundary_sectors": [],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.224060101019912
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 207.00706838256045
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 567.4601469703739
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 583.9082671724137
+            },
+            {
+              "linedef": 146,
+              "near": 183,
+              "far": null,
+              "perpendicular_world_units": 679.0489963358801
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.621645118366315
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 228.83194393228743
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 594.8935131672757
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 612.1368034040083
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 872.9514898157632
+            },
+            {
+              "linedef": 151,
+              "near": 181,
+              "far": null,
+              "perpendicular_world_units": 940.7535472771817
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.059624781917647
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 255.80121469058673
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 625.1141099523176
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 643.2333595161529
+            },
+            {
+              "linedef": 905,
+              "near": 183,
+              "far": null,
+              "perpendicular_world_units": 963.4665302598798
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.544484706335867
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 289.9767861858981
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 658.5694447371748
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 10.0841774221399
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 413.45127430773596
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 695.8082421276532
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 10.68856196598354
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 438.2310406053251
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 737.5107756528643
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 11.370011627499395
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 435.3344382814677
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 784.5308022974583
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 12.144270008863984
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 387.3571403006504
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 837.9546306116149
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 13.031682410936256
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 383.4847965806986
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 899.1860863546016
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 14.05900966293548
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 379.68910887210535
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 605.8868758597425
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 15.262173312429919
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 369.8148388725523
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.690542330120472
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 331.71625854230274
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.413875481642837
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 300.7343934503859
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 20.534059791680793
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 275.04550288480954
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 23.206013674516964
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 253.39994581169265
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 26.677351189768864
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 234.91275920698152
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 31.369908049847737
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 218.9396751676979
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 38.065675816051446
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 205.0004995420953
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 48.395475444240795
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 192.73000801090072
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 66.41962441519487
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 181.84548118372246
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "mission": 6,
+      "camera": [
+        -1160,
+        -1512,
+        128
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 168,
+      "containing_sectors": [
+        168
+      ],
+      "boundary_sectors": [],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.205128205128206
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 227.36842105263156
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 566.1538461538462
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 582.5641025641027
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 867.3684210526316
+            },
+            {
+              "linedef": 903,
+              "near": 181,
+              "far": 182,
+              "perpendicular_world_units": 888.0000000000001
+            },
+            {
+              "linedef": 154,
+              "near": 182,
+              "far": null,
+              "perpendicular_world_units": 934.7368421052631
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.64864864864865
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 254.1176470588235
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 596.7567567567568
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 614.0540540540541
+            },
+            {
+              "linedef": 153,
+              "near": 183,
+              "far": null,
+              "perpendicular_world_units": 640.0000000000011
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.142857142857142
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 287.99999999999994
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 630.8571428571429
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.696969696969697
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 397.5757575757576
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 669.0909090909091
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 10.32258064516129
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 423.22580645161287
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 712.258064516129
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 11.034482758620689
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 407.2727272727274
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 761.3793103448276
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 11.85185185185185
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 376.0
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 817.7777777777777
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 12.799999999999999
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 376.0
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 883.1999999999999
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 13.91304347826087
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 376.0
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 600.0
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 15.238095238095237
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 370.52631578947376
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.84210526315789
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 335.2380952380953
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.823529411764703
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 306.0869565217392
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 21.33333333333333
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 281.6
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 24.61538461538461
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 260.74074074074076
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 29.090909090909086
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 242.7586206896552
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 35.55555555555555
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 227.09677419354836
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 45.7142857142857
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 213.33333333333337
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 63.999999999999964
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 201.14285714285714
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 106.66666666666663
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 190.2702702702703
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 319.9999999999973
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "mission": 6,
+      "camera": [
+        -1160,
+        -1512,
+        132
+      ],
+      "category": "legal footprint at reference eye",
+      "native_assertions_eligible": true,
+      "original_sector": 168,
+      "containing_sectors": [
+        168
+      ],
+      "boundary_sectors": [],
+      "original_check_position": true,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": null,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.265703690169202
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 254.89482136646305
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 570.333554621675
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.760454909586397
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 288.8125732731129
+            },
+            {
+              "linedef": 111,
+              "near": 178,
+              "far": 179,
+              "perpendicular_world_units": 290.37285266544507
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 359.1786512930422
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 604.4713887614612
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.318204524640697
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 382.0463855102685
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 642.9561122002079
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.95180341671354
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 408.0239400852551
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 686.6744357532342
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 10.677852691226429
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 373.48291665676425
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 736.7718356946235
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 11.518179355076935
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 361.7846003622817
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 794.7543755003085
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 12.502068312945886
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 365.22912793834666
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 862.6427135932661
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 13.669745156835715
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 368.73987624228073
+            },
+            {
+              "linedef": 133,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 588.414696131299
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 15.078011751922846
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 367.1919312626505
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.809765403297824
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 335.76781287345824
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.990929022089436
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 309.2982125845806
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 21.822527289663263
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 286.69701304059765
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 25.646487044322377
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 267.1739401950077
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 31.09531702010482
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 250.1402558049867
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 39.48406700782076
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 235.14836325163785
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 54.071123085226624
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 221.85190328707782
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 85.7511712169872
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 209.97866353938906
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 207.07635266337763
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 396.59567544485043
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 168,
+              "far": 167,
+              "perpendicular_world_units": 113.17483272264695
+            },
+            {
+              "linedef": 1283,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 345.41052424283623
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 378.3067646469159
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "mission": 6,
+      "camera": [
+        -1144,
+        -1528,
+        124
+      ],
+      "category": "blocked legacy control",
+      "native_assertions_eligible": false,
+      "original_sector": 168,
+      "containing_sectors": [
+        168
+      ],
+      "boundary_sectors": [],
+      "original_check_position": false,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": 94,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 94,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 8.224060101019912
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 94,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 8.621645118366315
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.059624781917647
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 236.8529765653581
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 625.1141099523176
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 643.2333595161529
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 956.8860253240467
+            },
+            {
+              "linedef": 903,
+              "near": 181,
+              "far": 182,
+              "perpendicular_world_units": 980.8262875618597
+            },
+            {
+              "linedef": 154,
+              "near": 182,
+              "far": null,
+              "perpendicular_world_units": 1032.6789778249613
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.544484706335867
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 268.49702424620193
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 658.5694447371748
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 677.6584141498465
+            },
+            {
+              "linedef": 153,
+              "near": 183,
+              "far": null,
+              "perpendicular_world_units": 686.0093697358989
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 10.0841774221399
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 309.9003524717148
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 695.8082421276532
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 10.68856196598354
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 438.2310406053251
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 737.5107756528643
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 11.370011627499395
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 466.1704767274752
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 784.5308022974583
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 12.144270008863984
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 410.3437927091584
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 837.9546306116149
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 13.031682410936256
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 399.803298562856
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 899.1860863546016
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 14.05900966293548
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 395.84609222836514
+            },
+            {
+              "linedef": 132,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 626.7006577289516
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 15.262173312429919
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 391.9664540650243
+            },
+            {
+              "linedef": 123,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 941.3468625846785
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.690542330120472
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 361.8722820461484
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.413875481642837
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 328.0738837640573
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 20.534059791680793
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 300.0496395107013
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 23.206013674516964
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 276.4363045218465
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 26.677351189768864
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 256.26846458943436
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 31.369908049847737
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 238.843282001125
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 38.065675816051446
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 223.6369085913767
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 48.395475444240795
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 210.25091783007352
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 66.41962441519487
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 198.37688856406086
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "mission": 6,
+      "camera": [
+        -1144,
+        -1528,
+        128
+      ],
+      "category": "blocked legacy control",
+      "native_assertions_eligible": false,
+      "original_sector": 168,
+      "containing_sectors": [
+        168
+      ],
+      "boundary_sectors": [],
+      "original_check_position": false,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": 94,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.205128205128206
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 210.52631578947367
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 566.1538461538462
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 582.5641025641027
+            },
+            {
+              "linedef": 904,
+              "near": 183,
+              "far": 181,
+              "perpendicular_world_units": 850.5263157894736
+            },
+            {
+              "linedef": 903,
+              "near": 181,
+              "far": 182,
+              "perpendicular_world_units": 904.0000000000001
+            },
+            {
+              "linedef": 154,
+              "near": 182,
+              "far": null,
+              "perpendicular_world_units": 917.8947368421052
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.64864864864865
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 235.2941176470588
+            },
+            {
+              "linedef": 145,
+              "near": 178,
+              "far": 184,
+              "perpendicular_world_units": 596.7567567567568
+            },
+            {
+              "linedef": 149,
+              "near": 184,
+              "far": 183,
+              "perpendicular_world_units": 614.0540540540541
+            },
+            {
+              "linedef": 153,
+              "near": 183,
+              "far": null,
+              "perpendicular_world_units": 853.3333333333348
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.142857142857142
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 266.66666666666663
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 630.8571428571429
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.696969696969697
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 307.6923076923076
+            },
+            {
+              "linedef": 111,
+              "near": 178,
+              "far": 179,
+              "perpendicular_world_units": 365.71428571428595
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 397.5757575757576
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 669.0909090909091
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 10.32258064516129
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 423.22580645161287
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 712.258064516129
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 11.034482758620689
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 452.4137931034482
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 761.3793103448276
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 11.85185185185185
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 393.8461538461539
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 817.7777777777777
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 12.799999999999999
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 392.0
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 883.1999999999999
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 13.91304347826087
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 392.0
+            },
+            {
+              "linedef": 132,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 621.1764705882354
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 15.238095238095237
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 392.0
+            },
+            {
+              "linedef": 123,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 943.1578947368422
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.84210526315789
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 365.7142857142858
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.823529411764703
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 333.9130434782609
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 21.33333333333333
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 307.20000000000005
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 24.61538461538461
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 284.44444444444446
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 29.090909090909086
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 264.82758620689657
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 35.55555555555555
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 247.74193548387095
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 45.7142857142857
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 232.72727272727275
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 63.999999999999964
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 219.42857142857142
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 106.66666666666663
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 207.56756756756758
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 95,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 319.9999999999973
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "mission": 6,
+      "camera": [
+        -1144,
+        -1528,
+        132
+      ],
+      "category": "blocked legacy control",
+      "native_assertions_eligible": false,
+      "original_sector": 168,
+      "containing_sectors": [
+        168
+      ],
+      "boundary_sectors": [],
+      "original_check_position": false,
+      "opening_fits": true,
+      "head_fits": true,
+      "step_reachable": true,
+      "floor": 48,
+      "support_floor": 48,
+      "ceiling": 120,
+      "drop_floor": 48,
+      "eye": 89,
+      "radius": 16,
+      "height": 56,
+      "blocking_linedef": 94,
+      "finite_source_rays": [
+        {
+          "column": 0,
+          "lcd_x": 4,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.265703690169202
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 236.0137234874658
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 570.333554621675
+            }
+          ]
+        },
+        {
+          "column": 1,
+          "lcd_x": 12,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 8.760454909586397
+            },
+            {
+              "linedef": 107,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 267.4190493269564
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 604.4713887614612
+            }
+          ]
+        },
+        {
+          "column": 2,
+          "lcd_x": 20,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.318204524640697
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 382.0463855102685
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 642.9561122002079
+            }
+          ]
+        },
+        {
+          "column": 3,
+          "lcd_x": 28,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 9.95180341671354
+            },
+            {
+              "linedef": 110,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 408.0239400852551
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 686.6744357532342
+            }
+          ]
+        },
+        {
+          "column": 4,
+          "lcd_x": 36,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 10.677852691226429
+            },
+            {
+              "linedef": 109,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 426.837619036302
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 736.7718356946235
+            }
+          ]
+        },
+        {
+          "column": 5,
+          "lcd_x": 44,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 11.518179355076935
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 377.17968973940003
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 794.7543755003085
+            }
+          ]
+        },
+        {
+          "column": 6,
+          "lcd_x": 52,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 12.502068312945886
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 380.77079295699974
+            },
+            {
+              "linedef": 122,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 862.6427135932661
+            }
+          ]
+        },
+        {
+          "column": 7,
+          "lcd_x": 60,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 13.669745156835715
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 384.43093480578204
+            },
+            {
+              "linedef": 132,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 607.6578908942137
+            }
+          ]
+        },
+        {
+          "column": 8,
+          "lcd_x": 68,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 15.078011751922846
+            },
+            {
+              "linedef": 108,
+              "near": 179,
+              "far": 178,
+              "perpendicular_world_units": 388.1621255009114
+            },
+            {
+              "linedef": 123,
+              "near": 178,
+              "far": null,
+              "perpendicular_world_units": 934.6703704867466
+            }
+          ]
+        },
+        {
+          "column": 9,
+          "lcd_x": 76,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 16.809765403297824
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 366.2921594983181
+            }
+          ]
+        },
+        {
+          "column": 10,
+          "lcd_x": 84,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 18.990929022089436
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 337.41623191045153
+            }
+          ]
+        },
+        {
+          "column": 11,
+          "lcd_x": 92,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 21.822527289663263
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 312.76037786247014
+            }
+          ]
+        },
+        {
+          "column": 12,
+          "lcd_x": 100,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 25.646487044322377
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 291.4624802127356
+            }
+          ]
+        },
+        {
+          "column": 13,
+          "lcd_x": 108,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 31.09531702010482
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 272.88027905998547
+            }
+          ]
+        },
+        {
+          "column": 14,
+          "lcd_x": 116,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 39.48406700782076
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 256.5254871836049
+            }
+          ]
+        },
+        {
+          "column": 15,
+          "lcd_x": 124,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 54.071123085226624
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 242.02025813135762
+            }
+          ]
+        },
+        {
+          "column": 16,
+          "lcd_x": 132,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 85.7511712169872
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 229.0676329520608
+            }
+          ]
+        },
+        {
+          "column": 17,
+          "lcd_x": 140,
+          "intersections": [
+            {
+              "linedef": 120,
+              "near": 168,
+              "far": 179,
+              "perpendicular_world_units": 207.07635266337763
+            },
+            {
+              "linedef": 96,
+              "near": 179,
+              "far": null,
+              "perpendicular_world_units": 217.43099476602347
+            }
+          ]
+        },
+        {
+          "column": 18,
+          "lcd_x": 148,
+          "intersections": [
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 413.8389656815831
+            }
+          ]
+        },
+        {
+          "column": 19,
+          "lcd_x": 156,
+          "intersections": [
+            {
+              "linedef": 1285,
+              "near": 168,
+              "far": 167,
+              "perpendicular_world_units": 113.17483272264695
+            },
+            {
+              "linedef": 1283,
+              "near": 167,
+              "far": 168,
+              "perpendicular_world_units": 361.85864444487606
+            },
+            {
+              "linedef": 91,
+              "near": 168,
+              "far": null,
+              "perpendicular_world_units": 394.7548848489557
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "capture_patches": {
+    "pc-surface-capture.patch": "fcb01dd490fb9d3ec11837162aa98cafc9d213821b80fd5805a575561e4d4477",
+    "pc-surface-join-capture.patch": "5c74fd05945f85607790e13f505059000935b8c895bc6a026febc61179380739",
+    "pc-surface-join-clearance.patch": "dd5859b9186bb94f7e2aab7fe28df650dbac709b583119405d45cfc0cef8c1db"
+  }
+}

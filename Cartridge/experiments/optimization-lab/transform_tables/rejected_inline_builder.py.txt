@@ -1,0 +1,87 @@
+"""Reviewable v49 source-module variants plus authenticated experimental ROM data.
+Upper-bank axis products are complete; basis fixture covers explicitly listed
+quarter phases, falling back to unmodified arithmetic at every other yaw.
+"""
+from pathlib import Path
+import hashlib, importlib.util, json, re, struct, subprocess, sys
+R=Path(__file__).resolve().parents[3];O=R/'build/optimization-lab/transform_tables';L=R/'experiments/optimization-lab/transform_tables'
+spec=importlib.util.spec_from_file_location('variant',R/'experiments/optimization-lab/native_variant.py');v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
+base=R/'build/doom-source-bsp-v49.gbc';raw=base.read_bytes();src=(R/'build/optimization-lab/baseline-relink/source_bsp.c').read_text();assert hashlib.sha256(src.encode()).hexdigest()=='318667f453142b33b7fff0c3124bd9dc3ab9b8ec74d7fc4cba84220d81c99523'
+verts=list(struct.iter_unpack('<HH',raw[462*16384+16:462*16384+16+467*4]));xs=sorted({x for x,y in verts});ys=sorted({y for x,y in verts});coords=xs+ys;xi={x:i for i,x in enumerate(xs)};yi={y:150+i for i,y in enumerate(ys)}
+sin=list(map(int,re.findall(r'-?\d+',(R/'plugins/phobos/engine/include/source_trig.inc').read_text().split('[]={')[1].split('}')[0])))
+a=src.index('    out->z=shore_multiply16',src.index('static void read_vertex'))
+b=src.index('    if (out->z>0)',a);baseline=src[a:b]
+
+def output(name,s,payloads,meta):
+ path=L/(name+'.c');path.write_text(s);out=O/name;v.build(path,out)
+ rom=out/'diagnostic.gbc';data=bytearray(rom.read_bytes())
+ for bank,payload in payloads.items():
+  assert len(payload)<=16384 and raw[bank*16384:(bank+1)*16384]==b'\xff'*16384
+  data[bank*16384:bank*16384+len(payload)]=payload
+ data[0x14e:0x150]=b'\0\0';data[0x14e:0x150]=(sum(data)&65535).to_bytes(2,'big');rom.write_bytes(data)
+ report=json.loads((out/'identity.json').read_text());report.update(meta,sha256=hashlib.sha256(data).hexdigest(),table_banks={str(k):len(v)for k,v in payloads.items()});(out/'identity.json').write_text(json.dumps(report,indent=2))
+ print(name,rom,flush=True)
+
+# Source-style camera basis only: negative control, no new table/RAM pool.
+state='    int32_t camz,caml;\n'
+prep='''    S->camz=shore_multiply16(G.x,S->cs)+shore_multiply16(G.y,S->sn);
+    S->caml=shore_multiply16(G.y,S->cs)-shore_multiply16(G.x,S->sn);
+'''
+marker='    /* Locate the original leaf independently'
+s=src.replace('    uint8_t opaque,sky,same_planes;','    uint8_t opaque,sky,same_planes;\n'+state)
+s=s.replace(marker,prep+marker)
+s=s.replace(baseline,'''    out->z=shore_multiply16(out->x,S->cs)+shore_multiply16(out->y,S->sn)-S->camz;
+    out->l=shore_multiply16(out->y,S->cs)-shore_multiply16(out->x,S->sn)-S->caml;
+''')
+output('camera-only',s,{},dict(scope='all Hangar yaws; camera-basis algebra only',data_bytes=0))
+
+# All-yaw X/Y product table: four atomic native copy_rom calls per vertex.
+index=bytes(i for x,y in verts for i in (xi[x],yi[y]))
+tables='static const uint8_t axis_index[]={'+','.join(map(str,index))+'};\nstatic const Rom axis_rom[]={'+','.join('{'+str(241+i//84)+'u,(const uint8_t *)'+hex(0xc000+i%84*195)+'u}'for i in range(272))+'};\n'
+state+='    int32_t xc,xs,yc,ys;\n    uint8_t si,ci,ss,csign;\n'
+init='''    S->si=G.yaw&63u;S->ci=64u-S->si;
+    if(G.yaw&64u){uint8_t t=S->si;S->si=S->ci;S->ci=t;}
+    S->ss=(G.yaw&128u)!=0;S->csign=((uint8_t)(G.yaw+64u)&128u)!=0;
+'''
+body='''    S->xc=S->xs=S->yc=S->ys=0;
+    copy_rom(axis_rom+axis_index[id*2u],(uint16_t)S->ci*3u,&S->xc,3u);
+    copy_rom(axis_rom+axis_index[id*2u],(uint16_t)S->si*3u,&S->xs,3u);
+    copy_rom(axis_rom+axis_index[id*2u+1u],(uint16_t)S->ci*3u,&S->yc,3u);
+    copy_rom(axis_rom+axis_index[id*2u+1u],(uint16_t)S->si*3u,&S->ys,3u);
+    if(S->csign){S->xc=-S->xc;S->yc=-S->yc;}
+    if(S->ss){S->xs=-S->xs;S->ys=-S->ys;}
+    out->z=S->xc+S->ys-S->camz;out->l=S->yc-S->xs-S->caml;
+'''
+s=src.replace('    uint8_t opaque,sky,same_planes;','    uint8_t opaque,sky,same_planes;\n'+state).replace('static const Rom source=',tables+'static const Rom source=').replace(marker,prep+init+marker).replace(baseline,body)
+payloads={497+b:b''.join((coord*sin[p]&0xffffff).to_bytes(3,'little')for coord in coords[b*84:(b+1)*84]for p in range(65))for b in range(4)}
+output('axis-quarter-rom',s,payloads,dict(scope='all256 Hangar yaws',data_bytes=sum(map(len,payloads.values())),indices=len(index)))
+
+# Genuine per-vertex basis table and actual upper-bank copy_rom. Full set
+# would cost239104B; fixture tables cover all9 canonical fixed camera yaws.
+phases=sorted({yaw%64 for yaw in (64,220,129,61,128,128,28,0,0)})
+ptrs=[]
+for p in range(64):
+ if p not in phases:ptrs.append('{0u,(const uint8_t *)0u}')
+ else:
+  i=phases.index(p);ptrs.append('{'+str(241+i//4)+'u,(const uint8_t *)'+hex(0xc000+(i%4)*467*8)+'u}')
+tables='static const Rom basis_rom[]={'+','.join(ptrs)+'};\n'
+state='    int32_t camz,caml,basis_temp;\n    uint8_t phase,quadrant;\n'
+init='    S->phase=G.yaw&63u;S->quadrant=G.yaw>>6;\n'
+body='''    if(!basis_rom[S->phase].bank){
+'''+baseline+'''    }else{
+        copy_rom(basis_rom+S->phase,id*8u,&out->z,8u);
+        if(S->quadrant==1u){S->basis_temp=out->z;out->z=out->l;out->l=-S->basis_temp;}
+        else if(S->quadrant==2u){out->z=-out->z;out->l=-out->l;}
+        else if(S->quadrant==3u){S->basis_temp=out->z;out->z=-out->l;out->l=S->basis_temp;}
+        out->z-=S->camz;out->l-=S->caml;
+    }
+'''
+# Rom's bank field is b, not bank (inspect doom.h); use accessor-independent
+# byte address for the presence flag, exactly the first stored descriptor byte.
+body=body.replace('!basis_rom[S->phase].bank','!((const uint8_t *)(basis_rom+S->phase))[0]')
+s=src.replace('    uint8_t opaque,sky,same_planes;','    uint8_t opaque,sky,same_planes;\n'+state).replace('static const Rom source=',tables+'static const Rom source=').replace(marker,prep+init+marker).replace(baseline,body)
+payloads={}
+for i,p in enumerate(phases):
+ bank=497+i//4
+ payloads.setdefault(bank,bytearray()).extend(b''.join(struct.pack('<ii',x*sin[p+64]+y*sin[p],y*sin[p+64]-x*sin[p])for x,y in verts))
+output('basis-quarter-rom-fixture',s,payloads,dict(scope='only listed phases have tables; all other phases use exact baseline',phases=phases,data_bytes=sum(map(len,payloads.values())),all64_phase_data_bytes=467*64*8))

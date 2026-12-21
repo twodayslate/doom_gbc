@@ -1,0 +1,240 @@
+--- a/plugins/phobos/engine/src/data/access.c
++++ b/plugins/phobos/engine/src/data/access.c
+@@ -386,9 +386,7 @@
+     static const int8_t ahead_x[8] = {2,1,0,-1,-2,-1,0,1};
+     static const int8_t ahead_y[8] = {0,1,2,1,0,-1,-2,-1};
+     G.cache_yaw = G.yaw;
+-    /* A centered window stays resident across rotations. All octants get
+-       the same near-grid reach; the far-grid renderer supplies the rest. */
+-    (void)ahead_x; (void)ahead_y; (void)octant;
++    bx += ahead_x[octant]; by += ahead_y[octant];
+     G.cx = bx * 8;
+     G.cy = by * 8;
+     G.cache_anchor_x = travel_anchor(G.x >> 4, G.cx);
+--- a/plugins/phobos/engine/src/states/game.c
++++ b/plugins/phobos/engine/src/states/game.c
+@@ -809,6 +809,10 @@
+     G.turn_pending=0;
+     walk_tics(elapsed,frozen);
+     uint8_t turn=G.yaw!=old_yaw;
++    if (turn && (uint8_t)(G.yaw-G.cache_yaw-96)<=64) {
++        fill_cache();
++        G.redraw=2;
++    }
+     uint8_t moved = old_x!=G.x || old_y!=G.y;
+     if (moved) {
+         if (G.view_floor - SECT[G.support_sector].floor >= 5 && G.support_sector != s_before &&
+--- a/plugins/phobos/engine/src/states/performance.c
++++ b/plugins/phobos/engine/src/states/performance.c
+@@ -1278,9 +1278,41 @@
+         call 0xd600
+ 46817$:
+         ld a,(#_geometry_only)
+-        ld hl,#_view_mode
+-        or (hl)
+-        jr z,49968$
++        or a
++        jr nz,50941$
++        ld a,(#0xd1bc)
++        or a
++        jp z,49968$
++        ld a,(#0xd412)
++        inc a
++        jr nz,50940$
++        ld a,(#0xd410)
++        or a
++        jr z,50941$
++        ld a,(#0xd411)
++        or a
++        jr nz,50940$
++        ld a,(#0xd40e)
++        ld e,a
++        ld a,(#0xd40f)
++        ld l,a
++        ld h,#0xd8
++        ld b,(hl)
++        inc h
++        ld c,(hl)
++        ld l,e
++        ld a,(hl)
++        cp c
++        jr nz,50940$
++        dec h
++        ld a,(hl)
++        cp b
++        jr z,50941$
++50940$:
++        ld a,#2
++        ld (#0xd1bc),a
++        ret
++50941$:
+         ld a,(#0xd406)
+         or a
+         call nz,_continue_wall
+@@ -1290,12 +1322,38 @@
+         ld a,(#_geometry_only)
+         or a
+         jr nz,50420$
++        ; The simple renderer still samples the actual WAD material.
++        ld a,(#0xd406)
++        or a
++        jr nz,50702$
++        ld hl,#0xd400
++        ld a,(hl+)
++        ld d,(hl)
++        ld e,a
++        ld a,(#0xd405)
++        ldh (#0xffda),a
++        call _fetch_surface
++        ldh a,(#0xffb8)
++        jr 50703$
++50702$:
++        ld a,(#0xd59c)
++        and #127
++50703$:
++        add a
++        add a
++        ld l,a
++        ld a,#0xb0
++        adc #0
++        ld h,a
++        set 0,l
++        set 1,l
++        ld a,(hl)
++        and #7
++        ld (#0xd1be),a
+         ld e,#b_extend_span
+         ld hl,#_extend_span
+         call ___sdcc_bcall_ehl
+         ld hl,#0xffa8
+-        inc (hl)
+-        inc (hl)
+         inc (hl)
+ 50420$:
+         call _poll_frame
+--- a/plugins/phobos/engine/src/states/planes.c
++++ b/plugins/phobos/engine/src/states/planes.c
+@@ -578,5 +578,7 @@
+ 
+ void span_plane_attributes(void) BANKED {
+     DETAIL_COUNT=0;
+-    fill_attributes(5,5);
+-}
++    uint8_t floor=SECT[G.zone].palette;
++    if (floor==7 || floor==4) floor=5;
++    fill_attributes(SECT[G.zone].flags & 2 ? 0 : 5, floor ? floor : 3);
++}
+--- a/plugins/phobos/engine/src/states/span_pairs.c
++++ b/plugins/phobos/engine/src/states/span_pairs.c
+@@ -1,6 +1,6 @@
+ #pragma bank 255
+ #include "doom.h"
+-/* Render a 32-pixel structural sample as four native background cells.
++/* Render a sixteen-pixel structural sample as two native background cells.
+    The gun and world objects are still independently projected at LCD resolution. */
+ void extend_span(void) BANKED NAKED {
+     __asm
+@@ -10,11 +10,7 @@
+         .macro pair_rows count
+         .rept count
+         ld a,(hl+)
+-        ld (hl+),a
+-        ld (hl+),a
+         ld (hl-),a
+-        dec l
+-        dec l
+         ld a,l
+         add #32
+         ld l,a
+@@ -37,15 +33,50 @@
+         inc hl
+         inc hl
+         inc hl
+-        .rept 5
+         ld (hl),c
+         inc hl
+         ld (hl),b
+         inc hl
+-        .endm
+         ld (hl),c
+         inc hl
+         ld (hl),b
++        ; Recolor the span between the two sub-tile wall cuts. Outside
++        ; the span, keep the sector ceiling and floor colors.
++        ld a,(#0xd054)
++        inc a
++        srl a
++        ld b,a
++        ld a,(#0xd055)
++        inc a
++        srl a
++        sub b
++        ret z
++        ret c
++        ld e,a
++        ld a,b
++        swap a
++        add a
++        ld l,a
++        ld a,#0xd2
++        adc #0
++        ld h,a
++        ldh a,(#0xffa8)
++        add l
++        ld l,a
++        ld a,(#0xd1be)
++        ld b,a
++50700$:
++        ld a,b
++        ld (hl+),a
++        ld (hl-),a
++        ld a,l
++        add #32
++        ld l,a
++        jr nc,50701$
++        inc h
++50701$:
++        dec e
++        jr nz,50700$
+         ret
+     __endasm;
+ }
+--- a/plugins/phobos/engine/src/states/view_cache.c
++++ b/plugins/phobos/engine/src/states/view_cache.c
+@@ -136,7 +136,10 @@
+     *(uint8_t *)0xffc2 = G.view_floor*8 + 41;
+     prepare_view();
+     poll_frame();
+-    if (!geometry_only && view_mode) {
++    if (!geometry_only) select_door_probe();
++    uint8_t simple=!geometry_only && view_mode && *(uint8_t *)0xd5eb == 255;
++    *(uint8_t *)0xd1bc=simple;
++    if (simple) {
+         span_plane_attributes();
+     } else if (!geometry_only) {
+         draw_planes(flags);
+@@ -150,11 +153,20 @@
+     *(uint8_t *)0xffdd = 255;
+     *(uint8_t *)0xd5a5 = 0;
+     apply_sight_portals(0);
+-    if (geometry_only || view_mode) {
++    if (geometry_only || simple) {
+         render_columns(0);
+-        apply_sight_portals(255);
+-        if (!geometry_only) project_masked_faces();
+-        return;
++        if (*(uint8_t *)0xd1bc!=2) {
++            apply_sight_portals(255);
++            if (!geometry_only) project_masked_faces();
++            return;
++        }
++        /* The first height discontinuity invalidates the preview pass. Repaint
++           this same unpublished page with the detailed floor clip lists. */
++        *(uint8_t *)0xd1bc=0;
++        draw_planes(flags);
++        if (flags & 2) draw_sky_rows();
++        *(uint8_t *)0xffc9=255;
++        *(uint8_t *)0xffde=255;
+     }
+     select_door_probe();
+     render_columns(0);

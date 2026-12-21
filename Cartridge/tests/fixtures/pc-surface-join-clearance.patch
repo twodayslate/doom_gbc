@@ -1,0 +1,52 @@
+--- a/p_map.c
++++ b/p_map.c
+@@ -60,6 +60,7 @@
+ //#define DEFAULT_SPECHIT_MAGIC 0x84f968e8
+ 
+ 
++int audit_block_line = -1;
+ fixed_t		tmbbox[4];
+ mobj_t*		tmthing;
+ int		tmflags;
+@@ -225,13 +226,11 @@
+     // so two special lines that are only 8 pixels apart
+     // could be crossed in either order.
+     
+-    if (!ld->backsector)
+-	return false;		// one sided line
++    if (!ld->backsector) { audit_block_line=(int)(ld-lines); return false; }		// one sided line
+ 		
+     if (!(tmthing->flags & MF_MISSILE) )
+     {
+-	if ( ld->flags & ML_BLOCKING )
+-	    return false;	// explicitly blocking everything
++	if ( ld->flags & ML_BLOCKING ) { audit_block_line=(int)(ld-lines); return false; }	// explicitly blocking everything
+ 
+ 	if ( !tmthing->player && ld->flags & ML_BLOCKMONSTERS )
+ 	    return false;	// block monsters only
+--- a/r_main.c
++++ b/r_main.c
+@@ -866,6 +866,23 @@
+         viewx=x*FRACUNIT; viewy=y*FRACUNIT; viewangle=(unsigned)(-yaw)<<24;
+         viewz=R_PointInSubsector(viewx,viewy)->sector->floorheight+41*FRACUNIT;
+         fprintf(stderr,"CAM %d %d %d sector %td floor %d eye %d ceiling %d\n",x,y,yaw,R_PointInSubsector(viewx,viewy)->sector-sectors,(viewz>>16)-41,viewz>>16,R_PointInSubsector(viewx,viewy)->sector->ceilingheight>>16);
++        if (getenv("AUDIT_CLEARANCE_FILE")) {
++            extern fixed_t tmfloorz, tmceilingz, tmdropoffz;
++            extern int audit_block_line;
++            extern boolean P_CheckPosition(mobj_t *thing,fixed_t x,fixed_t y);
++            fixed_t base=viewz-41*FRACUNIT;
++            audit_block_line=-1;
++            int clear=P_CheckPosition(player->mo,viewx,viewy);
++            int fit=(tmceilingz-tmfloorz>=player->mo->height);
++            int head=(tmceilingz-base>=player->mo->height);
++            int step=(tmfloorz-base<=24*FRACUNIT);
++            FILE *check=fopen(getenv("AUDIT_CLEARANCE_FILE"),"a");
++            fprintf(check,"%d %d %d %d %d %d %d %d %d %d %d %d %d %d\n",
++                x,y,yaw,clear,fit,head,step,base>>16,tmfloorz>>16,
++                tmceilingz>>16,tmdropoffz>>16,player->mo->radius>>16,
++                player->mo->height>>16,audit_block_line);
++            fclose(check);
++        }
+         capture_ready=1;
+     }
+ 

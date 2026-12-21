@@ -1,0 +1,891 @@
+--- a/plugins/phobos/engine/src/states/billboards.c
++++ b/plugins/phobos/engine/src/states/billboards.c
+@@ -29,9 +29,7 @@
+ #include "flat_walls.inc"
+ static const uint8_t solid_ids[] = {FLAT_WALL_BLACK, FLAT_WALL_SHADOW, FLAT_WALL_LIGHT,
+                                     FLAT_WALL_HIGHLIGHT};
+-#define PATTERNS ((uint8_t *)0xb400u)
+-#define MATCH_ID ((uint8_t *)0xb800u)
+-#define VALID ((uint8_t *)0xb840u)
++#define VALID ((uint8_t *)0xb860u)
+ #define HASH ((uint8_t *)0xb900u)
+ #define USERS ((uint8_t *)0xba00u)
+ static uint8_t map_palette(uint8_t object) {
+@@ -191,7 +189,7 @@
+     memset(NEW, 0, 256);
+     memset(PAINTED, 0, 448);
+     NEXT_ID = 0;
+-    memset(VALID, 0, 64);
++    memset(VALID, 0, 32);
+     memset(USERS, 0, 256);
+     for (uint8_t i = 0; i < 4; ++i)
+         USED[solid_ids[i]] = 1;
+@@ -595,6 +593,255 @@
+         ret
+     __endasm;
+ }
++/* DE is the tile-map cell, BC the aligned sixteen bytes of final ink. The
++   palette is the single stack argument. This is the inner loop for every
++   software sprite, including scenery, grilles with actors and clipped strips.
++   B2D0..DB is the background blend scratch, dead once the tile is complete. */
++static void publish_ink(uint16_t cell, const uint8_t *ink, uint8_t palette) NAKED {
++    cell; ink; palette;
++    __asm
++        ld hl,#0xb2d0
++        ld a,e
++        ld (hl+),a
++        ld a,d
++        ld (hl+),a
++        ld a,c
++        ld (hl+),a
++        ld (hl),b
++        ld l,e
++        ld a,d
++        add #0xd0
++        ld h,a
++        ld a,(hl)
++        ld (#0xb2d4),a              ; current pattern ID
++        ld a,d
++        add #0xb1
++        ld h,a
++        ld a,(hl)
++        or a
++        jr z,48301$
++        ld a,(#0xb2d4)
++        ld l,a
++        ld h,#0xba                  ; USERS[id]
++        ld a,(hl)
++        or a
++        jr z,48301$
++        cp #255
++        jr z,48301$
++        dec (hl)
++        jr nz,48301$
++        ld h,#0xa6                  ; reclaimable only if this page owns it
++        ld a,(hl)
++        jr 48302$
++48301$:
++        xor a
++48302$:
++        ld (#0xb2d5),a
++        ld h,b
++        ld l,c
++        ld a,(hl)
++        .rept 5
++        inc l
++        inc l
++        inc l
++        xor (hl)
++        .endm
++        and #31
++        ld (#0xb2d6),a
++        ld e,a
++        ld d,#0
++        ld l,a
++        ld h,#0xb8
++        set 6,l
++        set 5,l                     ; VALID[hash]
++        ld a,(hl)
++        or a
++        jr z,48305$
++        ld h,d
++        ld l,e
++        .rept 4
++        add hl,hl
++        .endm
++        ld a,h
++        add #0xb4
++        ld h,a
++        push bc
++        ld e,#16
++48303$:
++        ld a,(bc)
++        cp (hl)
++        jr nz,48304$
++        inc c
++        inc hl
++        dec e
++        jr nz,48303$
++        pop bc
++        ld a,(#0xb2d6)
++        ld l,a
++        ld h,#0xb8
++        set 6,l
++        ld a,(hl)
++        jp 48311$
++48304$:
++        pop bc
++48305$:
++        ld h,b
++        ld l,c
++        ld a,(hl+)
++        ld d,a
++        inc a
++        cp #2                       ; only 0 and FF are constant bitplanes
++        jr nc,48307$
++        ld a,(hl+)
++        ld e,a
++        inc a
++        cp #2
++        jr nc,48307$
++        ld b,#7
++48306$:
++        ld a,(hl+)
++        cp d
++        jr nz,48307$
++        ld a,(hl+)
++        cp e
++        jr nz,48307$
++        dec b
++        jr nz,48306$
++        ld a,e
++        and #1
++        add a
++        srl d
++        adc #0
++        ld hl,#_solid_ids
++        add l
++        ld l,a
++        jr nc,48316$
++        inc h
++48316$:
++        ld a,(hl)
++        jr 48310$
++48307$:
++        ld a,(#0xb2d5)
++        or a
++        jr z,48308$
++        ld a,(#0xb2d4)
++        ld c,a
++        ld l,a
++        ld h,#0xb9
++        ld l,(hl)                   ; previous hash can still point at this ID
++        ld h,#0xb8
++        set 6,l
++        ld a,(hl)
++        cp c
++        jr nz,48317$
++        set 5,l
++        ld (hl),#0
++48317$:
++        ld a,c
++        jr 48309$
++48308$:
++        call _allocate_tile
++        ld a,b
++        or a
++        jr z,48318$
++        ld hl,#0xb2d2
++        ld a,(hl+)
++        add #8
++        ld h,(hl)
++        ld l,a
++        ld a,(hl+)
++        rrca
++        rrca
++        rrca
++        and #1
++        ld d,a
++        ld a,(hl)
++        rrca
++        rrca
++        and #2
++        or d
++        ld hl,#_solid_ids
++        add l
++        ld l,a
++        jr nc,48319$
++        inc h
++48319$:
++        ld a,(hl)
++        jr 48312$                  ; saturation uses an immutable solid
++48318$:
++        ld a,c
++48309$:
++        push af
++        ld hl,#0xb2d2
++        ld e,(hl)
++        inc l
++        ld d,(hl)
++        call _write_tile
++        pop af
++        ld l,a
++        ld h,#0xb9
++        ld b,a
++        ld a,(#0xb2d6)
++        ld (hl),a
++        ld a,b
++48310$:
++        ld b,a                      ; publish cache record for the final ink
++        ld a,(#0xb2d6)
++        ld l,a
++        ld h,#0xb8
++        set 6,l
++        ld (hl),b
++        set 5,l
++        ld (hl),#1
++        ld h,#0
++        ld l,a
++        .rept 4
++        add hl,hl
++        .endm
++        ld a,h
++        add #0xb4
++        ld h,a
++        ld a,(#0xb2d2)
++        ld e,a
++        ld a,(#0xb2d3)
++        ld d,a
++        .rept 16
++        ld a,(de)
++        inc e
++        ld (hl+),a
++        .endm
++        ld a,b
++48311$:
++        ld l,a
++        ld h,#0xba
++        inc (hl)
++        jr nz,48312$
++        dec (hl)                    ; 255 owners is pinned
++48312$:
++        ld b,a
++        ld hl,#0xb2d0
++        ld a,(hl+)
++        ld e,a
++        ld d,(hl)
++        ld l,e
++        ld a,d
++        add #0xb1
++        ld h,a
++        set 0,(hl)
++        ld a,d
++        add #0xd0
++        ld h,a
++        ld (hl),b
++        inc h
++        inc h
++        pop de                      ; consume palette and return in place
++        dec sp
++        pop bc                      ; C is saved PC high, B is the palette
++        ld (hl),b
++        push de
++        ret
++    __endasm;
++}
+ static void composite(uint16_t cell, uint8_t *ink, uint8_t shade, uint8_t soldier, uint8_t behind_grille) {
+     uint8_t *pixels = BACK_PIXELS;
+     uint8_t id = PERF_TILES[cell], attr = PERF_ATTR[cell];
+@@ -654,45 +901,7 @@
+             remap_pixels(keep_back ? ink : pixels, code);
+         if (code || keep_back) merge_pixels(ink);
+     }
+-    uint8_t hash = (ink[0] ^ ink[3] ^ ink[6] ^ ink[9] ^ ink[12] ^ ink[15]) & 63;
+-    uint8_t *cached = PATTERNS + (uint16_t)hash * 16;
+-    uint16_t target;
+-    uint8_t old_has_users = PAINTED[cell] && USERS[id];
+-    if (old_has_users && USERS[id] != 255)
+-        --USERS[id];
+-    if (VALID[hash] && !memcmp(cached, ink, 16))
+-        target = MATCH_ID[hash];
+-    else {
+-        uint8_t a = ink[0], b = ink[1], uniform = (a == 0 || a == 255) && (b == 0 || b == 255);
+-        for (uint8_t i = 2; uniform && i < 16; i += 2)
+-            uniform = ink[i] == a && ink[i + 1] == b;
+-        if (uniform)
+-            target = solid_ids[(a & 1) | ((b & 1) << 1)];
+-        else {
+-            target = old_has_users && !USERS[id] && NEW[id] ? id : allocate_tile();
+-            if (old_has_users && target == id && NEW[id] && VALID[HASH[id]] && MATCH_ID[HASH[id]] == id)
+-                VALID[HASH[id]] = 0;
+-            if (target >= 256) {
+-                /* A close patch can cover the whole LCD. At atlas saturation
+-                   retain its material and center shade using a shared solid. */
+-                target = solid_ids[((ink[8] >> 3) & 1) | ((ink[9] >> 2) & 2)];
+-                PERF_TILES[cell] = target;
+-                PERF_ATTR[cell] = palette;
+-                PAINTED[cell] |= 1;
+-                return;
+-            }
+-            write_tile(target, ink);
+-            HASH[target] = hash;
+-        }
+-        VALID[hash] = 1;
+-        MATCH_ID[hash] = target;
+-        memcpy(cached, ink, 16);
+-    }
+-    if (USERS[target] != 255)
+-        ++USERS[target];
+-    PERF_TILES[cell] = target;
+-    PERF_ATTR[cell] = palette;
+-    PAINTED[cell] |= 1;
++    publish_ink(cell, ink, palette);
+ }
+ static void unpack_row(const uint8_t *packed, uint8_t bytes) NAKED {
+     packed;
+--- a/plugins/phobos/engine/src/states/video.c
++++ b/plugins/phobos/engine/src/states/video.c
+@@ -2,7 +2,9 @@
+ #include "billboard.h"
+ #include "masked_view.h"
+ #include "font.inc"
+-#include "map_arrows.inc"
++#include "close_actor.h"
++void map_marker(void) BANKED;
++void stationary_background(void) BANKED;
+ #include "status_digits.inc"
+ #include "use_labels.inc"
+ #define SMALL_FRONT (*(uint8_t *)0xda8bu) /* WRAM 5, compact pose ownership. */
+@@ -48,23 +50,6 @@
+ }
+ static void tiles(const Rom *r, uint16_t off, uint16_t addr, uint16_t n) {
+     copy_rom(r, off, (void *)addr, n);
+-}
+-static void map_marker(void) {
+-    static const palette_color_t colors[] = {0, RGB(3,4,5), RGB(31,22,5), RGB(31,31,24)};
+-    uint8_t x = G.level.mapx + ((uint32_t)G.x * G.level.mapscale >> 16);
+-    uint8_t y = G.level.mapy + ((uint32_t)G.y * G.level.mapscale >> 16);
+-    uint8_t direction = (uint8_t)(G.yaw + 8) >> 4;
+-    volatile uint8_t *oam = (volatile uint8_t *)0xfe00;
+-
+-    memcpy((void *)0x8f60, map_arrows[direction], sizeof(map_arrows[0]));
+-    set_sprite_palette(0, 1, colors);
+-    memset((void *)oam, 0, 160);
+-    /* Two 8x16 strips, with pixel (7,7) anchored at the player's map position. */
+-    oam[0] = oam[4] = y + 9;
+-    oam[1] = x + 1;
+-    oam[2] = 246;
+-    oam[5] = x + 9;
+-    oam[6] = 248;
+ }
+ void video_screen(Rom *r) BANKED {
+     uint16_t i;
+@@ -1098,98 +1083,110 @@
+             pic.palette = kind == 0 ? 1 : (kind == 1 || kind == 5) ? 6 : 0;
+             pic.source_width = pic.source_height = pic.key = 0;
+         }
+-        int16_t left = pic.x - (int16_t)(pic.width / 2), right = left + pic.width;
+-        if (pic.foot <= 0 || pic.foot - (int16_t)pic.height >= 112 || left >= 160 || right <= 0)
+-            continue;
+-        pic.clipped = 0;
+-        OBJ_LIMIT = 112;
+-        pic.support = 128 + v->floor;
+-        if (FLOOR_CLIP_ACTIVE) {
+-            uint8_t first = left < 0 ? 0 : left >> 3;
+-            uint8_t last = right >= 160 ? 19 : (right - 1) >> 3;
+-            CLIP_SUPPORT = pic.support;
+-            uint16_t limits = floor_clip_span(((uint16_t)last << 8) | first, pic.depth);
+-            uint8_t lowest = limits >> 8, highest = limits;
+-            int16_t top = pic.foot - (int16_t)pic.height;
+-            if (lowest <= top || !lowest) continue;
+-            if (highest < 112 && highest < pic.foot) {
+-                if (lowest < 112 && lowest <= top + 16 && !patch_above_crest(v, eye, lowest)) continue;
+-                /* A straight crest crops native OBJ strips in VRAM. An
+-                   oblique edge needs the individual column silhouettes. */
+-                pic.clipped = highest == lowest ? 1 : 2;
+-                if (pic.clipped == 1) OBJ_LIMIT = highest;
++        CloseActor batch;
++        batch.count=0;
++        if (pic.raw && kind<6 && pic.depth>=32 && pic.depth<112)
++            close_actor_begin(&batch,&pic,6*kind+pose,SOFTWARE_CAPACITY-soft_count);
++        do {
++            if (batch.count) {
++                close_actor_piece(&batch,&pic);
++                shape=(pic.cols<<4)|pic.rows;
+             }
+-        }
+-        uint8_t force = pic.raw || pic.clipped == 2;
+-        if (!force && MASK_ACTIVE)
+-            force = behind_mask(left, right, pic.foot-(int16_t)pic.height, pic.foot, pic.depth);
+-        if (!pic.raw) memset(pic.hardware, 0, sizeof(pic.hardware));
+-        /* Hardware OBJ pixels precede the background. Keep intersecting
+-           farther objects in the same back-to-front composition pass. */
+-        if (soft_count) SWITCH_RAM(3);
+-        for (uint8_t j = 0; j < soft_count && !force; ++j) {
+-            Billboard *near = &SOFTWARE[j];
+-            int16_t edge = near->x - (int16_t)(near->width / 2);
+-            force = left < edge + (int16_t)near->width && right > edge &&
+-                    pic.foot > near->foot - (int16_t)near->height &&
+-                    pic.foot - (int16_t)pic.height < near->foot;
+-        }
+-        if (soft_count) SWITCH_RAM(0);
+-        uint8_t base, first_small = used;
+-        if (!force && slot && put_small(&pic, used, &base)) {
+-            used = OBJ_END >> 2;
+-            if (!OBJ_FULL) {
+-                if (used > first_small && !priority) ++scenery;
++            int16_t left = pic.x - (int16_t)(pic.width / 2), right = left + pic.width;
++            if (pic.foot <= 0 || pic.foot - (int16_t)pic.height >= 112 || left >= 160 || right <= 0)
+                 continue;
++            pic.clipped = 0;
++            OBJ_LIMIT = 112;
++            pic.support = 128 + v->floor;
++            if (FLOOR_CLIP_ACTIVE) {
++                uint8_t first = left < 0 ? 0 : left >> 3;
++                uint8_t last = right >= 160 ? 19 : (right - 1) >> 3;
++                CLIP_SUPPORT = pic.support;
++                uint16_t limits = floor_clip_span(((uint16_t)last << 8) | first, pic.depth);
++                uint8_t lowest = limits >> 8, highest = limits;
++                int16_t top = pic.foot - (int16_t)pic.height;
++                if (lowest <= top || !lowest) continue;
++                if (highest < 112 && highest < pic.foot) {
++                    if (lowest < 112 && lowest <= top + 16 && !patch_above_crest(v, eye, lowest)) continue;
++                    /* A straight crest crops native OBJ strips in VRAM. An
++                       oblique edge needs the individual column silhouettes. */
++                    pic.clipped = highest == lowest ? 1 : 2;
++                    if (pic.clipped == 1) OBJ_LIMIT = highest;
++                }
+             }
+-            hardware_strips(&pic, base, first_small, used);
+-        } else if (!force) {
+-            /* Several actors may reference the same VRAM pose. Each still
+-               reserves its own scanlines and keeps its depth-ordered OAM. */
+-            uint8_t resident = 0, first = used;
+-            while (resident < slot) {
+-                if (G.object_cache[resident] == kind && G.pose_cache[resident] == pose &&
+-                    G.size_cache[resident] == size) {
+-                    used = put_object(&pic.image, pic.x, pic.foot, resident+1, used, 255, pic.depth);
+-                    if (!OBJ_FULL || BUDGET.accepted) break;
+-                }
+-                ++resident;
++            uint8_t force = pic.raw || pic.clipped == 2;
++            if (!force && MASK_ACTIVE)
++                force = behind_mask(left, right, pic.foot-(int16_t)pic.height, pic.foot, pic.depth);
++            if (!pic.raw) memset(pic.hardware, 0, sizeof(pic.hardware));
++            /* Hardware OBJ pixels precede the background. Keep intersecting
++               farther objects in the same back-to-front composition pass. */
++            if (soft_count) SWITCH_RAM(3);
++            for (uint8_t j = 0; j < soft_count && !force; ++j) {
++                Billboard *near = &SOFTWARE[j];
++                int16_t edge = near->x - (int16_t)(near->width / 2);
++                force = left < edge + (int16_t)near->width && right > edge &&
++                        pic.foot > near->foot - (int16_t)near->height &&
++                        pic.foot - (int16_t)pic.height < near->foot;
+             }
+-            if (resident < slot) {
++            if (soft_count) SWITCH_RAM(0);
++            uint8_t base, first_small = used;
++            if (!force && slot && put_small(&pic, used, &base)) {
++                used = OBJ_END >> 2;
+                 if (!OBJ_FULL) {
+-                    if (used > first && !priority) ++scenery;
++                    if (used > first_small && !priority) ++scenery;
+                     continue;
+                 }
+-                hardware_strips(&pic, sprite_base[resident + 1], first, used);
+-            } else if (slot < 3) {
+-                uint8_t upload = G.object_cache[slot] != kind || G.pose_cache[slot] != pose ||
+-                                 G.size_cache[slot] != size;
+-                uint8_t next = put_object(&pic.image, pic.x, pic.foot, slot+1, used, upload ? shape : 0, pic.depth);
+-                if (upload && BUDGET.accepted) {
+-                    G.object_cache[slot] = kind;
+-                    G.pose_cache[slot] = pose;
+-                    G.size_cache[slot] = size;
++                hardware_strips(&pic, base, first_small, used);
++            } else if (!force) {
++                /* Several actors may reference the same VRAM pose. Each still
++                   reserves its own scanlines and keeps its depth-ordered OAM. */
++                uint8_t resident = 0, first = used;
++                while (resident < slot) {
++                    if (G.object_cache[resident] == kind && G.pose_cache[resident] == pose &&
++                        G.size_cache[resident] == size &&
++                        BUDGET.image[resident+1].bank == pic.image.bank && BUDGET.image[resident+1].ptr == pic.image.ptr) {
++                        used = put_object(&pic.image, pic.x, pic.foot, resident+1, used, 255, pic.depth);
++                        if (!OBJ_FULL || BUDGET.accepted) break;
++                    }
++                    ++resident;
+                 }
+-                if (next > used) {
+-                    used = next;
+-                    ++slot;
+-                    if (!OBJ_FULL && !priority) ++scenery;
++                if (resident < slot) {
++                    if (!OBJ_FULL) {
++                        if (used > first && !priority) ++scenery;
++                        continue;
++                    }
++                    hardware_strips(&pic, sprite_base[resident + 1], first, used);
++                } else if (slot < 3) {
++                    uint8_t upload = G.object_cache[slot] != kind || G.pose_cache[slot] != pose ||
++                                     G.size_cache[slot] != size || BUDGET.image[slot+1].bank != pic.image.bank ||
++                                     BUDGET.image[slot+1].ptr != pic.image.ptr;
++                    uint8_t next = put_object(&pic.image, pic.x, pic.foot, slot+1, used, upload ? shape : 0, pic.depth);
++                    if (upload && BUDGET.accepted) {
++                        G.object_cache[slot] = kind;
++                        G.pose_cache[slot] = pose;
++                        G.size_cache[slot] = size;
++                    }
++                    if (next > used) {
++                        used = next;
++                        ++slot;
++                        if (!OBJ_FULL && !priority) ++scenery;
++                    }
++                    if (!OBJ_FULL) continue;
++                    hardware_strips(&pic, sprite_base[slot], first, used);
+                 }
+-                if (!OBJ_FULL) continue;
+-                hardware_strips(&pic, sprite_base[slot], first, used);
+             }
+-        }
+-        uint8_t lo = left < 0 ? 0 : left / 4, hi = right >= 160 ? 39 : (right - 1) / 4;
+-        if (classify_lanes(pic.depth - 2, ((uint16_t)(hi - lo + 1) << 8) | lo)) {
+-            SWITCH_RAM(3);
+-            Billboard *entry = &SOFTWARE[soft_count++];
+-            if (changed || memcmp(entry, &pic, sizeof(pic))) {
+-                *entry = pic;
+-                changed = 1;
++            uint8_t lo = left < 0 ? 0 : left / 4, hi = right >= 160 ? 39 : (right - 1) / 4;
++            if (classify_lanes(pic.depth - 2, ((uint16_t)(hi - lo + 1) << 8) | lo)) {
++                SWITCH_RAM(3);
++                Billboard *entry = &SOFTWARE[soft_count++];
++                if (changed || memcmp(entry, &pic, sizeof(pic))) {
++                    *entry = pic;
++                    changed = 1;
++                }
++                SWITCH_RAM(0);
++                if (!priority) ++scenery;
+             }
+-            SWITCH_RAM(0);
+-            if (!priority) ++scenery;
+-        }
++        } while (batch.count);
+     }
+     if (cursor.active)
+         restore_sprite_batch();
+@@ -1201,10 +1198,7 @@
+         if (!changed && G.sprite_bg && LAST_SOFTWARE_COUNT == soft_count)
+             return 0;
+         LAST_SOFTWARE_COUNT = soft_count;
+-        if (!fresh) {
+-            draw_performance();
+-            finish_frame();
+-        }
++        if (!fresh) stationary_background();
+         paint_billboards(SOFTWARE, soft_count);
+         return 1;
+     }
+--- a/plugins/phobos/engine/src/states/view_cache.c
++++ b/plugins/phobos/engine/src/states/view_cache.c
+@@ -117,6 +117,13 @@
+ 
+ void render_columns(uint8_t probe) BANKED;
+ void draw_performance(void) BANKED {
++    /* A new camera, material, moving sector or mode invalidates the
++       stationary sprite backdrop before any of its rays are consumed. */
++    if (!geometry_only) {
++        SWITCH_RAM(3);
++        *(uint8_t *)0xb830=0;
++        SWITCH_RAM(0);
++    }
+     uint16_t start = 0xa000u + (((G.y >> 4) - G.cy) << 6) + (G.x >> 4) - G.cx;
+     uint8_t phase = ((G.x & 12) >> 2) | (G.y & 12);
+     uint8_t flags = SECT[G.zone].flags;
+--- a/plugins/phobos/engine/src/states/panels.c
++++ b/plugins/phobos/engine/src/states/panels.c
+@@ -165,3 +165,22 @@
+     }
+     return 0;
+ }
++
++#include "map_arrows.inc"
++void map_marker(void) BANKED {
++    static const palette_color_t colors[] = {0, RGB(3,4,5), RGB(31,22,5), RGB(31,31,24)};
++    uint8_t x = G.level.mapx + ((uint32_t)G.x * G.level.mapscale >> 16);
++    uint8_t y = G.level.mapy + ((uint32_t)G.y * G.level.mapscale >> 16);
++    uint8_t direction = (uint8_t)(G.yaw + 8) >> 4;
++    volatile uint8_t *oam = (volatile uint8_t *)0xfe00;
++
++    memcpy((void *)0x8f60, map_arrows[direction], sizeof(map_arrows[0]));
++    set_sprite_palette(0, 1, colors);
++    memset((void *)oam, 0, 160);
++    /* Two 8x16 strips, with pixel (7,7) anchored at the player's map position. */
++    oam[0] = oam[4] = y + 9;
++    oam[1] = x + 1;
++    oam[2] = 246;
++    oam[5] = x + 9;
++    oam[6] = 248;
++}
+--- a/plugins/phobos/engine/src/data/access.c
++++ b/plugins/phobos/engine/src/data/access.c
+@@ -245,12 +245,105 @@
+     if (cell > origin + 48) return origin + 48;
+     return cell;
+ }
+-/* Upper-bank blocks use the ordinary atomic ROM reader. Keep the row
+-   scatter and the lower-bank fast path identical for both layouts. */
+-static void copy_upper_block(const Rom *block, uint16_t offset, uint8_t *dst) {
+-    uint8_t *cells=(uint8_t *)0xd840; /* WRAM7, before rebuilding the nearby walk triggers. */
+-    copy_rom(block,offset,cells,64);
+-    copy_cache_block(cells,dst);
++/* DE is an eight-block physical row and BC its eight resident IDs.
++   D880 holds the incoming IDs, padded with FFFF outside the map. */
++typedef char CacheBlockDirectoryOffset[(offsetof(Game,level.blocks)==0x22)?1:-1];
++static void scatter_cache_row(uint8_t *dest,uint16_t *resident) NAKED {
++    dest; resident;
++    __asm
++        ld hl,#0xd880
++50170$:
++        ld a,(hl+)
++        push hl
++        ld h,(hl)
++        ld l,a
++        ld a,(bc)
++        inc bc
++        cp l
++        jr nz,50171$
++        ld a,(bc)
++        cp h
++        jr z,50172$
++50171$:
++        ld a,h
++        ld (bc),a
++        dec bc
++        ld a,l
++        ld (bc),a
++        inc bc
++        push bc
++        push de
++        call 50173$
++        pop de
++        pop bc
++50172$:
++        inc bc
++        pop hl
++        inc l
++        ld a,e
++        add #8
++        ld e,a
++        ld a,l
++        cp #0x90
++        jr nz,50170$
++        ret
++50173$:
++        ; HL is the block ID, DE the destination. The 32 descriptors
++        ; contain 128 blocks each. Copy exactly the same 8x8 cell bytes.
++        ld a,h
++        inc a
++        jr nz,50174$
++        ld b,d
++        ld c,e
++        ld de,#0xd800
++        jp _copy_cache_block
++50174$:
++        push de
++        push hl
++        add hl,hl
++        ld e,h
++        ld d,#0
++        ld h,d
++        ld l,e
++        add hl,hl
++        add hl,de
++        ld de,#0xc122
++        add hl,de
++        ld d,h
++        ld e,l
++        pop hl
++        .rept 6
++        add hl,hl
++        .endm
++        ld a,h
++        and #31
++        ld b,a
++        ld c,l
++        ld h,d
++        ld l,e
++        ld a,(hl+)
++        ld (#0xb1f4),a
++        ld a,(hl+)
++        ld h,(hl)
++        ld l,a
++        bit 7,h
++        jr nz,50175$
++        add hl,bc
++        ld d,h
++        ld e,l
++        pop bc
++        jp _copy_cache_block
++50175$:
++        ; Upper ROM uses the same PCM-safe reader as other level data.
++        ld hl,#64
++        push hl
++        ld hl,#0xd840
++        push hl
++        call _copy_rom
++        ld de,#0xd840
++        pop bc
++        jp _copy_cache_block
++    __endasm;
+ }
+ /* The block copy runs from WRAM 7 while source ROM is mapped. Walk
+    triggers are rebuilt below. Their last 112 scratch bytes are idle
+@@ -313,27 +406,13 @@
+         uint8_t *dst = CACHE + ((uint16_t)j << 9);
+         if (end > 8) end = 8;
+         if (y < 0 || y >= G.level.height) end = 0;
++        memset(ids,255,16);
+         if (left < end) {
+             uint16_t offset = ((uint16_t)y * G.level.width + bx + left) * 2;
+             copy_rom(&G.level.index, offset, ids + left, (end-left)*2);
+         }
+-        for (i = 0; i < 8; ++i, dst += 8) {
+-            const uint8_t *src = empty;
+-            uint16_t id = i >= left && i < end ? ids[i] : 0xffffu;
+-            if (*resident == id) {
+-                ++resident;
+-                continue;
+-            }
+-            *resident++ = id;
+-            if (id != 0xffffu) {
+-                const Rom *block = &G.level.blocks[id >> 7];
+-                *(uint8_t *)0xb1f4 = block->bank;
+-                uint16_t offset=(id & 127) << 6;
+-                if ((uint16_t)block->ptr & 0x8000u) { copy_upper_block(block,offset,dst); continue; }
+-                src = block->ptr + offset;
+-            }
+-            copy_cache_block(src, dst);
+-        }
++        scatter_cache_row(dst,resident);
++        resident += 8;
+     }
+     SVBK_REG = 7;
+     G.near_actions = G.walk_actions = 0;
+--- /dev/null
++++ b/plugins/phobos/engine/src/states/close_actor.c
+@@ -0,0 +1,33 @@
++#pragma bank 255
++#include "close_actor.h"
++
++/* Each entry is at the exact integer depth used by project_flat_actor.
++   Native images split along their 8×16 strip grid share the same origin. */
++void close_actor_begin(CloseActor *batch, const Billboard *pic, uint8_t frame, uint8_t available) BANKED {
++    static const Rom directory = {334-256, (const uint8_t *)0xc000};
++    uint16_t offset = (uint16_t)frame*80u + pic->depth-32u;
++    copy_rom(&directory, 3u*offset, &batch->next, sizeof(Rom));
++    if (!batch->next.bank) return;
++    copy_rom(&batch->next, 0, &batch->count, 1);
++    if (batch->count > available) {
++        batch->count=0;
++        return;
++    }
++    ++batch->next.ptr;
++    batch->left=pic->x-(int16_t)(pic->width/2);
++    batch->top=pic->foot-(int16_t)pic->height;
++}
++void close_actor_piece(CloseActor *batch, Billboard *pic) BANKED {
++    struct { Rom image; uint8_t x,y,shape; } piece;
++    copy_rom(&batch->next, 0, &piece, sizeof(piece));
++    batch->next.ptr += sizeof(piece);
++    --batch->count;
++    pic->image=piece.image;
++    pic->cols=piece.shape>>4;
++    pic->rows=piece.shape&15;
++    pic->width=pic->cols*8;
++    pic->height=pic->rows*16;
++    pic->x=batch->left+piece.x+pic->width/2;
++    pic->foot=batch->top+piece.y+pic->height;
++    pic->raw=0;
++}
+--- /dev/null
++++ b/plugins/phobos/engine/src/states/stationary_view.c
+@@ -0,0 +1,86 @@
++#pragma bank 255
++#include "doom.h"
++
++/* The first 32 entries in the compositor's SRAM3 dictionary occupy B400..B5FF.
++   The pristine tile and attribute rows fit in the following 560 bytes. */
++#define SAVED_MAP ((uint8_t *)0xb600u)
++#define SAVED_ATTR (SAVED_MAP + 280)
++#define SAVED_VALID (*(uint8_t *)0xb830u)
++
++static void pack_map(uint8_t *dst,const uint8_t *src) NAKED {
++    dst; src;
++    __asm
++        ld h,b
++        ld l,c
++        ld b,#14
++50160$:
++        .rept 20
++        ld a,(hl+)
++        ld (de),a
++        inc de
++        .endm
++        ld a,l
++        add #12
++        ld l,a
++        jr nc,50161$
++        inc h
++50161$:
++        dec b
++        jr nz,50160$
++        ret
++    __endasm;
++}
++static void unpack_map(uint8_t *dst,const uint8_t *src) NAKED {
++    dst; src;
++    __asm
++        ld h,b
++        ld l,c
++        ld b,#14
++50162$:
++        .rept 20
++        ld a,(hl+)
++        ld (de),a
++        inc de
++        .endm
++        ld a,e
++        add #12
++        ld e,a
++        jr nc,50163$
++        inc d
++50163$:
++        dec b
++        jr nz,50162$
++        ret
++    __endasm;
++}
++void stationary_background(void) BANKED {
++    SWITCH_RAM(3);
++    if (SAVED_VALID) {
++        SVBK_REG=G.performance_buffer;
++        uint8_t epoch=*(uint8_t *)0xd555;
++        G.performance_buffer ^= 1;
++        SVBK_REG=G.performance_buffer;
++        /* Next camera change must revalidate cached intersections. The
++           live depth, mask and floor-occlusion arrays still describe this pose. */
++        *(uint16_t *)0xd550=65535;
++        *(uint8_t *)0xd555=epoch;
++        DETAIL_COUNT=0;
++        unpack_map(PERF_TILES,SAVED_MAP);
++        unpack_map(PERF_ATTR,SAVED_ATTR);
++        SWITCH_RAM(0);
++        return;
++    }
++    SWITCH_RAM(0);
++    draw_performance();
++    finish_frame();
++    SVBK_REG=G.performance_buffer;
++    /* Dynamic shoreline patterns are assigned to different VRAM IDs on
++       alternating pages. Keep the normal render path for those frames. */
++    if (!DETAIL_COUNT) {
++        SWITCH_RAM(3);
++        pack_map(SAVED_MAP,PERF_TILES);
++        pack_map(SAVED_ATTR,PERF_ATTR);
++        SAVED_VALID=1;
++        SWITCH_RAM(0);
++    }
++}
+--- /dev/null
++++ b/plugins/phobos/engine/include/close_actor.h
+@@ -0,0 +1,11 @@
++#ifndef CLOSE_ACTOR_H
++#define CLOSE_ACTOR_H
++#include "billboard.h"
++typedef struct {
++    Rom next;
++    int16_t left, top;
++    uint8_t count;
++} CloseActor;
++void close_actor_begin(CloseActor *batch, const Billboard *pic, uint8_t frame, uint8_t available) BANKED;
++void close_actor_piece(CloseActor *batch, Billboard *pic) BANKED;
++#endif

@@ -1,0 +1,46 @@
+--- a/plugins/phobos/engine/src/states/game.c
++++ b/plugins/phobos/engine/src/states/game.c
+@@ -669,8 +669,7 @@
+     memset(G.used_switches, 0, sizeof(G.used_switches));
+     G.exit_delay = 0;
+     load_level_data(n);
+-    if (geometry_only) G.level.objects = 0;
+-    else load_pickups();
++    load_pickups();
+     load_interactions();
+     PARTIAL_INVIS = LIGHT_GOGGLES = COMPUTER_MAP = 0;
+     reset_movers();
+@@ -833,7 +832,6 @@
+     if (G.mode != PLAY)
+         return;
+ 
+-    if (geometry_only) return;
+     /* Resolve fire against this camera before a crowded actor pass. */
+     weapon_tick(keys, just);
+     if (G.mode != PLAY) return;
+--- a/plugins/phobos/engine/src/states/geometry.c
++++ b/plugins/phobos/engine/src/states/geometry.c
+@@ -99,11 +99,11 @@
+             make_tile(t+48,shade,FLOOR_NEAR,y);
+         }
+     }
+-    /* With actors disabled their spill cache is available for three pages
+-       of opaque spans. Each entry covers one half of a complete column. */
++    /* Actor projection owns its normal spill cache in this diagnostic.
++       Place opaque spans in the idle software sprite tile dictionary. Each entry covers one half of a complete column. */
+     SWITCH_RAM(3);
+     for (uint8_t shade=WALL_DARK;shade<=WALL_LIGHT;++shade) {
+-        uint8_t *table=(uint8_t *)0xbb00+((uint16_t)(shade-WALL_DARK)<<8);
++        uint8_t *table=(uint8_t *)0xb400+((uint16_t)(shade-WALL_DARK)<<8);
+         for (uint8_t cut=0;cut<=14;++cut) {
+             for (uint8_t row=0;row<7;++row) {
+                 uint8_t a=2*row,b=a+1;
+@@ -172,7 +172,7 @@
+ static void opaque_column(uint8_t shade,uint16_t cuts) NAKED {
+     shade; cuts;
+     __asm
+-        add #(0xbb-3)
++        add #(0xb4-3)
+         ld h,a
+         ld a,#3
+         ld (#0x4000),a

@@ -1,0 +1,650 @@
+--- /dev/null
++++ b/plugins/phobos/engine/include/half_height.h
+@@ -0,0 +1,24 @@
++#ifndef HALF_HEIGHT_H
++#define HALF_HEIGHT_H
++
++/* Each hardware tile displays four logical rows. Alternate which source line
++   represents a pair so checkerboard shading survives vertical decimation. */
++static inline void sample_world_tile(uint8_t *p) {
++    p[2] = p[0]; p[3] = p[1];
++    p[4] = p[6]; p[5] = p[7];
++    p[10] = p[8]; p[11] = p[9];
++    p[12] = p[14]; p[13] = p[15];
++}
++
++/* Object texels are sampled at even screen Y, including at clipped edges. */
++static inline void sample_actor_tile(uint8_t *p) {
++    p[2] = p[0]; p[3] = p[1];
++    p[6] = p[4]; p[7] = p[5];
++    p[10] = p[8]; p[11] = p[9];
++    p[14] = p[12]; p[15] = p[13];
++}
++void sample_world_dictionary(void) BANKED;
++void sample_actor_tiles(uint8_t *p, uint8_t count) BANKED;
++void prepare_scaled_groups(uint8_t lo, uint8_t groups) BANKED;
++void sample_scaled_row(const uint8_t *pixels, uint8_t stride, uint8_t groups) BANKED;
++#endif
+--- /dev/null
++++ b/plugins/phobos/engine/src/states/half_height.c
+@@ -0,0 +1,149 @@
++#pragma bank 255
++#include "doom.h"
++#include "half_height.h"
++#define XS ((uint8_t *)0xa800u)
++
++void sample_world_dictionary(void) BANKED {
++    /* The signed BG dictionary is shared by all twenty columns. The HUD
++       owns IDs 144..223 in bank one and retains its original scanlines. */
++    for (uint8_t bank = 0; bank < 2; ++bank) {
++        VBK_REG = bank;
++        for (uint16_t id = 0; id < 256; ++id)
++            if (!bank || id < 144 || id >= 224)
++                sample_world_tile((uint8_t *)(0x9000 + (int16_t)(int8_t)id * 16));
++    }
++}
++
++void sample_actor_tiles(uint8_t *p, uint8_t count) BANKED {
++    while (count--) {
++        sample_actor_tile(p);
++        p += 16;
++    }
++}
++
++/* A four-pixel group in a magnified pose can advance at most one source
++   pixel per sample. Bake its three advances once for the whole silhouette.
++   Two nibble lookups then return both native bitplanes. The OLD/ALIAS mask
++   and current background tiles remain available while this scratch is used. */
++#define ROW_GROUPS ((uint8_t *)0xaf00u)
++#define PACKED_ROW ((uint8_t *)0xafc0u)
++#include "sprite_stretch.inc"
++
++void prepare_scaled_groups(uint8_t lo,uint8_t groups) BANKED {
++    uint8_t *out=ROW_GROUPS;
++    const uint8_t *xs=XS+8u*lo;
++    for (uint8_t half=0;half<groups*2;++half,xs+=4) {
++        uint8_t mask=0, first=255, last=255, advance=0;
++        for (uint8_t k=0;k<4;++k) {
++            mask<<=1;
++            if (xs[k]==255) continue;
++            mask|=1;
++            if (first==255) first=xs[k];
++            else if (xs[k]!=last) advance|=1u<<(k-1);
++            last=xs[k];
++        }
++        *out++=first;
++        *out++=advance;
++        *out++=mask | (mask<<4);
++    }
++}
++
++/* Four successive bits-shifts of the same source pair supply all
++   overlapping four-texel windows. ROW[255] supplies transparent padding. */
++static void window_row(const uint8_t *packed,uint8_t bytes) NAKED {
++    packed; bytes;
++    __asm
++        ld h,d
++        ld l,e
++        ld de,#0xb300
++49440$:
++        push af
++        ld b,(hl)
++        inc hl
++        ld c,(hl)
++        cp #1
++        jr nz,49441$
++        ld c,#0
++49441$:
++        push hl
++        ld h,b
++        ld l,c
++        .rept 3
++            ld a,h
++            ld (de),a
++            inc e
++            add hl,hl
++            add hl,hl
++        .endm
++        ld a,h
++        ld (de),a
++        inc e
++        pop hl
++        pop af
++        dec a
++        jr nz,49440$
++        ret
++    __endasm;
++}
++static void stretch_row(uint8_t groups) NAKED {
++    groups;
++    __asm
++        ; DE walks the three-byte group descriptors. C is the output offset.
++        ld de,#0xaf00
++        ld c,#0xc0
++49442$:
++        push af
++        call 49443$
++        swap a
++        push af
++        call 49443$
++        ld b,a
++        pop af
++        ld h,a
++        xor b
++        and #0xf0
++        xor b
++        ld l,a
++        ld a,h
++        xor b
++        and #15
++        xor b
++        swap a
++        ld b,a
++        ld a,l
++        ld l,c
++        ld h,d
++        ld (hl+),a
++        ld (hl),b
++        inc l
++        ld c,l
++        pop af
++        dec a
++        jr nz,49442$
++        ret
++49443$:
++        ld a,(de)
++        inc e
++        ld l,a
++        ld h,#0xb3
++        ld b,(hl)
++        ld a,(de)
++        inc e
++        add #>_stretch_pixels
++        ld h,a
++        ld a,b
++        add #<_stretch_pixels
++        ld l,a
++        jr nc,49444$
++        inc h
++49444$:
++        ld a,(de)
++        inc e
++        and (hl)
++        ret
++    __endasm;
++}
++void sample_scaled_row(const uint8_t *pixels, uint8_t stride, uint8_t groups) BANKED {
++    window_row(pixels, stride);
++    stretch_row(groups);
++}
+--- a/plugins/phobos/engine/src/states/billboards.c
++++ b/plugins/phobos/engine/src/states/billboards.c
+@@ -1,5 +1,6 @@
+ #pragma bank 255
+ #include "billboard.h"
++#include "half_height.h"
+ #include "masked_view.h"
+ 
+ /* Slow path for a native pose which exceeds the OAM/scanline budget. Borrow
+@@ -22,6 +23,8 @@
+ typedef char SpillBeforeDmaTile[(0xbb00u + SPILL_CACHE_CAPACITY * sizeof(Seen) <= 0xbf80u) ? 1 : -1];
+ #define ROW ((uint8_t *)0xb300u)
+ #define PAINTED ((uint8_t *)0xb100u) /* per screen cell, distinguishes aliases from painted tiles */
++/* A four-row tile consumes just B2F0..B2F3 of the eight coverage bytes. */
++#define NEXT_COLUMN (*(uint8_t *)0xb2f4u)
+ #define NEXT_ID (*(uint16_t *)0xb2c0u)
+ 
+ #include "door_shades.inc"
+@@ -285,128 +288,6 @@
+     __endasm;
+     // clang-format on
+ }
+-/* A four-pixel group in a magnified pose can advance at most one source
+-   pixel per sample. Bake its three advances once for the whole silhouette.
+-   Two nibble lookups then return both native bitplanes. The OLD/ALIAS mask
+-   and current background tiles remain available while this scratch is used. */
+-#define ROW_GROUPS ((uint8_t *)0xaf00u)
+-#define PACKED_ROW ((uint8_t *)0xafc0u)
+-#include "sprite_stretch.inc"
+-
+-static void row_groups(uint8_t lo,uint8_t groups) {
+-    uint8_t *out=ROW_GROUPS;
+-    const uint8_t *xs=XS+8u*lo;
+-    for (uint8_t half=0;half<groups*2;++half,xs+=4) {
+-        uint8_t mask=0, first=255, last=255, advance=0;
+-        for (uint8_t k=0;k<4;++k) {
+-            mask<<=1;
+-            if (xs[k]==255) continue;
+-            mask|=1;
+-            if (first==255) first=xs[k];
+-            else if (xs[k]!=last) advance|=1u<<(k-1);
+-            last=xs[k];
+-        }
+-        *out++=first;
+-        *out++=advance;
+-        *out++=mask | (mask<<4);
+-    }
+-}
+-
+-/* Four successive bits-shifts of the same source pair supply all
+-   overlapping four-texel windows. ROW[255] supplies transparent padding. */
+-static void window_row(const uint8_t *packed,uint8_t bytes) NAKED {
+-    packed; bytes;
+-    __asm
+-        ld h,d
+-        ld l,e
+-        ld de,#0xb300
+-49440$:
+-        push af
+-        ld b,(hl)
+-        inc hl
+-        ld c,(hl)
+-        cp #1
+-        jr nz,49441$
+-        ld c,#0
+-49441$:
+-        push hl
+-        ld h,b
+-        ld l,c
+-        .rept 3
+-            ld a,h
+-            ld (de),a
+-            inc e
+-            add hl,hl
+-            add hl,hl
+-        .endm
+-        ld a,h
+-        ld (de),a
+-        inc e
+-        pop hl
+-        pop af
+-        dec a
+-        jr nz,49440$
+-        ret
+-    __endasm;
+-}
+-static void stretch_row(uint8_t groups) NAKED {
+-    groups;
+-    __asm
+-        ; DE walks the three-byte group descriptors. C is the output offset.
+-        ld de,#0xaf00
+-        ld c,#0xc0
+-49442$:
+-        push af
+-        call 49443$
+-        swap a
+-        push af
+-        call 49443$
+-        ld b,a
+-        pop af
+-        ld h,a
+-        xor b
+-        and #0xf0
+-        xor b
+-        ld l,a
+-        ld a,h
+-        xor b
+-        and #15
+-        xor b
+-        swap a
+-        ld b,a
+-        ld a,l
+-        ld l,c
+-        ld h,d
+-        ld (hl+),a
+-        ld (hl),b
+-        inc l
+-        ld c,l
+-        pop af
+-        dec a
+-        jr nz,49442$
+-        ret
+-49443$:
+-        ld a,(de)
+-        inc e
+-        ld l,a
+-        ld h,#0xb3
+-        ld b,(hl)
+-        ld a,(de)
+-        inc e
+-        add #>_stretch_pixels
+-        ld h,a
+-        ld a,b
+-        add #<_stretch_pixels
+-        ld l,a
+-        jr nc,49444$
+-        inc h
+-49444$:
+-        ld a,(de)
+-        inc e
+-        and (hl)
+-        ret
+-    __endasm;
+-}
+ /* Repeated vertical texels can populate several consecutive LCD rows. */
+ static void repeat_row(uint8_t *tile,uint16_t span) NAKED {
+     tile; span;
+@@ -452,7 +333,7 @@
+ extern const uint8_t remap_low, remap_high, remap_end;
+ static void remap_kernel(void) NAKED {
+     __asm
+-        ld l,#8
++        ld l,#4
+ _remap_row:
+         ld a,(de)
+         ld b,a
+@@ -544,7 +425,7 @@
+     ink;
+     __asm
+         ld hl,#0xb2d0
+-        .irp mask,0xb2f0,0xb2f1,0xb2f2,0xb2f3,0xb2f4,0xb2f5,0xb2f6,0xb2f7
++        .irp mask,0xb2f0,0xb2f1,0xb2f2,0xb2f3
+             ld a,(#mask)
+             ld b,a
+             .rept 2
+@@ -569,7 +450,7 @@
+         ld l,e
+         ld bc,#0x00ff
+         ld de,#0
+-        .irp mask,0xb2f0,0xb2f1,0xb2f2,0xb2f3,0xb2f4,0xb2f5,0xb2f6,0xb2f7
++        .irp mask,0xb2f0,0xb2f1,0xb2f2,0xb2f3
+             ld a,(hl+)
+             and (hl)
+             or e
+@@ -608,6 +489,11 @@
+         palette = 7;
+     if ((uint8_t)coverage != 255) {
+         background_tile(id, attr, pixels);
++        /* Atlas entries already hold pairs of equal scanlines. The blend
++           works on their four logical rows, even for flipped tile IDs. */
++        pixels[2] = pixels[4]; pixels[3] = pixels[5];
++        pixels[4] = pixels[8]; pixels[5] = pixels[9];
++        pixels[6] = pixels[12]; pixels[7] = pixels[13];
+         uint8_t source = attr & 7, keep_back = 0, code;
+         uint16_t row = (uint16_t)G.light << 6;
+         uint8_t shared_back = 0;
+@@ -617,7 +503,7 @@
+             if (palette == 6 && G.sprite_back_next >> 2 == source) {
+                 uint8_t back = G.sprite_back_next & 3;
+                 uint8_t matches = 0;
+-                for (uint8_t y = 2; y < 16; y += 4) {
++                for (uint8_t y = 0; y < 8; y += 2) {
+                     uint8_t sample = ((pixels[y] >> 4) & 1) | ((pixels[y+1] >> 3) & 2);
+                     matches += sample == back;
+                 }
+@@ -627,8 +513,8 @@
+         if (palette != source && !shared_back) {
+             static const uint8_t bits[] = {0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4};
+             uint8_t covered = 0;
+-            for (uint8_t i = 2; i < 16; i += 4) {
+-                uint8_t m = MASK_ROWS[i >> 1];
++            for (uint8_t i = 0; i < 4; ++i) {
++                uint8_t m = MASK_ROWS[i];
+                 covered += bits[m >> 4] + bits[m & 15];
+             }
+             /* A forehead or the muzzle flash can be the only bright pixels in
+@@ -654,17 +540,21 @@
+             remap_pixels(keep_back ? ink : pixels, code);
+         if (code || keep_back) merge_pixels(ink);
+     }
+-    uint8_t hash = (ink[0] ^ ink[3] ^ ink[6] ^ ink[9] ^ ink[12] ^ ink[15]) & 63;
++    uint8_t column = cell & 31;
++    uint8_t hash = (ink[0] ^ ink[3] ^ ink[4] ^ ink[7]) & 63;
+     uint8_t *cached = PATTERNS + (uint16_t)hash * 16;
+     uint16_t target;
+     uint8_t old_has_users = PAINTED[cell] && USERS[id];
+     if (old_has_users && USERS[id] != 255)
+         --USERS[id];
+-    if (VALID[hash] && !memcmp(cached, ink, 16))
++    if (column == NEXT_COLUMN && !memcmp(ink - 16, ink, 8)) {
++        /* The adjacent cell still owns this ID. Its palette is independent. */
++        target = PERF_TILES[cell - 1];
++    } else if (VALID[hash] && !memcmp(cached, ink, 8))
+         target = MATCH_ID[hash];
+     else {
+         uint8_t a = ink[0], b = ink[1], uniform = (a == 0 || a == 255) && (b == 0 || b == 255);
+-        for (uint8_t i = 2; uniform && i < 16; i += 2)
++        for (uint8_t i = 2; uniform && i < 8; i += 2)
+             uniform = ink[i] == a && ink[i + 1] == b;
+         if (uniform)
+             target = solid_ids[(a & 1) | ((b & 1) << 1)];
+@@ -675,19 +565,26 @@
+             if (target >= 256) {
+                 /* A close patch can cover the whole LCD. At atlas saturation
+                    retain its material and center shade using a shared solid. */
+-                target = solid_ids[((ink[8] >> 3) & 1) | ((ink[9] >> 2) & 2)];
++                target = solid_ids[((ink[4] >> 3) & 1) | ((ink[5] >> 2) & 2)];
+                 PERF_TILES[cell] = target;
+                 PERF_ATTR[cell] = palette;
+                 PAINTED[cell] |= 1;
+                 return;
+             }
+-            write_tile(target, ink);
++            /* Expand a unique logical tile only when it needs a VRAM slot. */
++            for (uint8_t row = 0; row < 4; ++row) {
++                uint8_t lo = ink[row*2], hi = ink[row*2+1];
++                DMA_TILE[row*4] = DMA_TILE[row*4+2] = lo;
++                DMA_TILE[row*4+1] = DMA_TILE[row*4+3] = hi;
++            }
++            write_tile(target, DMA_TILE);
+             HASH[target] = hash;
+         }
+         VALID[hash] = 1;
+         MATCH_ID[hash] = target;
+-        memcpy(cached, ink, 16);
+-    }
++        memcpy(cached, ink, 8);
++    }
++    NEXT_COLUMN = column + 1;
+     if (USERS[target] != 255)
+         ++USERS[target];
+     PERF_TILES[cell] = target;
+@@ -770,9 +667,13 @@
+         pop de
+ 47579$:
+         ld d,a
+-        ld a,(bc)
++        .rept 2
++            ld a,(bc)
++            inc bc
++            ld (hl+),a
++        .endm
+         inc bc
+-        ld (hl+),a
++        inc bc
+         ld a,d
+         dec a
+         jr nz,47579$
+@@ -782,6 +683,7 @@
+         pop de
+ loop:
+         push af
++        .rept 2
+         ld a,(bc)
+         inc bc
+         .rept count
+@@ -797,6 +699,11 @@
+         and #mask2
+         or (hl)
+         ld (hl+),a
++        .endm
++        inc bc
++        inc bc
++        inc de
++        inc de
+         pop af
+         dec a
+         jr nz,loop
+@@ -838,10 +745,10 @@
+     uint8_t index=(cell&31)*8+(cell>>6);
+     uint8_t left=OLD[index],right=ALIAS[index];
+     if (cell&32) { left>>=4; right>>=4; }
+-    for (uint8_t half=0;half<2;++half,ink+=8,left>>=2,right>>=2) {
++    for (uint8_t half=0;half<2;++half,ink+=4,left>>=2,right>>=2) {
+         uint8_t keep=((left&3) ? 0 : 240) | ((right&3) ? 0 : 15);
+         if (keep!=255) {
+-            for (uint8_t i=0;i<8;++i) ink[i]&=keep;
++            for (uint8_t i=0;i<4;++i) ink[i]&=keep;
+         }
+     }
+     return ((OLD[index]|ALIAS[index]) & (cell&32 ? 240 : 15))!=0;
+@@ -952,8 +859,8 @@
+ /* Keep the original patch origin when a riser hides only its lower rows. */
+ static void crop_floor(uint8_t *tile, uint8_t band, uint8_t cap) {
+     if (cap >= band + 8) return;
+-    uint8_t keep = cap <= band ? 0 : (cap - band) * 2;
+-    memset(tile + keep, 0, 16 - keep);
++    uint8_t keep = (cap - band + 1) & 0xfe;
++    memset(tile + keep, 0, 8 - keep);
+ }
+ 
+ static void paint_native(const Billboard *p, int16_t left, int16_t top, uint8_t x0, uint8_t x1,
+@@ -978,8 +885,11 @@
+     for (uint8_t band = y0 & 248; band < y1; band += 8) {
+         poll_controls();
+         uint8_t start = band < y0 ? y0 : band, end = band + 8 < y1 ? band + 8 : y1;
++        NEXT_COLUMN = 255;
++        start = (start + 1) & 0xfe;
++        if (start >= end) continue;
+         uint8_t sy = start - top, middle_row = (sy + (end - start) / 2) >> 4;
+-        SHIFT.count = (end - start) * 2;
++        SHIFT.count = (end - start + 1) >> 1;
+         for (uint8_t tx = lo; tx <= hi; ++tx) {
+             if (!XS[tx] || (p->clipped && band >= YS[tx]))
+                 continue;
+@@ -987,12 +897,12 @@
+             uint8_t pair = (sx >> 3) + 1;
+             uint8_t *tile = COLORS + 16u * tx;
+             SHIFT.left = NATIVE_PIXELS + (uint16_t)pair * stride + sy * 2u;
+-            SHIFT.out = tile + 2 * (start - band);
+-            if (SHIFT.count < 16)
+-                memset(tile, 0, 16);
++            SHIFT.out = tile + (start - band);
++            if (SHIFT.count < 4)
++                memset(tile, 0, 8);
+             native_row();
+             if (XS[tx] != 255)
+-                for (uint8_t i = 0; i < 16; ++i)
++                for (uint8_t i = 0; i < 8; ++i)
+                     tile[i] &= XS[tx];
+             if (p->clipped) crop_floor(tile, band, YS[tx]);
+             int16_t center = (sx + 4) >> 3;
+@@ -1039,30 +949,31 @@
+         for (uint8_t tx = lo; tx < lo + groups; ++tx) caps[tx] = floor_clip_row(tx,p->depth);
+     uint8_t stride = (p->source_width + 3) >> 2;
+     uint8_t magnified=width>=p->source_width, prior=255;
+-    if (magnified) row_groups(lo,groups);
++    if (magnified) prepare_scaled_groups(lo,groups);
+     for (uint8_t band = y0 & 248; band < y1; band += 8) {
+         poll_controls();
+         uint8_t end = band + 8 < y1 ? band + 8 : y1;
+         memset(COLORS + lo * 16, 0, (uint16_t)groups * 16);
+-        for (uint8_t y = band < y0 ? y0 : band; y < end;) {
++        NEXT_COLUMN = 255;
++        uint8_t start = band < y0 ? y0 : band;
++        for (uint8_t y = (start + 1) & 0xfe; y < end;) {
+             uint8_t sy=YS[y];
+             if (prior!=sy) {
+                 copy_rom(&p->image,(uint16_t)sy*stride,NATIVE_PIXELS,stride);
+                 if (magnified) {
+-                    window_row(NATIVE_PIXELS,stride);
+-                    stretch_row(groups);
++                    sample_scaled_row(NATIVE_PIXELS,stride,groups);
+                 } else unpack_row(NATIVE_PIXELS,stride);
+                 prior=sy;
+             }
+-            uint8_t *dest=COLORS+(uint16_t)lo*16+2*(y&7);
++            uint8_t *dest=COLORS+(uint16_t)lo*16+(y&6);
+             if (magnified) {
+-                uint8_t next=y+1;
+-                while (next<end && YS[next]==sy) ++next;
+-                repeat_row(dest,((uint16_t)groups<<8)|(next-y));
++                uint8_t next=y+2;
++                while (next<end && YS[next]==sy) next+=2;
++                repeat_row(dest,((uint16_t)groups<<8)|((next-y)>>1));
+                 y=next;
+             } else {
+                 pack_row(XS+lo*8,dest,groups);
+-                ++y;
++                y+=2;
+             }
+         }
+         for (uint8_t tx = lo; tx < lo + groups; ++tx) {
+--- a/plugins/phobos/engine/src/states/video.c
++++ b/plugins/phobos/engine/src/states/video.c
+@@ -1,5 +1,6 @@
+ #pragma bank 255
+ #include "billboard.h"
++#include "half_height.h"
+ #include "masked_view.h"
+ #include "font.inc"
+ #include "map_arrows.inc"
+@@ -32,6 +33,7 @@
+     copy_rom(&G.deck_extra, 0, (void *)0x9600u, 23u * 16);
+     copy_rom(&G.deck_extra, 23u * 16, (void *)0x8e00u, 32u * 16);
+     if (view_mode) load_flat_steps();
++    sample_world_dictionary();
+     VBK_REG = 0;
+ }
+ static void palettes(const uint8_t *p, uint8_t obj) {
+@@ -821,6 +823,7 @@
+         }
+         SWITCH_RAM(3);
+         copy_rom(&p->image, 2u + n, (void *)0xa400, (uint16_t)n * 32);
++        sample_actor_tiles((uint8_t *)0xa400, n*2);
+         VBK_REG = 1;
+         dma((void *)0xa400, 0x8000u + (uint16_t)tile * 16, n * 2);
+         VBK_REG = 0;
+@@ -879,6 +882,8 @@
+         if ((uint16_t)source.ptr & 0x8000)
+             copy_rom(&source, 2u+n, (void *)(0xd000u + ((uint16_t)slot << 10)), (uint16_t)n << 5);
+         else stage_sprite_tiles(&source, ((uint16_t)slot << 8) | n);
++        uint8_t *sprite = (uint8_t *)(0xd000u + ((uint16_t)slot << 10));
++        sample_actor_tiles(sprite, n*2);
+         if (cut) clip_sprite_row(slot, cols, rows, cut);
+         if (mixed) {
+             uint8_t *pixels = (uint8_t *)(0xd000u + ((uint16_t)slot << 10));
+@@ -1075,6 +1080,7 @@
+         else
+             pic.foot = 56 + (int32_t)eye * 107 / (int16_t)v->depth;
+         pic.foot += (int8_t)VIEW_PITCH_NEG;
++        pic.foot &= ~1;
+         pic.x = v->screen;
+         pic.depth = v->depth;
+         pic.raw = 0;
+--- a/plugins/phobos/engine/src/data/access.c
++++ b/plugins/phobos/engine/src/data/access.c
+@@ -370,6 +370,8 @@
+     cache_masked_faces();
+ }
+ 
++#include "half_height.h"
++
+ void read_atlas_tile(uint8_t id, uint8_t *pixels) BANKED {
+     /* Actors borrow bank-zero tiles. Rebuild their transparent background
+        and restore retired slots from the same atlas loaded on the LCD. */
+@@ -378,6 +380,7 @@
+     else if (view_mode && (uint8_t)(id-21) < 17) flat_sky_tile(id, pixels);
+     else if (id < 160) copy_rom(&G.performance_atlas, (uint16_t)id << 4, pixels, 16);
+     else copy_rom(&G.wall_edges, (uint16_t)(id - 160) << 4, pixels, 16);
++    sample_world_tile(pixels);
+ }
+ 
+ void save_checkpoint(void) BANKED {
+--- a/plugins/phobos/engine/src/states/shore_pattern.c
++++ b/plugins/phobos/engine/src/states/shore_pattern.c
+@@ -1,5 +1,6 @@
+ #pragma bank 255
+ #include "doom.h"
++#include "half_height.h"
+ /* Physical bank 510, sixteen slopes with 32 sixteen-byte tiles each. */
+ static const Rom shore_tiles_rom = {254, (const uint8_t *)0xc000};
+ 
+@@ -12,6 +13,7 @@
+     if (slot == 8) return;
+     uint16_t offset = (((uint16_t)(slope - 1) << 5) + (height + 7)) << 4;
+     copy_rom(&shore_tiles_rom, offset, DETAIL_TILES + ((uint16_t)slot << 4), 16);
++    sample_world_tile(DETAIL_TILES + ((uint16_t)slot << 4));
+     *cell = (G.performance_buffer == 2 ? 152 : 192) + slot + (slot >= 4 ? 16 : 0);
+     cell[512] = attr;
+     DETAIL_COUNT = slot+1;

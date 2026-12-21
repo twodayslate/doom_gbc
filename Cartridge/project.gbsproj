@@ -1,0 +1,8 @@
+{
+  "_resourceType": "project",
+  "name": "DOOM GBC",
+  "author": "Codex",
+  "notes": "Episode One adapted for Game Boy Color. The Phobos scene runs the native renderer in plugins/phobos.",
+  "_version": "4.2.0",
+  "_release": "10"
+}
