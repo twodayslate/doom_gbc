@@ -26,8 +26,12 @@ def check_colors(rom, wad):
 
     pad = int(re.search(r"#define FAST_INK_PAD (\d+)", source)[1])
     data = rom.read_bytes()
-    raw = blob("fast_pairs")[pad:]
+    pairs = blob("fast_pairs")
+    assert 104 <= pad < 256
+    planes = np.frombuffer(pairs[pad - 104 : pad], dtype=np.uint8).reshape(2, 52)
+    raw = pairs[pad:]
     start = data.index(raw)
+    assert data[start - pad : start] == pairs[:pad]
     assert start % 256 == 0, "Build uses the slower unaligned color lookup"
     assert start // 16384 == (start + len(raw) - 1) // 16384
     table = np.frombuffer(raw, dtype=np.uint8).reshape(8, 5, 256)
@@ -57,6 +61,8 @@ def check_colors(rom, wad):
     assert len(material_bytes) == 2770 and data.count(material_bytes) == 1
     m = Mission(data, fixture, 1)
     c = Camera(data, m, 1, sound=True, readiness_refreshes=900)
+    coverage = set()
+    lights = set()
     report = {
         "rom_sha256": hashlib.sha256(data).hexdigest(),
         "offset": start,
@@ -70,16 +76,19 @@ def check_colors(rom, wad):
             ("window-turn", -139, -3180, 108, ()),
         )
         for name, x, y, yaw, opened in probes:
-            gb = c.view(
-                x - m.ox, m.oy - y, yaw, 5, hidden=range(len(m.actors)), opened=opened
-            )
+            gb = c.view(x - m.ox, m.oy - y, yaw, 5, hidden=range(len(m.actors)), opened=opened)
+            # The live switch follows sector illumination, independent of wall hue.
+            ramp = m.native[gb.memory[0xC1AF]][7]
+            bright = int(ramp & 3 == 3)
+            lights.add(bright)
+            assert gb.memory[0xC2FB] == bright, (name, ramp)
             assert gb.memory[0xC2FF] == 5 and gb.memory[0xC197] == yaw
             assert bytes(gb.memory[1, 0x9000:0x9200]) == shapes[:512]
             assert bytes(gb.memory[1, 0x9300:0x9800]) == shapes[512:]
             base = 0x9C00 if gb.memory[0xFF40] & 8 else 0x9800
-            tiles, attrs = np.array(
-                [gb.memory[b, base : base + 448] for b in (0, 1)]
-            ).reshape(2, 14, 32)[:, :, :20]
+            tiles, attrs = np.array([gb.memory[b, base : base + 448] for b in (0, 1)]).reshape(
+                2, 14, 32
+            )[:, :, :20]
             # Published Fast Play columns can point at a live canvas or
             # a pinned post. Validate the address before reading each band.
             page = gb.memory[0xC2DB]
@@ -104,9 +113,18 @@ def check_colors(rom, wad):
             # Test every visible hardware cell against its own clipped pair.
             # Membership in the set of all possible tiles misses row shifts.
             for y0 in range(14):
+                expected = table[slot, pages[y0], codes[y0]]
+                if y0 in (0, 1, 12, 13):
+                    # Partial tiles on walls, steps and liquid keep the regular artwork.
+                    permitted = [0] if y0 < 2 else [0, 2, 32, 34]
+                    eligible = np.isin(codes[y0], permitted)
+                    if eligible.any():
+                        coverage.add(y0)
+                    strip = planes[int(y0 >= 12), (y0 % 2) * 32 :][:20]
+                    expected = np.where(eligible, strip, expected)
                 np.testing.assert_array_equal(
                     tiles[y0],
-                    table[slot, pages[y0], codes[y0]],
+                    expected,
                     err_msg=f"{name} row {y0} tiles",
                 )
                 np.testing.assert_array_equal(
@@ -132,6 +150,8 @@ def check_colors(rom, wad):
             counts = {str(p): int((attrs == 8 + p).sum()) for p in range(6)}
             assert sum(counts.values()) == 280
             report["cases"][name] = counts
+        assert coverage == {0, 1, 12, 13}
+        assert lights == {0, 1}
         scenes = report["cases"]
         assert scenes["door-closed"]["2"] > scenes["door-open"]["2"]
         assert scenes["computer"]["3"] > 0

@@ -38,13 +38,26 @@ static void pack_fast_aligned(uint8_t page) NAKED {
         ld (#0x4000),a
         ld d,#0xd0
         ld e,c
-        .macro fast_pair advance
+        ; Only the outer two rows of each plane need a second lookup.
+        ; C holds the original material pair for the palette lookup.
+        .macro read_shape phase
+        .if phase
+        .if phase-1
+        call 01512$
+        .else
+        call 01511$
+        .endif
+        .else
+        ld a,(bc)
+        .endif
+        .endm
+        .macro fast_pair advance,phase
         ld a,(hl+)
         swap a
         or (hl)
         inc hl
         ld c,a
-        ld a,(bc)
+        read_shape phase
         ld (de),a
         inc d
         inc d
@@ -64,7 +77,7 @@ static void pack_fast_aligned(uint8_t page) NAKED {
         dec d
         dec d
         advance b
-        ld a,(bc)
+        read_shape phase
         ld (de),a
         .endm
         .macro next_pair
@@ -73,20 +86,20 @@ static void pack_fast_aligned(uint8_t page) NAKED {
         ld e,a
         .endm
         ; Walk tile pages 0/2/4 through their shared attribute pages 1/3.
-        fast_pair inc
+        fast_pair inc,1
         next_pair
-        fast_pair dec
+        fast_pair dec,0
         next_pair
-        fast_pair inc
+        fast_pair inc,0
         next_pair
-        fast_pair inc
+        fast_pair inc,0
         next_pair
         inc d
-        fast_pair dec
+        fast_pair dec,0
         next_pair
-        fast_pair dec
+        fast_pair dec,0
         next_pair
-        fast_pair inc
+        fast_pair inc,2
         pop bc
         inc c
         ld a,c
@@ -94,6 +107,33 @@ static void pack_fast_aligned(uint8_t page) NAKED {
         jp nz,01502$
         xor a
         ld (#0x4000),a
+        ret
+
+        ; E holds (row * 32 + x) & 255. Both pairs of rows use a
+        ; 52-byte window ending immediately before the aligned tables.
+01511$:
+        ld a,c
+        or a
+        jr nz,01514$
+        ld a,e
+        add #152
+        jr 01513$
+01512$:
+        ld a,c
+        ; Only complete neutral paving or a join between its two shades.
+        and #0xdd
+        jr nz,01514$
+        ld a,e
+        add #76
+01513$:
+        push hl
+        ld l,a
+        ld h,#>(_fast_pairs)
+        ld a,(hl)
+        pop hl
+        ret
+01514$:
+        ld a,(bc)
         ret
     __endasm;
 }
@@ -106,10 +146,18 @@ static void install_fast_color(void) {
     VBK_REG=0;
     set_bkg_palette(0,4,fast_colors);
     set_bkg_palette(5,1,fast_colors+16);
+    G.fast_bright=0;
 }
 
 static void pack_fast_color(void) {
     const uint8_t *index=fast_pairs+FAST_INK_PAD;
+    /* Sector lighting uses the two low bits. Only the neutral material
+       ramp changes. Never relight the HUD, actors, liquid or hazard bands. */
+    uint8_t bright=(SECT[G.zone].light_ramp & 3u)==3u;
+    if (bright!=G.fast_bright) {
+        G.fast_bright=bright;
+        set_bkg_palette(5,1,fast_colors+(bright ? 20u : 16u));
+    }
     if (((uint16_t)index & 255u)==0) {
         pack_fast_aligned((uint16_t)index>>8);
         return;
@@ -125,7 +173,11 @@ static void pack_fast_color(void) {
             uint8_t pair=(src[0]<<4)|src[1];
             src+=2;
             uint8_t y=cell>>5;
-            PERF_TILES[cell]=column[((uint16_t)fast_tile_page[y]<<8)+pair];
+            uint8_t shape=column[((uint16_t)fast_tile_page[y]<<8)+pair];
+            if (y<2u && !pair) shape=fast_pairs[FAST_INK_PAD-104u+cell];
+            if (y>=12u && !(pair&0xddu))
+                shape=fast_pairs[FAST_INK_PAD-52u+cell-12u*32u];
+            PERF_TILES[cell]=shape;
             PERF_ATTR[cell]=column[(y>=6 && y<=9 ? 768u : 256u)+pair];
         }
     }

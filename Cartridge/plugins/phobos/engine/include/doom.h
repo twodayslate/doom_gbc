@@ -115,6 +115,7 @@ typedef struct {
     uint16_t attacking_groups, footing_block;
     uint8_t fog_count;
     uint8_t support_sector, trial_support; /* Highest floor touching the marine at each position. */
+    uint8_t fast_bright; /* Palette 5 lighting, reset when Fast Play is installed. */
 } Game;
 typedef char GameMustFitFixedRam[(sizeof(Game) <= 508) ? 1 : -1];
 typedef char GameAssemblyOffsets[(offsetof(Game,yaw) == 0x97 && offsetof(Game,depth) == 0xb8) ? 1 : -1];

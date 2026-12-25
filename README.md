@@ -46,6 +46,6 @@ python -m pip install pyboy
 python tests/test_ledge_visibility.py --rom build/doom.gbc --wad "$WAD" --symbols build/doom.gbc.debug/symbols.noi
 ```
 
-In v84, Fast Play keeps raised enemies inside the active map grid during the approach to the zigzag walkway. The imp was visible on all 348 sampled LCD refreshes across six short approaches in PyBoy. The 45 movement and combat runs averaged 15.38 visible updates per second. Hardware timing remains unverified.
+In v85, Fast Play adjusts neutral surfaces to the light in the player's sector. Floor and ceiling lines converge toward the horizon. Across [16 comparisons with PC captures](Cartridge/experiments/graphics-v85.md), mean absolute color error fell by 17.7% from v84. The ledge enemy stayed visible on all 348 sampled LCD refreshes across six short approaches. The 45 PyBoy movement and combat runs averaged 15.24 visible updates per second. Hardware timing remains unverified.
 
 The [development log](Cartridge/README.md), [episode audit](Cartridge/EPISODE_PARITY.md) and [experiments](Cartridge/experiments) document earlier builds. Historical comparisons and some test scripts refer to local captures, test fixtures and previous ROMs outside the source checkout.

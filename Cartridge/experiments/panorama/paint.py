@@ -1,6 +1,5 @@
 """Match finite projected surface profiles to a small shared tile dictionary."""
 
-import re
 import numpy as np
 from geometry import (
     ACID,
@@ -13,13 +12,13 @@ from geometry import (
     OUT,
     OVER,
     POST,
-    ROOT,
     SIDE,
     STEEL,
     STEP,
     WATER,
     SHADOW_POST,
 )
+from scene import v84_spare_tiles
 
 
 def colors():
@@ -54,10 +53,7 @@ def colors():
 
 
 def install(img):
-    text = (ROOT / "plugins/phobos/engine/include/fast_color_data.inc").read_text()
-    shapes = bytes(map(int, re.findall(r"\d+", text.split("fast_shapes[]={")[1].split("}")[0])))
-    assert img.count(shapes) == 1 and shapes[94 * 16 :] == bytes(18 * 16)
-    p = img.index(shapes) + 94 * 16
+    p = v84_spare_tiles(img)
     img[p : p + 288] = colors()
 
 

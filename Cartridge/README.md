@@ -4,6 +4,14 @@ A native Game Boy Color adaptation of **Knee-Deep in the Dead**. The cartridge c
 
 See the [source checkout instructions](../README.md) for the first build. This development log also links to local build outputs, reference captures and older experiments. Those files stay on the machine that produced them.
 
+## Fast Play lighting and perspective, v85
+
+[8 MiB cartridge](build/graphics-v85/fast-play-v85.gbc) · [Watch gameplay](build/graphics-v85/final/Hangar-v85.mp4) · [Hangar comparisons](build/graphics-v85/final/hangar.png) · [All nine map starts](build/graphics-v85/final/episode.png) · [Measurements](experiments/graphics-v85.md)
+
+Press **Start** for Fast Play. Metal panels, stair edges, water and toxic liquid have new colors and patterns. Neutral surfaces brighten in well-lit sectors. Fine lines on the nearest floor and ceiling tiles suggest depth without drawing over steps or shorelines.
+
+Across 16 matched views, average per-channel error fell from 30.71 to 25.27. In 45 movement and combat runs, visible updates averaged 15.24 per second in PyBoy, down from 15.38 in v84. The biggest remaining problems include missing wall details at the start of map 8 and coarse diagonals.
+
 ## Fast Play ledge visibility, v84
 
 [Download the 8 MiB cartridge](build/doom-fast-v84.gbc) · [Browser export](build/web-v84.zip) · [Compare with PC Doom](build/height-v84/comparison.png) · [Watch the crossing](build/height-v84/crossing.mp4) · [Test report](build/height-v84/README.md)

@@ -19,6 +19,22 @@ BASE = ROOT / "build/doom-fast-v84.gbc"
 raw = BASE.read_bytes()
 sha = "9ffeaddcd1facaea54bbb9c0dc13a445152e820ccf7878725f98abdb9416d08b"
 assert hashlib.sha256(raw).hexdigest() == sha
+
+
+# The historical experiments always start from the pinned v84 ROM. Its
+# spare pattern slots and offset are specific to that build. The current
+# cartridge uses these slots for its perspective artwork.
+def v84_spare_tiles(image):
+    offset = 0x3AEA28
+    shapes = image[offset : offset + 112 * 16]
+    assert (
+        hashlib.sha256(shapes).hexdigest()
+        == "be4f1648a2580f320104b2019fa4bfd29fc785cca08b481d35322e7e70a5d374"
+    )
+    assert not any(shapes[94 * 16 :])
+    return offset + 94 * 16
+
+
 wad = Wad(Path(os.environ.get("WAD", ROOT / "build/optimization-lab/round4/geometry-fixture.wad")))
 m = Mission(raw, wad, 1)
 sym = symbols_for(BASE)

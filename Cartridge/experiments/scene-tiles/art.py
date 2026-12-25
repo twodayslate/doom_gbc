@@ -2,12 +2,11 @@
 
 import json
 import math
-import re
 from collections import Counter
 
 import numpy as np
 from compile_views import archive, build
-from scene import ROOT, D, load, raw
+from scene import D, load, raw, v84_spare_tiles
 
 names = ["entry", "computer", "walk", "zigzag", "stairs", "door", "pool", "east"]
 
@@ -110,10 +109,7 @@ def classify(tiles):
 
 
 def artwork(tiles, soft=False):
-    text = (ROOT / "plugins/phobos/engine/include/fast_color_data.inc").read_text()
-    shapes = bytes(map(int, re.findall(r"\d+", text.split("fast_shapes[]={")[1].split("}")[0])))
-    assert raw.count(shapes) == 1 and len(shapes) == 1792 and shapes[94 * 16 :] == bytes(18 * 16)
-    p = raw.index(shapes) + 94 * 16
+    p = v84_spare_tiles(raw)
 
     def paint(img):
         for idx, mask in tiles[2:]:
