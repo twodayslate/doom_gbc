@@ -66,7 +66,7 @@ def walls():
     return np.array(seg, np.float32).T
 
 
-def trace(points, count=64):
+def trace(points, count=64, focal=101):
     # Half-bin centers put the forward direction at the exact middle of the LCD.
     angles = (np.arange(count) + 0.5) * (math.tau / count)
     cs, sn = np.cos(angles).astype("f"), np.sin(angles).astype("f")
@@ -118,7 +118,7 @@ def trace(points, count=64):
             front = sector
             back = np.where(a[idx] == front, b[idx], a[idx])
             # Set the ceiling and floor by projecting the actual near sector.
-            scale = 101 / np.maximum(z, 1)
+            scale = focal / np.maximum(z, 1)
             fp = 56 + (eye - floor[front]) * scale
             cp = 56 + (eye - ceil[front]) * scale
             face = material[idx].astype(int)

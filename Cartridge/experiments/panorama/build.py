@@ -3,6 +3,7 @@ The dense variants also repurpose detailed-view data banks."""
 
 import json
 import hashlib
+import angle80
 import paint
 import slide
 import fine_grid
@@ -160,7 +161,15 @@ def build(tag, angles, dense, ring=None, scroll=False, full=False, detail=False)
 
     fetch = link.compile_code(HERE / "fetch.c", 0x4000)
     draw = link.compile_code(HERE / "draw.c", 0x7C00)
-    if scroll:
+    compact = angles == 80
+    if compact:
+        assert full and scroll and not detail
+        fetch = link.compile_code(HERE / "pair_fetch.c", 0x4000)
+        draw = slide.code("draw", compact=True)
+        assert len(fetch) <= 128
+        put(255, 0x5B00, ring["ranges"].tobytes())
+        slide.patch(img)
+    elif scroll:
         fetch, draw = slide.code("fetch"), slide.code("draw")
         slide.patch(img)
     src = link.work / (tag + ".c")
@@ -169,6 +178,8 @@ def build(tag, angles, dense, ring=None, scroll=False, full=False, detail=False)
         route = slide.pan(route)
     if full:
         route = fine_grid.code(route)
+    if compact:
+        route = angle80.start(route)
     if detail:
         route = route.replace("jp 0x7c00", "call 0x7c00\n        jp 0x5a70")
     src.write_text(route)
@@ -240,6 +251,7 @@ def build(tag, angles, dense, ring=None, scroll=False, full=False, detail=False)
         data=list(maps.values()),
         patterns=ring["patterns"],
         table=ring["table"],
+        **({"ranges": ring["ranges"]} if compact else {}),
     )
     fixed = 50 if scroll else 0
     info = dict(
@@ -261,6 +273,7 @@ def build(tag, angles, dense, ring=None, scroll=False, full=False, detail=False)
         + 4096
         + 512
         + 128 * len(allocated) * (4 if full else 1)
+        + 256 * compact
         + fixed
         + extra,
     )

@@ -11,8 +11,16 @@ import struct
 
 def installed(tag):
     rec = np.load(OUT / f"{tag}.npz")
+    data = rec["data"]
+    if "ranges" in rec:
+        pairs = data[:, :120].reshape(-1, 40, 3)
+        ids = pairs[:, :, [0, 2]].reshape(-1, 80)
+        nib = pairs[:, :, 1]
+        sub = np.stack((nib & 15, nib >> 4), axis=-1).reshape(-1, 80)
+        z = rec["ranges"][(ids & 240) | sub]
+        data = np.stack((ids, z), axis=-1).reshape(-1, 160)
     return (
-        dict(zip(rec["ids"], rec["data"])),
+        dict(zip(rec["ids"], data)),
         rec["patterns"].reshape(256, 16),
         rec["table"].reshape(2, 256),
     )
@@ -20,13 +28,17 @@ def installed(tag):
 
 def view(reference, cell, yaw):
     maps, patterns, table = reference
-    ring = maps[cell].reshape(64, 2)
+    ring = maps[cell].reshape(-1, 2)
+    count = len(ring)
     result = []
     for j in range(20):
-        k, z = ring[(yaw // 4 - 10 + j) % 64]
+        k, z = ring[(yaw * count // 256 - 10 + j) % count]
         i = min(j, 19 - j)
         z = int(z)
-        z = z // 2 + z // 8 if i < 2 else z - z // 4 if i < 4 else z - z // 8 if i < 7 else z
+        if count == 80:
+            z = z - z // 4 if i < 2 else z - z // 8 if i < 6 else z
+        else:
+            z = z // 2 + z // 8 if i < 2 else z - z // 4 if i < 4 else z - z // 8 if i < 7 else z
         data = patterns[k]
         cap, edge = map(int, data[14:])
         c = table[:, data[:14]].tobytes() + bytes([z, int(bool(cap))])
@@ -102,8 +114,9 @@ def sweep(args):
             if a != b:
                 t = next(i for i in range(20) if a[i] != b[i])
                 errors.append((cases[done], t, a[t].hex(), b[t].hex()))
-            assert r[0xFF4B] == (yaw & 3) * 2
-            d = ref[1][ref[0][key][2 * ((yaw // 4 + 10) % 64)]]
+            count = len(ref[0][key]) // 2
+            assert r[0xFF4B] == (yaw * count // 32) % 8
+            d = ref[1][ref[0][key][2 * ((yaw * count // 256 + 10) % count)]]
             spare = finish(ref[2][:, d[:14]].tobytes(), 20, yaw, tag)
             assert bytes(r[0xD014:0xD1C0])[::32] == spare[:14]
             assert bytes(r[0xD214:0xD3C0])[::32] == spare[14:]

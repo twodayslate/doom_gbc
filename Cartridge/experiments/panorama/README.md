@@ -50,3 +50,13 @@ Each short trial starts at a fixed pose. The firing trials relocate two live sol
 - In the existing Cartridge workspace run `./experiments/panorama/run.sh`. The script needs the v84 ROM and matching symbols, local geometry fixture, sibling scene-tiles and optimization-lab helper code, Chromatic GBDK, PyBoy, NumPy, Pillow and FFmpeg. Set PYTHON to override the default Chromatic interpreter. The script checks the v84 digest before relinking copies. Outputs appear in `build/panorama`.
 
 For the next trial, try sharing unchanging runs of columns between neighboring points and preserving exact depth around openings. Compare storage, background holds, actor alignment and mixed-route speed before expanding coverage.
+
+## 90° framing experiment
+
+Run `python framing.py` in this directory with the same environment as run.sh. Use `measure.py framing`, `check.py framing` and `transition_test.py framing` to repeat the checks. These scripts use the same unmodified base and write to build/panorama.
+
+The previous 20-column panorama covered 112.5°. Storing 80 bearings narrows that span to 90°, consistent with the existing 80-pixel focal distance of the sprite projection at the sides. The panorama still uses equiangular columns, so the projection differs between the middle and the edges. Vertical scale increased from 101 to 116 to compensate for using radial range. A 5/2 pixel pan per yaw tick provides all 256 headings.
+
+Each 128-byte location now stores 40 three-byte pairs. Each pair holds two profile IDs and two four-bit distances. The high half of each ID selects a group of similar profiles. Their individual distance tables share a single 256-byte lookup. The initial fit produced rare errors of 160 world units. A constrained least-squares fit reduced that maximum to 32 with a median of four and a 95th percentile of 16, measured against the four-unit ranges before compression. The host asserts that bound over all 558,080 samples. These figures exclude the error of the approximate angle correction and camera grid.
+
+The geometry-only change recorded 34.84 background updates/s on the turn, 29.86 forward, 29.37 off center, 31.11 turning and firing, 25.52 advancing and firing, and 14.97 on the mixed route. The 7,232 lookup cases and 384 boundary comparisons passed. Quantized depth and a style change on leaving the room remain limitations.

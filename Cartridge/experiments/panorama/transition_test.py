@@ -1,6 +1,7 @@
 """Exercise repeated crossovers and compare the uncached draw with v84."""
 
 import struct
+import sys
 from measure import Camera, rom, hook
 from scene import m
 
@@ -22,6 +23,7 @@ def output(r):
 
 
 def frames(tag):
+    bearings = 64 if tag in ("v84", "slide", "trim", "room", "lit") else 80
     cam = Camera(rom(tag), m, 1, sound=True, readiness_refreshes=900)
     g = cam.view(1512, 1232, 192, 5, hidden=range(m.objects))
     g.button_press("right")
@@ -56,7 +58,9 @@ def frames(tag):
         pending = False
         try:
             if tag != "v84":
-                assert r[0xFF4B] == (0 if len(frames) % 2 else 6)
+                assert r[0xFF4B] == (
+                    0 if len(frames) % 2 else (samples[len(frames)][2] * bearings // 32) % 8
+                )
             frames.append(output(r))
         except Exception as e:
             errors.append((len(frames), repr(e)))
@@ -82,7 +86,7 @@ def frames(tag):
 
 if __name__ == "__main__":
     control = frames("v84")
-    for tag in ["trim", "slide"]:
+    for tag in sys.argv[1:] or ["trim", "slide"]:
         test = frames(tag)
         bad = [i for i, (a, b) in enumerate(zip(control, test)) if a != b]
         print(tag, len(test), "fallback draws, differences", len(bad), bad[:5], flush=True)

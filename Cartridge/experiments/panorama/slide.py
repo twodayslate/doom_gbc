@@ -56,7 +56,7 @@ def patch(img):
         img[i : i + 5] = bytes.fromhex("cd 05 00 00 00")
 
 
-def code(name):
+def code(name, compact=False):
     src = link.work / ("slide_" + name + ".c")
     s = (HERE / (name + ".c")).read_text()
     if name == "fetch":
@@ -70,6 +70,11 @@ def code(name):
             "01007$:\n    pop hl", "01007$:\n01011$:\n    pop hl"
         )
         s = s.replace("    jr z,01011$", "    jp z,01011$")
+    if compact:
+        from angle80 import columns
+
+        s = columns(s)
+        src = link.work / "narrow.c"
     src.write_text(s)
     return link.compile_code(src, 0x4000 if name == "fetch" else 0x7C00)
 
