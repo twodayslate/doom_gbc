@@ -18,6 +18,7 @@ from geometry import (
     STEEL,
     STEP,
     WATER,
+    SHADOW_POST,
 )
 
 
@@ -107,7 +108,7 @@ def ink(top, bottom, row, first, last):
     return (116 if t == COPPER else 117, 9)
 
 
-def train(buf, ft, lp, ld):
+def train(buf, ft, lp, ld, painter=None):
     # Retain representative profiles by frequency and weighted distance to
     # existing profiles. Rare pillar and water transitions get extra weight.
     p, idx, counts = np.unique(buf, axis=0, return_inverse=True, return_counts=True)
@@ -116,6 +117,8 @@ def train(buf, ft, lp, ld):
     closest = np.full(n, 10000, dtype=np.int32)
     assign = np.zeros(n, np.int32)
     importance = np.array([1, 1, 3, 2, 5, 2, 4, 2, 3, 2, 2, 4, 1, 1])[p]
+    if painter:
+        importance[p == SHADOW_POST] = 5
     weight = np.sqrt(counts)
     chosen = []
     for j in range(256):
@@ -143,7 +146,11 @@ def train(buf, ft, lp, ld):
         ]
         record = []
         for y, (a, b) in enumerate(raw):
-            tile = ink(a, b, y, visible and y == visible[0], visible and y == visible[-1])
+            tile = (
+                painter(raw, y)
+                if painter
+                else ink(a, b, y, visible and y == visible[0], visible and y == visible[-1])
+            )
             record.append(pairs.setdefault(tile, len(pairs)))
         mask = ids == j
         # A lip is stored only where the majority of originals have one.

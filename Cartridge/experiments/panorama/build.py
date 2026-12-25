@@ -148,7 +148,7 @@ __endasm;
 """
 
 
-def build(tag, angles, dense, ring=None, scroll=False, full=False, detail=False):
+def build(tag, angles, dense, ring=None, scroll=False, full=False, detail=False, art=None):
     if ring is None:
         ring = np.load(OUT / "ring.npz")
     img = bytearray(raw)
@@ -180,6 +180,8 @@ def build(tag, angles, dense, ring=None, scroll=False, full=False, detail=False)
         route = fine_grid.code(route)
     if compact:
         route = angle80.start(route)
+        if art:
+            route = route.replace("jp 0x7c00", "call 0x7c00\n        jp 0x5920")
     if detail:
         route = route.replace("jp 0x7c00", "call 0x7c00\n        jp 0x5a70")
     src.write_text(route)
@@ -236,6 +238,11 @@ def build(tag, angles, dense, ring=None, scroll=False, full=False, detail=False)
     img[site + 10] = 24
     paint.install(img)
     extra = 0
+    if art:
+        assert compact and not detail
+        assert len(code) <= 0x120
+        art.install(img)
+        extra = art.overlay(put)
     if detail:
         assert full and len(code) <= 0x180
         light.shapes(img, trim=tag == "trim")

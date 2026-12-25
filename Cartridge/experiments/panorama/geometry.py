@@ -20,8 +20,8 @@ ROOM = (37, 38, 39, 40)
 X0, Y0 = 1504, 880
 XCOUNT, YCOUNT = 40, 50
 AREA = m.grid[Y0 // 16 : Y0 // 16 + YCOUNT, X0 // 16 : X0 // 16 + XCOUNT]
-FLOOR, CEIL, WATER, COPPER, POST, OVER, DOOR, STEEL, STEP, ACID, SIDE, LAMP, DARK, WINDOW = range(
-    14
+FLOOR, CEIL, WATER, COPPER, POST, OVER, DOOR, STEEL, STEP, ACID, SIDE, LAMP, DARK, SHADOW_POST = (
+    range(14)
 )
 
 
@@ -66,7 +66,7 @@ def walls():
     return np.array(seg, np.float32).T
 
 
-def trace(points, count=64, focal=101):
+def trace(points, count=64, focal=101, shade=False):
     # Half-bin centers put the forward direction at the exact middle of the LCD.
     angles = (np.arange(count) + 0.5) * (math.tau / count)
     cs, sn = np.cos(angles).astype("f"), np.sin(angles).astype("f")
@@ -122,6 +122,11 @@ def trace(points, count=64, focal=101):
             fp = 56 + (eye - floor[front]) * scale
             cp = 56 + (eye - ceil[front]) * scale
             face = material[idx].astype(int)
+            if shade:
+                # Preserve the direction of the post face and distance to the
+                # back wall in the training images. No room-specific picks.
+                face[(face == POST) & (dv[idx] == 0)] = SHADOW_POST
+                face[((face == COPPER) & (z > 420)) | ((face == SIDE) & (z > 610))] = STEEL
             stop = valid & (solid[idx] != 0)
             open_lines = valid & ~stop
             fl = 56 + (eye - floor[back]) * scale

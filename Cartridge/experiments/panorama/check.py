@@ -54,6 +54,26 @@ lights = lighting()
 
 
 def finish(c, j, yaw, tag):
+    if tag == "shaded":
+        phase = (yaw * 5 // 16 - 10 + j) % 4
+        result = bytearray(c)
+        if phase in (1, 2):
+            if result[0] == 110:
+                result[0] = 81
+            if result[1] == 111:
+                result[1] = 16
+        if phase & 1:
+            for y, tile in [(0, 110), (1, 111), (11, 113)]:
+                if result[y] == tile:
+                    result[14 + y] |= 32
+        for y in [12, 13]:
+            if c[y] == 112:
+                result[14 + y] = (
+                    13
+                    | (32 if phase in (0, 2) else 0)
+                    | (64 if (phase in (0, 3)) != (y == 13) else 0)
+                )
+        return bytes(result)
     if tag not in ("lit", "trim"):
         return c
     idx = (yaw // 4 - 10 + j) % 8

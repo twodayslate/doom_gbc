@@ -43,7 +43,7 @@ def compare():
     panel.save(OUT / "comparison.png")
 
 
-def record():
+def record(tags=("v84", "trim"), labels=("v84", "Panorama"), name_prefix=""):
     names = [
         ("forward", "Straight ahead"),
         ("offset", "Off-center walk"),
@@ -52,7 +52,6 @@ def record():
         ("fight", "Turn and fire   /   Two staged soldiers"),
         ("attack", "Advance and fire   /   Two staged soldiers"),
     ]
-    tags = ["v84", "trim"]
     rates = {
         tag: {r["test"]: r for r in csv.DictReader((OUT / f"{tag}.csv").open())} for tag in tags
     }
@@ -90,7 +89,7 @@ def record():
         "12",
         "-movflags",
         "+faststart",
-        str(OUT / "comparison.mp4"),
+        str(OUT / (name_prefix + "comparison.mp4")),
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as enc:
         try:
@@ -110,9 +109,7 @@ def record():
                 flips = [0, 0]
                 for j, tag in enumerate(tags):
                     x = 16 + 656 * j
-                    d.text(
-                        (x, 56), ["v84", "Panorama"][j], font=font(24, True), fill=[ink, accent][j]
-                    )
+                    d.text((x, 56), labels[j], font=font(24, True), fill=[ink, accent][j])
                     d.text(
                         (x + 640, 56),
                         f"{rates[tag][name]['background']} background updates/s",
@@ -132,7 +129,7 @@ def record():
                                 (16 + j * 656, 96),
                             )
                         if a == 30:
-                            panel.save(OUT / f"cut{i}.png")
+                            panel.save(OUT / f"{name_prefix}cut{i}.png")
                         enc.stdin.write(panel.tobytes())
                     assert a == trials[name][4]
                     for j, tag in enumerate(tags):

@@ -1,5 +1,7 @@
 # Entry hall renderer trials
 
+The [graphics follow-up](GRAPHICS.md) documents the new 90° art trial and its PC comparisons.
+
 The most consistent version for moving around the whole first room is **trim**. The **slide** trial uses much less storage and is faster down the center, but its advantage falls away when the player moves sideways. Keep both as experiments. Neither replaces the v84 release.
 
 [Side-by-side video](comparison.mp4) · [Same-pose comparison](comparison.png) · [Final diagnostic ROM](trim.gbc) · [Build hashes](SHA256SUMS)
