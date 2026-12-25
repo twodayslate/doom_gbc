@@ -151,6 +151,12 @@ def check_automap(gb):
     tap(gb, "a")
     gb.tick(1, True)
     assert gb.memory[MODE] == 2 and gb.screen.image.tobytes() != before
+    assert gb.memory[0xc2ff] == 7 and gb.memory[0xc2fe] == 0
+    tap(gb, "start", 150)
+    assert camera() == pose and gb.memory[MODE] == 1
+    assert displayed_tiles(gb) != baseline
+    tap(gb, "start")
+    tap(gb, "a")
     assert gb.memory[0xc2ff] == 0 and gb.memory[0xc2fe] == 0
     tap(gb, "start", 150)
     assert camera() == pose and gb.memory[MODE] == 1
@@ -208,7 +214,7 @@ def check_automap(gb):
 
 def check_keycards(gb):
     tap(gb,"start",150)
-    for mode in (5, 0, 3, 1):
+    for mode in (5, 7, 0, 3, 1):
         if gb.memory[0xc2ff] != mode:
             tap(gb,"start")
             tap(gb,"a")
@@ -247,7 +253,7 @@ def check_keycards(gb):
                 for i,slot in enumerate(slots):
                     expected = cards[i] if keys & (1 << i) else empty
                     assert slot.tobytes() == expected, ("Key slot",i,mode,keys)
-    print("All eight keycard inventories matched the LCD in all four gameplay modes.")
+    print("All eight keycard inventories matched the LCD in all five gameplay modes.")
 
 
 class SpriteReference:

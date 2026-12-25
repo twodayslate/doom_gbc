@@ -91,7 +91,7 @@ void origin_sound(uint16_t origin,uint8_t id,uint16_t distance) BANKED {
     uint8_t gain=distance<=160 ? 8 : 1+(1199-distance)/130;
     /* The two full-gain slots use the low-cost sample mixer. Keep
        player feedback independent of the world sound priority queue. */
-    if (view_mode==VIEW_FAST) {
+    if (CACHED_VIEW(view_mode)) {
         slot=origin==TARGET_PLAYER ? 0 : 1;
         volatile Voice *v=voice(slot);
         __critical {

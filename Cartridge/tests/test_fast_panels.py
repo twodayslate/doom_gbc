@@ -51,7 +51,7 @@ def approach(m, panel):
             return px, py, yaw
 
 
-def check(rom, wad, output):
+def check(rom, wad, output, mode=5):
     data = rom.read_bytes()
     fixture = Wad(wad)
     geometry = (INCLUDE / "switch_geometry.inc").read_text()
@@ -80,7 +80,7 @@ def check(rom, wad, output):
                 pose = approach(m, panels[i])
                 if pose is None:
                     continue
-                gb = cam.view(*pose, 5, hidden=range(len(m.actors)))
+                gb = cam.view(*pose, mode, hidden=range(len(m.actors)))
                 gb.tick(6, True)
                 tiles, attrs = screen(gb)
                 shot = gb.screen.image.convert("RGB").crop((0, 0, 160, 112))
@@ -93,7 +93,7 @@ def check(rom, wad, output):
                     for turn in (-28, -20, -10, 10, 20, 28):
                         x, y, yaw = pose
                         gb = cam.view(
-                            x, y, (yaw + turn) % 256, 5, hidden=range(len(m.actors))
+                            x, y, (yaw + turn) % 256, mode, hidden=range(len(m.actors))
                         )
                         gb.tick(6, True)
                         assert not panel_mask(*screen(gb)).any(), (n, i, turn)
@@ -151,4 +151,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("rom", "wad", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--mode", type=int, default=5, choices=(5, 7))
     check(**vars(parser.parse_args()))

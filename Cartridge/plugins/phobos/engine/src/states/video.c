@@ -94,7 +94,7 @@ void video_screen(Rom *r) BANKED {
 /* The gray world ramp is 2 in Fast Play, 0 in other views. The face,
    red digits and colored keycards have independent, stable palette IDs. */
 static uint8_t steel_ink(void) {
-    return view_mode==VIEW_FAST && !geometry_only ? 10 : 8;
+    return CACHED_VIEW(view_mode) && !geometry_only ? 10 : 8;
 }
 static void load_status_panel(void) {
     uint8_t steel=steel_ink();
@@ -305,7 +305,7 @@ void video_present(void) BANKED {
         uint8_t ly = LY_REG;
         /* The map and OBJ buffers are complete. Spend only the early
            part of the display wait preparing immutable directory rows. */
-        if (ly<85 && G.walk && view_mode==VIEW_FAST) {
+        if (ly<85 && G.walk && CACHED_VIEW(view_mode)) {
             prefetch_window();
             ly = LY_REG;
         }

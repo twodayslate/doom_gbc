@@ -121,13 +121,15 @@ typedef char GameMustFitFixedRam[(sizeof(Game) <= 508) ? 1 : -1];
 typedef char GameAssemblyOffsets[(offsetof(Game,yaw) == 0x97 && offsetof(Game,depth) == 0xb8) ? 1 : -1];
 #define G (*(Game *)0xc100u)
 /* Bit zero selects the dithered tile set in the SM83 wall painter. */
-enum { VIEW_TEXTURED = 0, VIEW_DITHERED_COLOR = 1, VIEW_GEOMETRY = 2, VIEW_DITHERED = 3, VIEW_FAST = 5 };
+enum { VIEW_TEXTURED = 0, VIEW_DITHERED_COLOR = 1, VIEW_GEOMETRY = 2, VIEW_DITHERED = 3, VIEW_FAST = 5, VIEW_PROJECTED = 7 };
 #define GEOMETRY_REFRESH (*(volatile uint8_t *)0xc2fdu)
 #define GEOMETRY_SEEN (*(uint8_t *)0xc2fcu)
 extern __at (0xc2fe) uint8_t geometry_only;
 extern __at (0xc2ff) uint8_t view_mode;
-/* Fast Play shares the rapid grid and live heights, but keeps all actors. */
-#define RAPID_GRID (geometry_only || view_mode==VIEW_FAST)
+/* Modes 5 and 7 share cached posts, actor projection and live heights.
+   Both retain bit zero for the shared SM83 kernels. */
+#define CACHED_VIEW(mode) ((mode) >= VIEW_FAST)
+#define RAPID_GRID (geometry_only || CACHED_VIEW(view_mode))
 void geometry_tiles(void) BANKED;
 void geometry_present(void) BANKED;
 void geometry_column(void) BANKED;

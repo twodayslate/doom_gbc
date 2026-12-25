@@ -513,9 +513,9 @@ void refresh_active(void) BANKED {
     /* A camera may travel almost 384 units between two list rebuilds.
        Retain every mover, key and barrel, plus nearby static objects.
        Overfull lists keep the unfiltered path. */
-    uint8_t keep=view_mode==VIEW_FAST && G.active_count<GRID_LIMIT ? 0 : 255;
+    uint8_t keep=CACHED_VIEW(view_mode) && G.active_count<GRID_LIMIT ? 0 : 255;
     if (G.active_count<=GRID_LIMIT) memset(GRID_HEAD,255,64);
-    if (view_mode==VIEW_FAST && G.active_count<GRID_LIMIT) {
+    if (CACHED_VIEW(view_mode) && G.active_count<GRID_LIMIT) {
         *(uint16_t *)0xd8f0=G.x-600;
         *(uint16_t *)0xd8f2=G.y-600;
         *(uint16_t *)0xd8f4=(uint16_t)(ACTIVE+G.active_count);
@@ -955,7 +955,7 @@ void fill_cache(void) BANKED {
     uint8_t octant = (uint8_t)(G.yaw + 16) >> 5;
     static const int8_t ahead_x[8] = {2,1,0,-1,-2,-1,0,1};
     static const int8_t ahead_y[8] = {0,1,2,1,0,-1,-2,-1};
-    if (view_mode==VIEW_FAST && !geometry_only) {
+    if (CACHED_VIEW(view_mode) && !geometry_only) {
         uint16_t location=ledge_window(G.x>>7,G.y>>7);
         bx=(int16_t)(uint8_t)location-4;
         by=(int16_t)(location>>8)-4;
@@ -1047,7 +1047,7 @@ void fill_cache(void) BANKED {
 
 void read_relief_tile(uint8_t id, uint8_t *pixels) BANKED;
 void read_atlas_tile(uint8_t id, uint8_t *pixels) BANKED {
-    if (view_mode==VIEW_FAST && !geometry_only && id>=128) {
+    if (CACHED_VIEW(view_mode) && !geometry_only && id>=128) {
         read_relief_tile(id,pixels);
         return;
     }

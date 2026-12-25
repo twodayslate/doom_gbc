@@ -859,14 +859,14 @@ uint8_t video_objects(uint8_t fresh) BANKED {
     /* Ease the pistol back into the resting position during its existing
        six-tic flash and three-tic recovery. Firing actions stay on their
        original 35 Hz clock. The normal pose uploader clips the HUD edge. */
-    if (view_mode==VIEW_FAST && G.weapon==1 && WEAPON.mode==WEAPON_ATTACK && !drop) {
+    if (CACHED_VIEW(view_mode) && G.weapon==1 && WEAPON.mode==WEAPON_ATTACK && !drop) {
         if (pose==1 && G.delay<=4) drop=G.delay<=2 ? 2 : 1;
         else if (pose==2) drop=3;
         else if (pose==3 && G.delay) drop=G.delay-1;
     }
     /* Ease the existing pump animation down and back over its five
        tics. Never extend an attack state or delay a follow-up shot. */
-    if (view_mode==VIEW_FAST && G.weapon==2 && WEAPON.mode==WEAPON_ATTACK && !drop) {
+    if (CACHED_VIEW(view_mode) && G.weapon==2 && WEAPON.mode==WEAPON_ATTACK && !drop) {
         if (pose==1) drop=G.delay<=2 ? 1 : 0;
         else if (pose==2) drop=3;
         else if (pose==3) drop=WEAPON.index==3 ? (G.delay+1)>>1 : (5-G.delay)>>1;
@@ -908,7 +908,7 @@ uint8_t video_objects(uint8_t fresh) BANKED {
     if (sway)
         for (i = 0; i < used; ++i) OAM_BUF[4*i+1] += sway;
     SMALL_NEXT = 0;
-    if (view_mode==VIEW_FAST) {
+    if (CACHED_VIEW(view_mode)) {
         present_rapid(fresh,used);
         if (MASK_ACTIVE && fresh) paint_billboards(SOFTWARE,0);
         return fresh;

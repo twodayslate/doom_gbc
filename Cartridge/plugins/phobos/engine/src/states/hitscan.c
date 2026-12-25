@@ -192,7 +192,7 @@ static uint16_t candidates(uint16_t range,uint8_t yaw) {
     AIM_BOX[2]=G.y+ymin; AIM_BOX[3]=yspan;
     /* DB40..DBFF is already populated in source order. The exclusive
        end at DC00 would wrap the byte cursor, so 96 uses the full scan. */
-    uint8_t local=view_mode==VIEW_FAST && HAS_GRID && CACHED_BODIES<96;
+    uint8_t local=CACHED_VIEW(view_mode) && HAS_GRID && CACHED_BODIES<96;
     if (local) {
         AIM_CURSOR=0x40;
         AIM_END=0x40u+2u*CACHED_BODIES;

@@ -33,7 +33,7 @@ ROUTE = [
 ]
 
 
-def record(rom, output, extra_burst):
+def record(rom, output, extra_burst, projected=False):
     route = ROUTE + ([("a", 50), ("", 32)] if extra_burst else []) + [("up", 39), ("", 47)]
     output.parent.mkdir(parents=True, exist_ok=True)
     temp = output.with_suffix(".partial.mp4")
@@ -71,6 +71,10 @@ def record(rom, output, extra_burst):
     try:
         gb.set_emulation_speed(0)
         gb.tick(240, True)
+        if projected:
+            gb.button("b", delay=9)
+            gb.tick(45, True)
+            assert gb.memory[0xC2FF] == 7
         gb.button("start", delay=9)
         gb.tick(249, True)
         held = set()
@@ -104,7 +108,8 @@ if __name__ == "__main__":
     parser.add_argument("rom", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--extra-burst", action="store_true", help="Fire again before advancing")
+    parser.add_argument("--projected", action="store_true", help="Select Textured Play on the title screen")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".mp4":
         parser.error("Output must be an MP4 file")
-    record(args.rom, args.output, args.extra_burst)
+    record(args.rom, args.output, args.extra_burst, args.projected)

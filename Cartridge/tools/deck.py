@@ -8,106 +8,83 @@ from cartridge_art import bpp
 DECK_IDS = [4, 6, 7, 8, *range(17, 32), *range(80, 88)]
 
 
-def plane_features(patches):
-    image = patches.reshape(-1, 8, 8).astype(np.float32)
-    # Include coverage at tile boundaries and along each axis. A thin line
-    # in the source should continue into the next tile after the atlas fit.
-    return np.concatenate((image.reshape(-1,64), .9*image[:,::7,:].reshape(-1,16),
-                           .9*image[:,:,::7].reshape(-1,16), 2*image.mean(1),
-                           2*image.mean(2), 6*image.mean((1,2))[:,None]), axis=1)
+def project_deck():
+    """Bake 64 half-turn bearings x 32 translation phases into shared tile codes."""
+    ids = [0, 1, *DECK_IDS]
+    lookup = bytes((ids + [0] * (32 - len(ids))) * 4)
+    codes = np.zeros((64, 32, 160), np.uint8)
+    tiles = {}
+    angle = np.arange(64)[:, None, None] * np.pi / 64
+    cs, sn = np.cos(angle), np.sin(angle)
+    phase = np.arange(32)[None, :, None]
+    u = (phase & 7) * 8
+    v = (phase >> 3) * 16
+    y, x = np.indices((4, 20))
+    sx = (8 * x + 4 - 80).reshape(1, 1, 80)
+    yy, xx = np.indices((8, 8)) - 3.5
 
+    for plane, slots in enumerate((DECK_IDS[:13], DECK_IDS[13:])):
+        # A plane tile has at most 14 patterns. Use both CGB flips to
+        # cover the opposite slopes and offsets without spending more VRAM.
+        basis = [(a, r) for a in (0, 30, 60, 90) for r in (0.5, 2, 3.5)]
+        basis.append((45, 1.5))
+        if plane:
+            basis.append((45, 3.7))
+        assert len(slots) == len(basis)
+        signs = 1 if plane else -1
+        sy = ((y * 8 + 4 + 80 * plane - 56) * signs).reshape(1, 1, 80)
+        height = 40 + plane
+        # World point at the tile center. Find the nearest 64-unit
+        # repeat on both axes. Multiply by vertical distance to the
+        # horizon to get a straight line in screen coordinates.
+        scale = height * 4 / 3
 
-def plane_variants(patterns):
-    tiles = patterns.reshape(-1,8,8)
-    return np.concatenate((tiles, tiles[:,:,::-1], tiles[:,::-1],
-                           tiles[:,::-1,::-1])).reshape(-1,64)
+        def seam(pos, along, side):
+            numerator = scale * (80 * along + sx * side)
+            grid = np.rint((pos + numerator / sy) / 64) * 64 - pos
+            a = scale * side
+            b = -grid * signs
+            norm = np.hypot(a, b)
+            gap = numerator - grid * sy
+            norm = np.where(norm < 1e-6, 1e-6, norm)
+            return gap / norm, a / norm, b / norm
 
-
-def fit_plane(samples, count, rng):
-    from performance_art import nearest_patterns, orient_tiles
-    train = samples[rng.choice(len(samples), 20000, replace=False)].astype(np.float32)
-    features = plane_features(train)
-    centers = orient_tiles(train[rng.choice(len(train), count, replace=False)])
-    centers[0] = 0   # reuse the resident solid tile in the far field
-    for _ in range(12):
-        chosen = nearest_patterns(features, plane_features(plane_variants(centers)))
-        for index in range(1, count):
-            members = []
-            for flip in range(4):
-                group = train[chosen == index + count*flip].reshape(-1,8,8)
-                if len(group):
-                    step_y = -1 if flip & 2 else 1
-                    step_x = -1 if flip & 1 else 1
-                    members.append(group[:,::step_y,::step_x].reshape(-1,64))
-            if members:
-                centers[index] = np.concatenate(members).mean(0)
-    # Leave the mean ink coverage intact. Rounding each pixel separately
-    # erased narrow ceiling joints whenever neighboring phases disagreed.
-    patterns = np.zeros(centers.shape, np.uint8)
-    for pattern, center in zip(patterns, centers):
-        ink = round(center.sum())
-        if ink:
-            pattern[np.argsort(center, kind="stable")[-ink:]] = 1
-    variants = plane_features(plane_variants(patterns))
-    matches = np.concatenate([nearest_patterns(plane_features(batch), variants)
-                              for batch in np.array_split(samples, 32)])
-    return patterns, matches
+        dx, ax, bx = seam(u, cs, -sn)
+        dy, ay, by = seam(v, sn, cs)
+        # Prioritize the long joint at a crossing. Short joints stop
+        # either side of it instead of producing a false crossbar.
+        first = (np.abs(dx) < 4.18) | (np.abs(dx) < np.abs(dy))
+        gap = np.where(first, dx, dy)
+        ax = np.where(first, ax, ay)
+        by = np.where(first, bx, by)
+        reflected = np.where(ax * gap < 0, 32, 0) | np.where(by * gap < 0, 64, 0)
+        radius = np.abs(gap)
+        dist = np.full(radius.shape, np.inf)
+        match = np.full(radius.shape, plane, np.uint8)
+        for slot, (degrees, r) in zip(slots, basis):
+            a, b = np.cos(np.deg2rad(degrees)), np.sin(np.deg2rad(degrees))
+            d = a * xx + b * yy + r
+            bit = np.abs(d) < 0.73
+            ink = plane + 1 - bit.astype(np.uint8)
+            if r == 2:
+                ink[5, 5] = plane
+            tiles[slot] = bpp(ink)
+            error = (radius - r) ** 2 + 6 * (
+                (np.abs(ax) - a) ** 2 + (np.abs(by) - b) ** 2
+            )
+            take = (radius < (4.2 + np.minimum(np.abs(ax), np.abs(by)))) & (
+                error < dist
+            )
+            match[take] = ids.index(slot) | reflected[take]
+            dist[take] = error[take]
+        codes[:, :, plane * 80 : (plane + 1) * 80] = match
+    return tiles, [lookup + block.tobytes() for block in codes.reshape(32, 64, 160)]
 
 
 def make_deck(wad, out):
-    """Project the WAD flats into a shared tile atlas at each bearing and camera phase."""
-    from PIL import Image, ImageFilter
-    palette = np.frombuffer(wad.palette, np.uint8).reshape(-1,3)
-    planes = []
-    for name, cut in (("CEIL3_5", 30), ("FLOOR4_8", 34)):
-        flat = np.frombuffer(wad.data[name], np.uint8).reshape(64,64)
-        tiled = Image.fromarray(np.tile(palette[flat], (3,3,1))).convert("L")
-        smooth = tiled.filter(ImageFilter.MedianFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
-        ambient = smooth.filter(ImageFilter.GaussianBlur(4.2))
-        relief = np.asarray(smooth,float) - .91*np.asarray(ambient,float)
-        source = relief[64:128,64:128]
-        # Align opposed bearings before sharing the half-turn table.
-        corr = np.fft.ifft2(np.fft.fft2(source) * np.conj(np.fft.fft2(source[::-1,::-1]))).real
-        offset = np.array(np.unravel_index(corr.argmax(), corr.shape))
-        source = np.roll(source, -(offset//2), axis=(0,1))
-        source = (source + source[::-1,::-1])/2
-        lo, hi = np.percentile(source,(cut-8,cut+8))
-        planes.append(np.clip((hi-source)/(hi-lo),0,1))
-
-    y, x = np.indices((64, 160))
-    screen_y = np.where(y < 32, y, y + 48)
-    depth = (160 * 112 / 168) * np.where(y < 32, 40, 41) / np.abs(56 - (screen_y + .5))
-    lateral = depth * (x + .5 - 80) / 80
-    table = np.empty((64, 32, 160, 64), np.uint8)
-    for heading in range(64):
-        angle = heading * np.pi / 64
-        dx = np.floor(depth * np.cos(angle) - lateral * np.sin(angle)).astype(int)
-        dy = np.floor(depth * np.sin(angle) + lateral * np.cos(angle)).astype(int)
-        for phase in range(32):
-            u = (dx + (phase & 7)*8) & 63
-            v = (dy + (phase >> 3)*16) & 63
-            pixels = np.vstack((planes[0][v[:32],u[:32]], planes[1][v[32:],u[32:]]))
-            cells = pixels.reshape(32,2,80,2).mean(axis=(1,3)) >= .5
-            pixels = cells.repeat(2,0).repeat(2,1)
-            table[heading,phase] = pixels.reshape(8,8,20,8).transpose(0,2,1,3).reshape(160,64)
-
-    rng = np.random.default_rng(416)
-    tiles = {}
-    tile_ids = [0, 1, *DECK_IDS]  # solid ceiling and floor, then baked patterns
-    # The code byte also carries both CGB flips. Keep an identical ID lookup
-    # on the first half-page of each ROM block so one bank switch serves a frame.
-    lookup = bytes((tile_ids+[0]*(32-len(tile_ids)))*4)
-    codes = np.empty(table.shape[:-1], np.uint8)
-    for surface, slots in enumerate((DECK_IDS[:13], DECK_IDS[13:])):
-        part = slice(surface*80, (surface+1)*80)
-        samples = table[:,:,part].reshape(-1,64)
-        patterns, matches = fit_plane(samples, len(slots)+1, rng)
-        ids = np.array([surface, *[tile_ids.index(tile) for tile in slots]], np.uint8)
-        codes[:,:,part] = (ids[matches % len(ids)] | ((matches // len(ids)) << 5)).reshape(64,32,80)
-        for tile, ink in zip(slots, patterns[1:]):
-            tiles[tile] = bpp((surface+1-ink).reshape(8,8))
-    for heading, view in enumerate(codes.reshape(32,64,160)):
-        out.add(f"perfDeck{heading}", lookup + view.tobytes())
+    tiles, blocks = project_deck()
+    for heading, block in enumerate(blocks):
+        out.add(f"perfDeck{heading}", block)
     return tiles
 
 
@@ -119,11 +96,15 @@ def edge_tables():
             nearest = (y + 4) // 8
             wall_row = nearest - floor
             plane_row = wall_row + (1 if floor else -1)
-            draw_row = (y-floor) // 8
+            draw_row = (y - floor) // 8
             row = []
-            for address in (0xd200 + 32*wall_row, 0xd200 + 32*plane_row, 0xd000 + 32*draw_row):
+            for address in (
+                0xD200 + 32 * wall_row,
+                0xD200 + 32 * plane_row,
+                0xD000 + 32 * draw_row,
+            ):
                 row.extend((address & 255, address >> 8))
-            row += [((-y if floor else y) & 7) + 160, 64*floor]
+            row += [((-y if floor else y) & 7) + 160, 64 * floor]
             records.extend(row)
     slopes = []
     for sign in (1, -1):
@@ -132,7 +113,9 @@ def edge_tables():
             size = abs(dy)
             tilt = 0 if size < 3 else 8 if size < 7 else 16 if size < 13 else 24
             slopes.append(tilt | (32 if dy < 0 else 0))
+
     def array(name, data):
-        lines = [",".join(map(str, data[i:i+16])) for i in range(0,len(data),16)]
+        lines = [",".join(map(str, data[i : i + 16])) for i in range(0, len(data), 16)]
         return "static const uint8_t " + name + "[]={\n" + ",\n".join(lines) + "};\n"
+
     return array("edge_rows", records) + array("edge_slopes", slopes)

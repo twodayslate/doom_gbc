@@ -140,7 +140,8 @@ def tile(*scan):
     slot = tiles.setdefault(tuple(scan), len(tiles))
     # Two additional signed tile ranges are available in Fast Play.
     # The HUD occupies 144..223 and 32..47. OBJ tiles end at 0x87ff.
-    assert slot < 160, slot
+    # Bank 1 tiles 227..255 hold the Textured Play deck.
+    assert slot < 131, slot
     return slot if slot < 32 else slot + (16 if slot < 128 else 96)
 
 
@@ -867,6 +868,11 @@ for y in (0, 1):
                 )
             )
         sky_slabs.append(relief_tile(top))
+# The SM83 pass in switches.c identifies whole floor/ceiling cells
+# by these ranges. Never let a bank or a wall fall into that set.
+interiors = {148, *range(153, 207), *range(233, 256)}
+assert set(slabs + sky_slabs) - {0} <= interiors
+assert set(coasts).isdisjoint(interiors)
 print(len(relief), "relief tiles used of 128")
 assert len(relief) <= 128
 relief_pixels = [
@@ -937,7 +943,7 @@ patterns = [
     for scan in image
     for bit in (0, 1)
 ]
-print(len(tiles), "Fast Play tiles used of 160")
+print(len(tiles), "shared wall and switch tiles used of 131")
 patterns.extend([0] * (160 * 16 - len(patterns)))
 extra = header + array("fast_extra", patterns[112 * 16 :])
 extra += array("relief_patterns", relief_pixels)

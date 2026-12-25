@@ -267,7 +267,7 @@ def check_colors(rom, wad):
         start_pose = struct.unpack_from("<HHB", data, bank * 16384 + offset)
         gb = c.view(*start_pose, 5)
         gb.tick(50, True)
-        for mode in (0, 3, 1, 2, 5):
+        for mode in (7, 0, 3, 1, 2, 5):
             for key, wait in (("start", 65), ("a", 48), ("start", 186)):
                 gb.button(key, delay=10)
                 gb.tick(wait, True)
@@ -275,8 +275,11 @@ def check_colors(rom, wad):
             loaded = bytes(gb.memory[1, 0x8800:0x8900]) + bytes(
                 gb.memory[1, 0x8E00:0x9000]
             )
-            assert (loaded == extra) == (mode == 5), mode
-            assert (bytes(gb.memory[0, 0x8800:0x9000]) == relief) == (mode == 5)
+            if mode == 7:
+                assert loaded[:304] == extra[:304] and loaded[304:] != extra[304:]
+            else:
+                assert (loaded == extra) == (mode == 5), mode
+            assert (bytes(gb.memory[0, 0x8800:0x9000]) == relief) == (mode in (5, 7))
 
         # A yaw-only turn must leave the longitudinal plane phase alone.
         def phase():

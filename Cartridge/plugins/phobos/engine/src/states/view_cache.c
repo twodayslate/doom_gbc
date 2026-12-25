@@ -57,7 +57,7 @@ void prepare_render_buffers(void) BANKED {
         ((const uint8_t **)0xbe00)[i] = G.performance_far.ptr + i*(G.level.width*2u);
     SWITCH_RAM(0);
     if (!geometry_only) load_view_art();
-    if (view_mode==VIEW_FAST) {
+    if (CACHED_VIEW(view_mode)) {
         install_fast_color();
         load_fast_details();
         SWITCH_RAM(1);
@@ -75,8 +75,9 @@ void prepare_render_buffers(void) BANKED {
         SVBK_REG = mip;
         DETAIL_COUNT = 0;
         if (!geometry_only) {
-            if (view_mode) prepare_plain_spans();
-            else prepare_deck();
+            /* DE60 is scratch for the projected deck in Textured Play. */
+            if (!view_mode) prepare_deck();
+            else if (!CACHED_VIEW(view_mode)) prepare_plain_spans();
         }
         install_ray_kernels();
         install_span_kernel();
@@ -155,7 +156,7 @@ void draw_performance(void) BANKED {
     /* Contours and other transient render data can overwrite cache pages. */
     /* The Fast Play canvas ends before the line cache. Keep the live
        collision pages through simple frames, expiring them before spills. */
-    if (view_mode!=VIEW_FAST) G.footing_block=65535;
+    if (!CACHED_VIEW(view_mode)) G.footing_block=65535;
     /* Recenter a view facing away from the resident grid before drawing.
        Discovering this after column projection discards an entire back page. */
     if (!RAPID_GRID && (uint8_t)(G.yaw-G.cache_yaw-96)<=64) {
@@ -177,7 +178,7 @@ retry_window:
     memset((void *)0xd3c0,0,20);
     *(uint8_t *)0xce04 = 0;
     begin_ray_frame();
-    if (view_mode==VIEW_FAST && !geometry_only) {
+    if (CACHED_VIEW(view_mode) && !geometry_only) {
         /* Slot pins are nonzero. A wrapped pin can at worst deny a
            replacement. Invalidate for map changes and sector edits. */
         SWITCH_RAM(1);
@@ -193,7 +194,7 @@ retry_window:
     *(uint8_t *)0xffc1 = 0xa0u + (phase < 8 ? phase : phase ^ 12)*4u;
     *(uint8_t *)0xffc3 = phase & 8;
     *(uint8_t *)0xffde = 0xff;
-    uint8_t pitch = view_mode==VIEW_FAST ? 0 : terrain_pitch();
+    uint8_t pitch = CACHED_VIEW(view_mode) ? 0 : terrain_pitch();
     if (VIEW_PITCH_NEG != (uint8_t)-pitch) set_view_pitch(pitch);
     *(uint8_t *)0xffc2 = G.view_floor*8 + 41;
     poll_frame();

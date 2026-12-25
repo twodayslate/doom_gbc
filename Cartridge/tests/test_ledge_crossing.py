@@ -38,7 +38,7 @@ def measure(gb, level):
             int(ink),fireballs,r[0xc19b],r[0xcd18])
 
 
-def run(rom, target=None, baseline=False):
+def run(rom, target=None, baseline=False, mode=5):
     data = rom.read_bytes()
     wad = Wad(Path('build/optimization-lab/round4/geometry-fixture.wad'))
     level = Mission(data,wad,1)
@@ -47,7 +47,7 @@ def run(rom, target=None, baseline=False):
     try:
         for j,(x,y,yaw) in enumerate((*ROUTES, ROUTES[0])):
             moving = j < len(ROUTES)
-            gb = camera.view(x-level.ox,level.oy-y,yaw,5)
+            gb = camera.view(x-level.ox,level.oy-y,yaw,mode)
             if moving:
                 gb.button_press('up')
             samples = []
@@ -85,4 +85,4 @@ if __name__ == '__main__':
     out=Path(sys.argv[2]) if len(sys.argv)>2 else None
     if out:
         out.mkdir(parents=True,exist_ok=True)
-    run(Path(sys.argv[1]),out,'--baseline' in sys.argv)
+    run(Path(sys.argv[1]),out,'--baseline' in sys.argv,7 if '--projected' in sys.argv else 5)

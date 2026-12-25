@@ -409,7 +409,7 @@ def select_view(gb, mode, return_frames=150):
         return
     gb.button("start", 6)
     gb.tick(100, True)
-    for _ in range(4):
+    for _ in range(5):
         gb.button("a", 6)
         gb.tick(24, True)
         if gb.memory[0xc2ff] == mode:

@@ -26,7 +26,7 @@ NAMES = {
 }
 
 
-def captures(data, wad, rooms):
+def captures(data, wad, rooms, mode=5):
     frames = {}
     for n in range(1, 10):
         level = Mission(data, wad, n)
@@ -48,12 +48,12 @@ def captures(data, wad, rooms):
         cam = Camera(data, level, n, sound=False, readiness_refreshes=900)
         try:
             for name, x, y, angle, opened, hidden in views:
-                gb = cam.view(x, y, angle, 5, hidden=hidden, opened=opened)
+                gb = cam.view(x, y, angle, mode, hidden=hidden, opened=opened)
                 gb.tick(6, True)
                 assert (position(gb), gb.memory[0xC197], gb.memory[0xC2FF]) == (
                     (x, y),
                     angle,
-                    5,
+                    mode,
                 )
                 frames[name] = gb.screen.image.convert("RGB").crop((0, 0, 160, 112))
         finally:
@@ -119,7 +119,7 @@ def sheet(dst, frames, names, labels, scale=2):
     panel.save(dst)
 
 
-def benchmark(data, wad, destination):
+def benchmark(data, wad, destination, mode=5):
     """Identical controller routes in the closest encounter on each map."""
     rows = []
     for n in range(1, 10):
@@ -130,7 +130,7 @@ def benchmark(data, wad, destination):
         for route in ("right+a", "left+a", "up+a", "up+right", "down+left"):
             camera = Camera(data, m, n, sound=False, readiness_refreshes=900)
             try:
-                gb = camera.view(x, y, yaw, 5)
+                gb = camera.view(x, y, yaw, mode)
                 result = measure(gb, route.split("+"), 300)
                 assert result["overflow"] == 0
                 rows.append(dict(mission=n, route=route, **result))
@@ -151,15 +151,19 @@ def main(args):
     out.mkdir(parents=True, exist_ok=True)
     wad = Wad(args.wad)
     pc = references(args.rooms)
-    labels = [f"Fast Play   /   {v}" for v in args.labels]
+    modes = {0: "Textured", 5: "Fast Play", 7: "Textured Play"}
+    labels = [f"{modes[m]}   /   {v}" for m, v in zip(args.modes, args.labels)]
     frames = [pc]
-    for path in (args.before, args.after):
+    for path, mode in zip((args.before, args.after), args.modes):
         data = path.read_bytes()
         print(path, hashlib.sha256(data).hexdigest())
-        frames.append(captures(data, wad, args.rooms is not None))
+        frames.append(captures(data, wad, args.rooms is not None, mode))
         if args.benchmark:
             benchmark(
-                data, wad, out / ("before.csv" if len(frames) == 2 else "after.csv")
+                data,
+                wad,
+                out / ("before.csv" if len(frames) == 2 else "after.csv"),
+                mode,
             )
     with (out / "views.csv").open("w", newline="") as stream:
         csvout = csv.writer(stream)
@@ -200,5 +204,13 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--labels", nargs=2, default=("Before", "After"), metavar=("BEFORE", "AFTER")
+    )
+    parser.add_argument(
+        "--modes",
+        nargs=2,
+        type=int,
+        choices=(0, 5, 7),
+        default=(5, 5),
+        help="Compare Textured (0), Fast Play (5) or Textured Play (7)",
     )
     main(parser.parse_args())

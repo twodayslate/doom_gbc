@@ -400,7 +400,7 @@ uint8_t chase(Thing *o,uint8_t wanted,uint8_t sector) BANKED {
     static const int8_t step[]={8,6,0,-6,-8,-6,0,6};
     uint8_t direction=wanted;
     int8_t hand=(wanted&2) ? -1 : 1;
-    uint8_t tries=view_mode==VIEW_FAST ? 2 : 8;
+    uint8_t tries=CACHED_VIEW(view_mode) ? 2 : 8;
     for (uint8_t attempt=0;attempt<tries;++attempt) {
         int8_t dx=step[direction],dy=step[(direction+6)&7];
         if (o->kind==3) { dx+=dx/4; dy+=dy/4; }

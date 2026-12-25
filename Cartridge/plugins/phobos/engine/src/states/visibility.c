@@ -87,8 +87,8 @@ static uint16_t select_candidates(const uint16_t *start) NAKED {
         ld l,c
         ld c,a
         ld a,(#0xc2ff)
-        cp #5
-        jr nz,49405$
+        cp #5                   ; CACHED_VIEW, including Textured Play
+        jr c,49405$
         ld a,(hl+)
         cp #6
         jr nc,49414$
@@ -484,14 +484,14 @@ static void project_shortlist(uint8_t count) {
 uint16_t filter_actors(void) BANKED {
     const uint16_t *start=ACTIVE;
     uint16_t count=G.active_count;
-    if (view_mode==VIEW_FAST && *(uint8_t *)0xd8ffu!=255) {
+    if (CACHED_VIEW(view_mode) && *(uint8_t *)0xd8ffu!=255) {
         start+=count;
         count=*(uint8_t *)0xd8ffu;
     }
     *(uint16_t *)0xddc0 = (uint16_t)(start + count);
     *(const uint8_t **)0xddc2 = actor_bins + ((uint16_t)((uint8_t)(G.yaw+8) >> 4) << 8);
     uint16_t n=select_candidates(start);
-    if (view_mode==VIEW_FAST && n && n<=96) {
+    if (CACHED_VIEW(view_mode) && n && n<=96) {
         project_shortlist(n);
         return 0; /* The common pass still merges live projectiles and fog. */
     }

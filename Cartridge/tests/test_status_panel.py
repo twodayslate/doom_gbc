@@ -36,7 +36,7 @@ def table(source, name):
     )
 
 
-def check(rom, folder):
+def check(rom, folder, initial_only=False):
     panel = (INC / "status_panel.inc").read_text()
     assert generate() == panel
     tile_ids = table(panel, "plate_tiles")
@@ -46,7 +46,7 @@ def check(rom, folder):
     keyslots = table(panel, "key_slots")
     layout = table(panel, "plate_map")
     prompts = interaction_tiles()
-    symbols = symbols_for(rom)
+    symbols = None if initial_only else symbols_for(rom)
     if folder:
         folder.mkdir(parents=True, exist_ok=True)
     data = rom.read_bytes()
@@ -65,7 +65,7 @@ def check(rom, folder):
         (1, 10, 10, 26, 100, 0, 0, 3, 0),
         (1, 9, 10, 26, 1, 0, 0, 3, 0),
     ]
-    for taps, mode in enumerate((5, 0, 3, 1, 2)):
+    for taps, mode in enumerate((5, 7, 0, 3, 1, 2)):
         g = PyBoy(io.BytesIO(data), window="null", cgb=True, sound_emulated=True)
         g.set_emulation_speed(0)
         r = g.memory
@@ -92,7 +92,7 @@ def check(rom, folder):
             ids = maps(0)
             attrs = maps(1)
             assert all(t & 8 for t in attrs)
-            steel = 10 if mode == 5 else 8
+            steel = 10 if mode in (5, 7) else 8
             for i, tid in enumerate(tile_ids):
                 assert tile(tid) == patterns[i * 16 : i * 16 + 16], (
                     mode,
@@ -169,7 +169,7 @@ def check(rom, folder):
             else:
                 assert ink[0] - ink[1] >= 100 and ink[0] - metal[0] >= 96, (ink, metal)
             validate(states[0])
-            if mode == 2:
+            if mode == 2 or initial_only:
                 print(mode, "initial map and patterns verified", flush=True)
                 continue
             current = None
@@ -211,4 +211,14 @@ def check(rom, folder):
 
 
 if __name__ == "__main__":
-    check(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv) > 2 else None)
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("rom", type=Path)
+    parser.add_argument("folder", type=Path, nargs="?")
+    parser.add_argument(
+        "--initial-only",
+        action="store_true",
+        help="Check each mode at startup without debug symbols",
+    )
+    check(**vars(parser.parse_args()))

@@ -12,6 +12,96 @@ typedef struct {
 #include "source_render.h"
 #include "fast_detail.inc"
 
+/* The shared deck lookup is [0, 1, 4, 6..8, 17..31, 80..87].
+   Load the same art contiguously in the unused end of the signed BG
+   bank so a five-bit code can select a tile directly on each frame. */
+static void load_projected_deck(void) {
+    VBK_REG=1;
+    copy_rom(&G.performance_flats,0,(void *)0x8e30u,32);
+    copy_rom(&G.performance_flats,4u*16u,(void *)0x8e50u,16);
+    copy_rom(&G.performance_flats,6u*16u,(void *)0x8e60u,48);
+    copy_rom(&G.performance_flats,17u*16u,(void *)0x8e90u,240);
+    copy_rom(&G.performance_flats,80u*16u,(void *)0x8f80u,128);
+    /* The cached renderer uses a darker near-plane ramp. */
+    uint8_t *pixels=(uint8_t *)0x8e40u;
+    for (uint8_t i=0;i<8;++i) { *pixels++=255; *pixels++=0; }
+    pixels=(uint8_t *)0x8f20u;
+    for (uint8_t i=0;i<112;++i) {
+        pixels[0]=pixels[1];
+        pixels[1]=0;
+        pixels+=2;
+    }
+    VBK_REG=0;
+}
+
+/* Each frame consumes 160 codes. The upper three bits include both
+   hardware flips. Preserve the material palette of the destination.
+   Leave mixed tiles, steps, walls, openings and liquid boundaries intact. */
+static void tile_projected_deck(void) NAKED {
+    __asm
+        ld de,#0xde60
+        ld hl,#0xd000
+        ld b,#8
+74200$:
+        ld c,#20
+74201$:
+        ld a,(hl)
+        ; Bank 0 tiles 148, 153..206 and 233..249 are slab interiors.
+        ; At this point the shared bank 1 atlas ends at 225.
+        cp #148
+        jr z,74203$
+        cp #233
+        jr nc,74203$
+        sub #153
+        cp #54
+        jr nc,74204$
+74203$:
+        ld a,(de)
+        and #31
+        add #227
+        ld (hl),a
+        inc h
+        inc h
+        ld a,(hl)
+        and #7
+        or #8
+        ld (hl),a
+        ld a,(de)
+        and #0x60
+        or (hl)
+        ld (hl),a
+        dec h
+        dec h
+74204$:
+        inc de
+        inc l
+        dec c
+        jr nz,74201$
+        ld a,l
+        add #12
+        ld l,a
+        dec b
+        ret z
+        ld a,b
+        cp #4
+        jr nz,74200$
+        ld hl,#0xd140
+        jr 74200$
+    __endasm;
+}
+
+/* DE00 is the shared directory installed by load_level_data. DE60
+   through DEFF is free here because the cached renderer does not
+   execute the detailed wall spans. Keep the same phase as draw_deck. */
+static void project_deck(void) {
+    uint8_t angle=G.yaw, x=(G.x+4u)>>3, y=(G.y+8u)>>4;
+    if (angle&128) { x=-x; y=-y; }
+    uint8_t phase=(x&7) | ((y&3)<<3) | ((angle&2)<<4);
+    const Rom *view=(const Rom *)0xde00+((angle&127)>>2);
+    copy_rom(view,128u+160u*phase,(void *)0xde60u,160);
+    tile_projected_deck();
+}
+
 /* The normal renderer loads flats and deck extensions here. Fast Play
    owns these two signed tile ranges until the next mode change. */
 void load_fast_details(void) BANKED {
@@ -22,6 +112,7 @@ void load_fast_details(void) BANKED {
     /* Signed background tiles 128..255. Sprite overflow restores these
        through read_atlas_tile before returning a borrowed tile. */
     memcpy((void *)0x8800u,relief_patterns,sizeof(relief_patterns));
+    if (view_mode==VIEW_PROJECTED) load_projected_deck();
 }
 
 void read_relief_tile(uint8_t id, uint8_t *pixels) BANKED {
@@ -321,7 +412,7 @@ static void paint(const Panel *p, Edge left, Edge right) {
     /* Upper faces of a short portal use the shadow ink (77). The far
        side can be much deeper than the switch. Only allow this exception
        inside the action's own facing sector, and never in open sky. */
-    if (view_mode==VIEW_FAST && p->action!=255 && !(SECT[G.zone].flags&2u)) {
+    if (CACHED_VIEW(view_mode) && p->action!=255 && !(SECT[G.zone].flags&2u)) {
         uint8_t bank=SVBK_REG;
         SVBK_REG=7;
         if (TRIGGERS[p->action].front==G.zone) style|=4;
@@ -349,7 +440,7 @@ static void paint(const Panel *p, Edge left, Edge right) {
         int16_t top=top8>>6, bottom=bottom8>>6;
         if (bottom<=top) bottom=top+1;
         if (top>=14 || bottom<=0) continue;
-        if (view_mode==VIEW_FAST) {
+        if (CACHED_VIEW(view_mode)) {
             int16_t depth=G.depth[2*x];
             int16_t far_z=left.z>right.z ? left.z : right.z;
             /* The reciprocal depth varies linearly across an angled face.
@@ -395,12 +486,15 @@ static void paint(const Panel *p, Edge left, Edge right) {
 }
 
 void draw_switches(void) BANKED {
-    if (view_mode==VIEW_FAST) draw_relief();
+    if (CACHED_VIEW(view_mode)) {
+        draw_relief();
+        if (view_mode==VIEW_PROJECTED) project_deck();
+    }
     int8_t cs = sin128[(uint8_t)(G.yaw+64)], sn = sin128[G.yaw];
     for (uint8_t i=panel_offsets[G.mission]; i<panel_offsets[G.mission+1]; ++i) {
         const Panel *p=&panels[i];
         int16_t dx=p->x-G.x, dy=p->y-G.y;
-        if (view_mode==VIEW_FAST && (dx < -224 || dx > 224 || dy < -224 || dy > 224)) continue;
+        if (CACHED_VIEW(view_mode) && (dx < -224 || dx > 224 || dy < -224 || dy > 224)) continue;
         if (dx < -520 || dx > 520 || dy < -520 || dy > 520) continue;
         int16_t z=((int32_t)dx*cs+(int32_t)dy*sn)>>6;
         int16_t lat=((int32_t)dy*cs-(int32_t)dx*sn)>>6;

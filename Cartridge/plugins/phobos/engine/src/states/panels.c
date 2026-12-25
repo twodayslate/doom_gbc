@@ -27,6 +27,7 @@ void map_view_label(void) BANKED {
     if (view_mode == VIEW_DITHERED_COLOR) label = " A  DITHERED + COLOR";
     if (view_mode == VIEW_GEOMETRY) label = " A  GEOMETRY ONLY   ";
     if (view_mode == VIEW_FAST) label = " A  FAST PLAY       ";
+    if (view_mode == VIEW_PROJECTED) label = " A  TEXTURED PLAY   ";
     video_text(0, 16, label);
     if (G.mode == TITLE) video_text(1, 16, "B");
 }

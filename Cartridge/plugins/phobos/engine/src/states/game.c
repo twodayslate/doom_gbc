@@ -102,7 +102,7 @@ static void move(int8_t dx,int8_t dy) {
     if (!try_walk(G.x+dx,G.y+dy)) {
         /* Slide along the free axis and retain its momentum. A partial
            step brings the player's 16-unit footprint up to the wall. */
-        if (view_mode==VIEW_FAST) {
+        if (CACHED_VIEW(view_mode)) {
             /* A rejected component loses its momentum in walk_tics.
                The next input starts with a single-unit step. Avoid retrying
                the same blocked move at every smaller speed in this tic. */
@@ -246,7 +246,7 @@ static void walk_tics(uint8_t elapsed,uint8_t frozen,uint8_t command) {
         } else G.turn_age=0;
         uint8_t intent=command & (J_UP|J_DOWN|J_LEFT|J_RIGHT|J_B);
         if (PRESSURE && (intent!=PRESSURE_KEYS || G.yaw!=PRESSURE_YAW ||
-            view_mode!=VIEW_FAST)) PRESSURE=0;
+            !CACHED_VIEW(view_mode))) PRESSURE=0;
         if (!(command&(J_UP|J_DOWN)) && !(command&J_B) && !MOTION.vx && !MOTION.vy) continue;
         int8_t forward=((command & J_UP)!=0)-((command & J_DOWN)!=0);
         int8_t side=(command & J_B) ? ((command & J_RIGHT)!=0)-((command & J_LEFT)!=0) : 0;
@@ -277,7 +277,7 @@ static void walk_tics(uint8_t elapsed,uint8_t frozen,uint8_t command) {
         int8_t dx=x>>10,dy=y>>10;
         uint16_t destx=G.x+dx,desty=G.y+dy;
         if (dx || dy) move(dx,dy);
-        if (view_mode==VIEW_FAST && (G.x!=destx || G.y!=desty)) {
+        if (CACHED_VIEW(view_mode) && (G.x!=destx || G.y!=desty)) {
             PRESSURE_KEYS=intent; PRESSURE_YAW=G.yaw;
             PRESSURE=12 | (G.x!=destx) | ((G.y!=desty)<<1);
         }
@@ -303,7 +303,7 @@ static int16_t project_x(int16_t lateral, uint16_t z, uint8_t kind) {
             return 80+((lateral*(int16_t)far_scale[(uint8_t)(z>>4)-40])>>8);
         }
         if (offset > z+(z>>1)) {
-            if (view_mode==VIEW_FAST) return -128;
+            if (CACHED_VIEW(view_mode)) return -128;
             return 80 + (int32_t)lateral*80/(int16_t)z;
         }
         return 80 + ((lateral*(int16_t)actor_scale_x[ACTOR_BIN(z)])>>8);
@@ -330,7 +330,7 @@ static uint8_t detect(void) {
     uint16_t i, idx;
     uint8_t s;
     /* The spill projection arrays share SRAM3 with collision records. */
-    uint8_t rapid=view_mode==VIEW_FAST;
+    uint8_t rapid=CACHED_VIEW(view_mode);
     if (!rapid) G.footing_block=65535;
     uint16_t spill = 0;
     int8_t cs = sin128[(uint8_t)(G.yaw + 64)], sn = sin128[G.yaw];
@@ -645,7 +645,8 @@ static void show_level(void) {
 static void cycle_view(void) {
     if (view_mode == VIEW_DITHERED_COLOR) view_mode = VIEW_GEOMETRY;
     else if (view_mode == VIEW_GEOMETRY) view_mode = VIEW_FAST;
-    else if (view_mode == VIEW_FAST) view_mode = VIEW_TEXTURED;
+    else if (view_mode == VIEW_FAST) view_mode = VIEW_PROJECTED;
+    else if (view_mode == VIEW_PROJECTED) view_mode = VIEW_TEXTURED;
     else if (view_mode == VIEW_TEXTURED) view_mode = VIEW_DITHERED;
     else view_mode = VIEW_DITHERED_COLOR;
     map_view_label();
@@ -762,7 +763,7 @@ void game_tick(uint8_t keys, uint8_t just) BANKED {
                 SVBK_REG=4;
                 uint8_t old_view=MAP_ENTRY_VIEW;
                 if (geometry_only != (view_mode == VIEW_GEOMETRY) ||
-                    ((old_view==VIEW_FAST) != (view_mode==VIEW_FAST))) {
+                    (CACHED_VIEW(old_view) != CACHED_VIEW(view_mode))) {
                     G.prompt = PROMPT_NONE;
                     apply_view(0);
                     show_level();
@@ -855,15 +856,15 @@ static void update_game_view(uint8_t old_yaw,uint16_t old_x,uint16_t old_y) {
        On a stationary camera the shortlist remains valid between
        simulation samples. Newly created or retired shots refresh immediately. */
     SVBK_REG=7;
-    if (view_mode==VIEW_FAST && !turn && G.x==old_x && G.y==old_y &&
+    if (CACHED_VIEW(view_mode) && !turn && G.x==old_x && G.y==old_y &&
         !LIVE_SHOTS && !G.redraw && !G.fog_count &&
         (uint8_t)(G.actor_ticks-*(uint8_t *)0xd9fau)<2) {
         SVBK_REG=5;
         return;
     }
-    if (view_mode==VIEW_FAST) *(uint8_t *)0xd9fau=G.actor_ticks;
+    if (CACHED_VIEW(view_mode)) *(uint8_t *)0xd9fau=G.actor_ticks;
     if (COMMAND_VIEW_DIRTY || (LIVE_SHOTS&128) ||
-        (view_mode==VIEW_FAST && (turn || G.x!=old_x || G.y!=old_y))) {
+        (CACHED_VIEW(view_mode) && (turn || G.x!=old_x || G.y!=old_y))) {
         uint8_t overflow=detect();
         SVBK_REG=5; SPRITE_OVERFLOW=overflow;
         COMMAND_VIEW_DIRTY=0;
@@ -936,13 +937,13 @@ void doom_main(void) BANKED {
         elapsed=G.clock; G.clock=0;
         if (G.mode==PLAY) {
             uint16_t pending=pending_commands();
-            if (!pending && !G.redraw && (view_mode==VIEW_FAST || !VIEW_TILTING)) { poll_frame(); continue; }
+            if (!pending && !G.redraw && (CACHED_VIEW(view_mode) || !VIEW_TILTING)) { poll_frame(); continue; }
             keys=COMMAND_LEVEL; just=0;
             WEAPON.flash=0;
             /* Keep the normal path to one snapshot. After a prolonged
                stall let the simulation catch up before paying for another
                full scene. Cap the number of snapshots to avoid starvation. */
-            uint8_t drain=pending>=8 && view_mode!=VIEW_FAST ? 1 : 0;
+            uint8_t drain=pending>=8 && !CACHED_VIEW(view_mode) ? 1 : 0;
             while (pending && G.mode==PLAY) {
                 --pending;
                 keys=pop_command();
@@ -950,7 +951,7 @@ void doom_main(void) BANKED {
                 COMMAND_PREVIOUS=keys;
                 game_tick(keys,just);
                 /* Never wait behind a whole batch of commands. */
-                if (G.pending_buffer && view_mode==VIEW_FAST) finish_frame();
+                if (G.pending_buffer && CACHED_VIEW(view_mode)) finish_frame();
                 if (!pending && drain && G.mode==PLAY) {
                     --drain;
                     uint16_t late=pending_commands();
@@ -983,7 +984,7 @@ void doom_main(void) BANKED {
                byte cannot request a redraw on a stationary camera. */
             uint8_t settle=(geometry_only || view_mode) && POST_WIDTH>1 && turn!=J_LEFT && turn!=J_RIGHT;
             SVBK_REG=bank;
-            if (settle || xx != G.x || yy != G.y || angle != G.yaw || G.redraw || (view_mode!=VIEW_FAST && VIEW_TILTING)) {
+            if (settle || xx != G.x || yy != G.y || angle != G.yaw || G.redraw || (!CACHED_VIEW(view_mode) && VIEW_TILTING)) {
                 if (geometry_only) {
                     draw_performance();
                     finish_frame();
@@ -1000,7 +1001,7 @@ void doom_main(void) BANKED {
                 /* Allow at most one game tick before publishing an early
                    page. Leave most of the scanout for travel and combat,
                    where a single tick can cost more than a turn. */
-                if (!G.redraw && (view_mode!=VIEW_FAST ||
+                if (!G.redraw && (!CACHED_VIEW(view_mode) ||
                     ((turn==J_LEFT || turn==J_RIGHT) ? LY_REG<88 : LY_REG<64))) {
                     G.pending_buffer = G.performance_buffer;
                     poll_frame();

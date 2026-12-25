@@ -194,7 +194,7 @@ static void pellet(uint16_t id,uint8_t yaw,int16_t slope,uint16_t goal) {
             if (o==a || (o->kind>=6 && o->kind!=20) || !(radius=solid_radius(o))) continue;
             /* A local enemy burst can still strike another body or barrel.
                Keep nearby interceptors, the intended target and the player. */
-            if (view_mode==VIEW_FAST &&
+            if (CACHED_VIEW(view_mode) &&
                 ((uint16_t)(o->x-a->x+256)>=512 || (uint16_t)(o->y-a->y+256)>=512) &&
                 (goal>=G.level.objects || o!=&THINGS[goal])) continue;
             x=o->x; y=o->y; height=o->kind==4 ? 64 : o->kind==20 ? 42 : 56;
@@ -389,7 +389,7 @@ void advance_monsters(uint8_t elapsed) BANKED {
     /* A detailed frame can take several command intervals to finish.
        Only share Fast Play's scheduler in these modes while a crowd
        has at least eight queued commands to catch up on. */
-    if (ids==AI_IDS && count>1 && (view_mode==VIEW_FAST ||
+    if (ids==AI_IDS && count>1 && (CACHED_VIEW(view_mode) ||
         (count>=5 && pending_commands()>=8))) {
         /* Budget one scheduled actor per tic, or three per four tics
            in crowds. Account for elapsed tics in the delay countdown.

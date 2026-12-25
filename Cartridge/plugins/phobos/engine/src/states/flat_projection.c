@@ -60,7 +60,7 @@ void project_flat_actor(Billboard *p, uint8_t kind, uint8_t pose) BANKED {
     /* A Fast Play OBJ gets its colors from the strip attributes.
        Cache only immutable atlas descriptors, never the projection,
        screen position, visibility, or ownership of a hardware tile. */
-    if (view_mode==VIEW_FAST) {
+    if (CACHED_VIEW(view_mode)) {
         typedef struct { uint8_t index,size; ProjectedPose pose; } Entry;
         typedef char PoseEntrySize[sizeof(Entry)==8 ? 1 : -1];
         uint8_t hash=(index^size)&15;

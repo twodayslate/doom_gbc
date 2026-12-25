@@ -4,6 +4,12 @@ A native Game Boy Color adaptation of **Knee-Deep in the Dead**. The cartridge c
 
 See the [source checkout instructions](../README.md) for the first build. This development log also links to local build outputs, reference captures and older experiments. Those files stay on the machine that produced them.
 
+## Projected textures, v88
+
+[8 MiB cartridge](build/graphics-v88/textured-play-v88.gbc) · [Gameplay](build/graphics-v88/final/Textured-Play-v88.mp4) · [Walkway comparison](build/graphics-v88/final/walkway.mp4) · [16 scenes](build/graphics-v88/final/compare.html) · [Tests and results](experiments/projected-v88.md)
+
+Press **B** once at the title for **Textured Play** or twice for **Textured**. Both use the same precomputed floor and ceiling projections. Textured Play combines them with Fast Play’s simplified walls and averaged 13.73 visible updates/s and 11.99 background redraws/s over 45 emulator routes. Textured retains detailed walls and remains slow.
+
 ## Fast Play floor perspective and edges, v87
 
 [8 MiB cartridge](build/graphics-v87/fast-play-v87.gbc) · [Walkway before and after](build/graphics-v87/final/walkway.mp4) · [Gameplay](build/graphics-v87/final/Hangar-v87.mp4) · [Compare PC, v86 and v87](build/graphics-v87/final/compare.html) · [Trials and measurements](experiments/relief-v87.md)
