@@ -35,3 +35,11 @@ The compiled ROM was checked in PyBoy in CGB mode. The pan test checks sprite po
 Including the center, all 79 corrected observations stayed within one pixel of the guide. All 140 visibility checks passed across 35 depths from 128 through 400, two gate positions and two modes. The center was visible at 352 and hidden at 360 in the corrected open view. Closing the gate hid the target at 200 and kept it visible at 192. The ModRetro emulator also displayed the corrected, baseline and closed-gate views.
 
 The gate is a single opaque depth test for the middle target. The distance sweep uses equal axis distance and forward depth. The probe does not test arbitrary wall clipping, diagonal range estimates, full gameplay, physical hardware or frame rate.
+
+## Record the comparison
+
+After building, run `python3 Cartridge/experiments/panorama/optics/record.py` from the repository root with the same Python environment. The script requires FFmpeg with libx264 on the executable path. It writes a silent 18.55-second video to `Cartridge/build/panorama/optics/optics-comparison.mp4`.
+
+Two PyBoy instances run the same ROM with different projection settings. After mode selection, both receive identical inputs. The script checks horizontal scroll on every frame and compares the range digits and expected center sprite visibility during pauses. It enlarges each complete framebuffer 5× with nearest-neighbor scaling. The labels and progress bar sit outside those frames.
+
+The first pan shows the alignment error. At roughly 8 seconds the center target reaches 176 units. At 11 seconds the gate closes. The target then approaches the gate at 192 units before moving away and reappearing when the gate opens. The 1,108 frames use the emulated display refresh rate, which does not measure game rendering performance.
