@@ -124,11 +124,11 @@ assert len(sky) == 64 * 32
 # Keep saturated colors on liquid, light sources and hazard stripes.
 # Dark metals, ceiling shadow and paving share a neutral ramp.
 palettes = {
-    0: [(1, 2, 1), (4, 5, 3), (3, 8, 2), (7, 13, 2)],
-    1: [(2, 2, 2), (6, 5, 3), (10, 8, 5), (23, 17, 8)],
-    2: [(2, 2, 2), (8, 7, 7), (13, 13, 12), (24, 24, 23)],
-    3: [(1, 1, 2), (1, 1, 8), (3, 4, 15), (10, 13, 23)],
-    5: [(2, 2, 2), (4, 4, 4), (8, 8, 8), (12, 12, 11)],
+    0: [(1, 2, 1), (4, 5, 3), (2, 6, 1), (6, 13, 3)],
+    1: [(2, 2, 2), (8, 6, 4), (10, 8, 5), (23, 17, 8)],
+    2: [(5, 5, 5), (9, 9, 8), (12, 12, 11), (24, 24, 24)],
+    3: [(1, 1, 3), (0, 0, 8), (2, 3, 13), (10, 13, 23)],
+    5: [(2, 2, 2), (4, 4, 4), (8, 8, 7), (12, 12, 11)],
 }
 
 # Encode 2bpp tiles once. Signed tile IDs 32..47 remain available for the face.
@@ -594,9 +594,292 @@ def surface(u, v, profile):
     return t, t, t, k, k
 
 
+# The signed BG bank not occupied by the object tiles. These patterns are
+# also the originals used to restore background entries after sprite spills.
+relief = {}
+
+
+def relief_tile(rows):
+    assert len(rows) == 8 and all(len(r) == 8 and set(r) <= set("0123") for r in rows)
+    return relief.setdefault(tuple(rows), 128 + len(relief))
+
+
+def relief_art(pattern):
+    return relief_tile(pattern.split())
+
+
+# Shapes selected by the wall intersection. The side facing the light
+# has a bevel at the top and a recessed return below the belt.
+ribbed = relief_art(
+    "01121111 01121111 01121111 01121111 01121111 01121111 01121111 01121111"
+)
+vented = relief_art(
+    "22222222 21111111 21000000 21222222 21000000 21222222 21111111 22222222"
+)
+return_lip = relief_art(
+    "11111111 12222222 12111111 12111111 12111111 12111111 12111111 10000000"
+)
+edge_cap = relief_art(
+    "01111111 01222222 01222222 01222222 01222222 01222222 01222222 01000000"
+)
+reflect = relief_art(
+    "12221110 12221110 12221110 12221110 12221110 12221110 12221110 12221110"
+)
+shade = relief_art(
+    "11111111 11111101 11111111 11111111 11111111 11111111 11111111 11111111"
+)
+channel = relief_art(
+    "11111111 12222221 12000001 12111111 12000001 12111111 10000001 11111111"
+)
+strip_lamp = relief_art(
+    "11111111 22222222 22222222 33333333 33333333 33333333 33333333 33333333"
+)
+# Buttresses carry a continuous molding, with a single highlight.
+post = relief_art(
+    "01222221 01222221 01222221 01222221 01222221 01222221 01222221 01222221"
+)
+flute = relief_art(
+    "12111100 12111100 12111100 12111100 12111100 12111100 12111100 12111100"
+)
+head = relief_art(
+    "10000000 12222222 12222222 11111111 11111111 11111111 11111111 10000000"
+)
+foot = relief_art(
+    "12222222 11111111 11111111 10000000 12222222 12222222 12222222 10000000"
+)
+soft = relief_art(
+    "12222222 12222222 12222222 12222222 12222222 12222222 12222222 12222222"
+)
+bar = relief_art(
+    "11111111 12222222 12222222 12222222 12222222 12222222 12222222 12222222"
+)
+bay = relief_art(
+    "21111111 11111101 11111111 11111111 11111111 11111111 11111111 00000000"
+)
+lip = relief_art(
+    "22222222 22222222 22222222 22222222 22222222 11111111 00000000 11111111"
+)
+
+# Packet IDs are also valid distant fallback shapes above the foreground.
+for pattern in (
+    "22222222 22222222 22221222 22222222 22222222 22222222 21222222 22222222",
+    "11111111 11111111 11111111 00000000 22222222 22222222 22223222 22222222",
+    "22223222 22222222 22222222 00000000 11111111 11111111 11111111 11111111",
+    "22223222 22222222 21222222 22222222 22222232 22222222 12222222 22222222",
+    "11111111 11111111 11111111 11111111 11111111 11111111 11111111 11111111",
+    "11111111 11122111 11111111 11111111 11111111 11111111 11111112 21111111",
+):
+    relief_art(pattern)
+assert len(relief) == 22
+
+striped = relief_art(
+    "22222222 22222222 22222222 22222222 22222222 22222222 22222222 22222222"
+)
+rail_l = relief_art(
+    "01211111 01211111 01211111 01211111 01211111 01211111 01211111 01211111"
+)
+rail_r = relief_art(
+    "11111210 11111210 11111210 11111210 11111210 11111210 11111210 11111210"
+)
+
+assert (rail_l, rail_r) == (151, 152)
+
+
+def relief_finish(body, palette, joint=None, inset=None):
+    # Page construction adds the bank-1 flag to every palette.
+    # Use the matching colors in bank 0 for these additional patterns.
+    return finish(body, palette - 8, joint, inset)
+
+
+def relief_face(u, v, profile):
+    # 144..147 encode two consecutive height samples (wet = 1).
+    if u == v == 6:
+        return surface(u, v, profile)
+    if profile == 5 and u == v == 14:
+        return relief_finish(channel, 1, bay)
+    if profile == 5 and u >= 14 and v >= 14:
+        return relief_finish(shade, 5, bay)
+    if profile == 5 and u == 1 and v == 15:
+        return relief_finish(flute, 1)
+    if profile == 5 and u == v == 4:
+        return relief_finish(soft, 5, bar, vented)
+    if profile == 5 and u == 1 and v == 4:
+        return relief_finish(post, 5, head, post)
+    if u in (6, 9, 10) and v in (6, 9, 10):
+        bits = 2 * int(u == 10) + int(v == 10)
+        return relief_finish(144 + bits, 0 if bits else 1)
+    if u in (0, 2) and v in (0, 2):
+        return relief_finish(148, 5)
+    if u == v == 12:
+        return relief_finish(149, 3)
+    if profile == 1 and v == 5 and u in (1, 4, 5):
+        return relief_finish(soft if u == 4 else striped, 2)
+    if u == v == 5 and profile == 5:
+        return relief_finish(soft, 2)
+    if u == v == 4 and profile == 6:
+        return relief_finish(post, 1, head, post)
+    if u == v == 5 and profile == 6:
+        return relief_finish(shade, 1, head, channel)
+
+    if u == v == 4 and profile == 0:
+        return relief_finish(shade, 5, return_lip, channel)
+    if u == 1 and v in (4, 5) and profile in (0, 6):
+        return relief_finish(
+            flute if v == 4 else ribbed, 1 if profile == 6 else 5, head, foot
+        )
+    if (u, v) in ((4, 5), (5, 4)) and profile in (2, 6):
+        return relief_finish(ribbed, [5, 2, 0, 3, 5, 2, 1, 5][profile])
+    if (u, v) in ((6, 5), (9, 5)) and profile == 5:
+        return relief_finish(lip, 2)
+    if (u, v) in ((6, 4), (9, 4)) and profile == 6:
+        return relief_finish(foot, 1)
+    return surface(u, v, profile)
+
+
+# Inverse projection onto a flat deck. A few oblique seams are stronger
+# near the viewer. Coordinates are symmetric around the 80-pixel meridian.
+def slab_field(y, x, phase):
+    runs = []
+    for v in range(y * 8, y * 8 + 8):
+        sy = abs(v + 0.5 - 56)
+        line = ""
+        for u in range(x * 8, x * 8 + 8):
+            lateral = abs(u + 0.5 - 80)
+            seam = min(abs(lateral - sy * ratio) for ratio in (0.5, 1.5, 2.5))
+            row = round(sy - 0.5)
+            # Project the forward world stripes through the floor plane.
+            # Use a single quiet inset in the distance to avoid aliasing.
+            z = phase * 16
+            joints = [round(41 * 106.67 / (k * 64 + z) - 0.5) for k in (1, 2)]
+            color = 1
+            if sy >= 18 and (seam < 0.54 or row in joints):
+                color = 0
+            elif row >= 26 and (u % 8 == 1 and row % 8 == 3 and seam > 6):
+                color = 2
+            line += str(color)
+        runs.append(line)
+    return relief_tile(runs)
+
+
+slabs = []
+for phase in range(4):
+    for y in range(8, 14):
+        for x in range(32):
+            if x >= 20:
+                slabs.append(0)
+            else:
+                slabs.append(slab_field(y, min(x, 19 - x), phase))
+
+
+# The index encodes two bits per column (wet = 1) and the adjoining
+# vertical samples. Positive height is the dry side of the fitted line.
+def coast(left, mid, right, above, below):
+    if mid == 0 and left == right == 0:
+        return 144
+    if mid == 0 and not above and not below:
+        if left == 3 and not right:
+            return rail_l
+        if right == 3 and not left:
+            return rail_r
+        return 144
+    if mid in (1, 2):
+        d = 1 if mid == 1 else -1
+        slope = (left.bit_count() - right.bit_count()) * 0.25
+
+        def height(x, y):
+            return (3.5 - y) * d + (x - 3.5) * slope
+    elif left == mid == right:
+        if mid == 3 and below == 1:
+            return 147
+        if above != mid // 3:
+
+            def height(x, y):
+                return (y + 0.5) * (1 if mid == 0 else -1)
+        elif below != mid // 3:
+
+            def height(x, y):
+                return (7.5 - y) * (1 if mid == 0 else -1)
+        else:
+            return 147 if mid else 144
+    else:
+        side = 1 if left != mid else -1
+        adjacent = left if side == 1 else right
+        d = 1 if mid == 0 else -1
+        corner = above != mid // 3 or below != mid // 3
+        tilt = 1 if above != mid // 3 else -1
+        if corner:
+
+            def height(x, y):
+                return d * ((x - 3.5) * side + (y - 3.5) * tilt + 3.0)
+        elif adjacent in (1, 2):
+            tilt = 1 if (adjacent == 2) == (mid == 0) else -1
+
+            def height(x, y):
+                return d * ((x - 3.5) * side + 5 + (y - 3.5) * tilt * 0.5)
+        else:
+            if mid == 0:
+                return 144
+
+            def height(x, y):
+                return d * ((x - 3.5) * side + 3.5)
+
+    out = []
+    for y in range(8):
+        row = ""
+        for x in range(8):
+            h = height(x, y)
+            if h > 0:
+                ink = 1
+            elif h > -1.5 or (h >= -2.8 and height(x, y - 1) > h):
+                ink = 0
+            else:
+                ink = 3 if (x + 3 * y) % 13 == 1 else 2
+            row += str(ink)
+        out.append(row)
+    return relief_tile(out)
+
+
+coasts = []
+for code in range(256):
+    middle = code & 3
+    left = (code >> 2) & 3
+    right = (code >> 4) & 3
+    north = (code >> 6) & 1
+    south = code >> 7
+    coasts.append(coast(left, middle, right, north, south))
+sky_slabs = []
+for y in (0, 1):
+    for x in range(32):
+        if x >= 20:
+            sky_slabs.append(0)
+            continue
+        top = []
+        for j in range(8):
+            v = y * 8 + j
+            top.append(
+                "".join(
+                    "0"
+                    if abs(abs(x * 8 + i - 79.5) - (55.5 - v) * 0.54) < 0.62
+                    or abs(abs(x * 8 + i - 79.5) - (55.5 - v) * 1.37) < 0.6
+                    or v in (9,)
+                    else "1"
+                    for i in range(8)
+                )
+            )
+        sky_slabs.append(relief_tile(top))
+print(len(relief), "relief tiles used of 128")
+assert len(relief) <= 128
+relief_pixels = [
+    sum((int(k) >> bit & 1) << (7 - i) for i, k in enumerate(line))
+    for t in relief
+    for line in t
+    for bit in (0, 1)
+]
+relief_pixels.extend([0] * (2048 - len(relief_pixels)))
+
 rows = []
 for profile in range(8):
-    group = [surface(u, v, profile) for u in range(16) for v in range(16)]
+    group = [relief_face(u, v, profile) for u in range(16) for v in range(16)]
     for page in (0, 3, 1, 4, 2):
         rows.extend(t[page] + (8 if page >= 3 else 0) for t in group)
 assert len(rows) == 8 * 5 * 256
@@ -605,61 +888,19 @@ for base in range(0, len(rows), 1280):
         offset = base + page * 256
         values = rows[offset : offset + 256]
         if page % 2:
-            assert set(values) <= set(range(8, 14))
+            assert set(values) <= set(range(14))
         else:
-            assert all(0 <= v < 32 or 48 <= v < 144 or 224 <= v <= 255 for v in values)
+            bank_flags = rows[
+                base + (1 if page < 4 else 3) * 256 : base
+                + (2 if page < 4 else 4) * 256
+            ]
+            for v, attr in zip(values, bank_flags):
+                if attr & 8:
+                    assert v < 32 or 48 <= v < 144 or 224 <= v <= 255
+                else:
+                    assert 128 <= v < 128 + len(relief)
 
 
-# A pair of two-row strips fits in the unused alignment gap. The LCD
-# tilemap has a 32-byte stride, of which only 20 columns are visible.
-# Lines converge toward the horizon. Avoid any full-width highlights
-# here, which would imply a step in an otherwise continuous surface.
-def slab(ceiling, row, slope, variation):
-    image = []
-    for y in range(8):
-        # A soft, irregular aggregate. Vary the grain across several
-        # patterns so the broad joins remain more visible than the grit.
-        seed = 23 * row + 53 * slope + 71 * int(ceiling) + 97 * y + 177 * variation
-        line = []
-        for x in range(8):
-            seed = (seed * 25173 + 13849) & 65535
-            noise = seed >> 8
-            line.append("0" if noise < 10 else "2" if noise >= 250 else "1")
-        if ceiling:
-            if y == 0 and row == 1:
-                line = list("00000000")
-        else:
-            if y == 5 and slope:
-                line[6] = "2"
-            if row == 0 and y == 7:
-                line = list("00000000")
-        if slope:
-            x = y if slope > 0 else 7 - y
-            line[x] = "0"
-        image.append("".join(line))
-    return tile(*image)
-
-
-def perspective(ceiling):
-    strip = []
-    for row in range(2):
-        if row:
-            strip.extend([0] * 12)
-        for x in range(20):
-            # Follow a pair of joints across consecutive rows, mirrored
-            # on either side. Adjacent macro tiles share the same corner.
-            joint = row if ceiling else 1 - row
-            left = (1 + joint, 6 + joint)
-            direction = 1 if x in left else -1 if 19 - x in left else 0
-            phase = 0 if direction else (x * 7 + x // 3) % 5
-            strip.append(
-                slab(ceiling, row, direction if ceiling else -direction, phase)
-            )
-    assert len(strip) == 52
-    return strip
-
-
-planes = perspective(True) + perspective(False)
 # The switch occupies a framed rectangle. The CGB can mirror the
 # edge tiles, including the single-column variant on a distant wall.
 panel_tiles = [
@@ -699,6 +940,10 @@ patterns = [
 print(len(tiles), "Fast Play tiles used of 160")
 patterns.extend([0] * (160 * 16 - len(patterns)))
 extra = header + array("fast_extra", patterns[112 * 16 :])
+extra += array("relief_patterns", relief_pixels)
+extra += array("relief_sky", sky_slabs)
+extra += array("relief_floor", slabs)
+extra += array("relief_edges", coasts)
 extra += array("fast_panel_ids", panel_tiles)
 extra += array("fast_lever_ids", lever_tiles)
 # Only full tiles on a wall, door or high step can accept a switch.
@@ -734,10 +979,10 @@ patterns = patterns[: 112 * 16]
 
 # Pad the first lookup to a page on the current compiler. The renderer also
 # handles other module layouts, including a nonzero low address.
-pad = 512 - 0x172  # pack_fast_aligned and install_fast_color precede the data
+pad = 512 - 0x150  # pack_fast_aligned and install_fast_color precede the data
 out = header + f"#define FAST_INK_PAD {pad}u\n"
-assert len(planes) <= pad < 256
-out += array("fast_pairs", [0] * (pad - len(planes)) + planes + rows)
+assert 0 <= pad < 256
+out += array("fast_pairs", [0] * pad + rows)
 
 out += "static const uint16_t fast_colors[]={\n"
 daylight = [(5, 5, 4), (10, 10, 9), (13, 14, 12), (19, 20, 17)]

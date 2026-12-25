@@ -66,7 +66,8 @@ void prepare_render_buffers(void) BANKED {
            B400..BBFF holds 64 posts, each four bytes of key plus 28
            bands. BC00 indexes the immutable sky bit by sector. */
         for (i=0;i<G.level.sectors;++i) ((uint8_t *)0xbc00u)[i]=SECT[i].flags;
-        memset((void *)0xa300,0,65);
+        /* Post tags, pin and foreground travel accumulator through A345. */
+        memset((void *)0xa300,0,70);
         SWITCH_RAM(0);
     }
     G.performance_buffer = 2;

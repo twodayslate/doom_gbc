@@ -112,8 +112,10 @@ def check(rom, wad, output):
                         if step == 1 and i in (1, 13):
                             signal = np.isin(now, (lever[7], lever[9]))
                             assert (signal & (attrs == 12) & (ink == 8)).any(), i
-                            before = np.nonzero(np.isin(tiles, lever[5:7]))[0]
-                            after = np.nonzero(np.isin(now, lever[5:7]))[0]
+                            before = np.nonzero(
+                                np.isin(tiles, lever[5:7]) & (attrs == 9)
+                            )[0]
+                            after = np.nonzero(np.isin(now, lever[5:7]) & (ink == 9))[0]
                             assert (
                                 after.size
                                 and before.size
@@ -121,7 +123,7 @@ def check(rom, wad, output):
                             ), i
                         if step == 1 and i in (18, 42):
                             assert (
-                                not np.isin(now, unique).any() and not (ink == 12).any()
+                                not panel_mask(now, ink).any() and not (ink == 12).any()
                             ), i
                     if i == 42:
                         gb.tick(180, True)

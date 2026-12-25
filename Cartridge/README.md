@@ -4,6 +4,12 @@ A native Game Boy Color adaptation of **Knee-Deep in the Dead**. The cartridge c
 
 See the [source checkout instructions](../README.md) for the first build. This development log also links to local build outputs, reference captures and older experiments. Those files stay on the machine that produced them.
 
+## Fast Play floor perspective and edges, v87
+
+[8 MiB cartridge](build/graphics-v87/fast-play-v87.gbc) · [Walkway before and after](build/graphics-v87/final/walkway.mp4) · [Gameplay](build/graphics-v87/final/Hangar-v87.mp4) · [Compare PC, v86 and v87](build/graphics-v87/final/compare.html) · [Trials and measurements](experiments/relief-v87.md)
+
+Press **Start** to play. The brown path has sloped edges against toxic liquid. Floor seams advance as you move. Across 45 emulator routes the viewport changed 14.65 times per second on average and the world background updated 12.90 times per second.
+
 ## Fast Play textures and controls, v86
 
 [8 MiB cartridge](build/graphics-v86/fast-play-v86.gbc) · [Watch gameplay](build/graphics-v86/final/Hangar-v86.mp4) · [Compare PC, v85 and v86](build/graphics-v86/final/compare.html) · [Switches in use](build/graphics-v86/final/controls.png) · [Measurements and tests](experiments/textures-v86.md)

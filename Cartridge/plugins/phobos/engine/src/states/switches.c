@@ -19,7 +19,227 @@ void load_fast_details(void) BANKED {
     memcpy((void *)0x8800u, fast_extra, 16u*16u);
     memcpy((void *)0x8e00u, fast_extra+16u*16u, 32u*16u);
     VBK_REG=0;
+    /* Signed background tiles 128..255. Sprite overflow restores these
+       through read_atlas_tile before returning a borrowed tile. */
+    memcpy((void *)0x8800u,relief_patterns,sizeof(relief_patterns));
 }
+
+void read_relief_tile(uint8_t id, uint8_t *pixels) BANKED {
+    memcpy(pixels,relief_patterns+((uint16_t)(id-128)<<4),16);
+}
+/* Refine only the foreground. C holds this post's original two samples
+   and B holds the previous post. D400..D413 tag wet southern edges
+   until the switch painter takes over the finished ray scratch. */
+static void relief_pass(const uint8_t *floor_base) NAKED {
+    floor_base;
+    __asm
+        push de
+        ld hl,#0xd000
+        ld de,#_relief_sky
+        ld b,#2
+74120$:
+        ld c,#20
+74121$:
+        ld a,(hl)
+        cp #148
+        jr nz,74122$
+        ld a,(de)
+        ld (hl),a
+74122$:
+        inc de
+        inc l
+        dec c
+        jr nz,74121$
+        dec b
+        jr z,74123$
+        ld l,#32
+        ld de,#(_relief_sky+32)
+        jr 74120$
+74123$:
+        ld hl,#0xd400
+        ld a,#255
+        .rept 20
+        ld (hl+),a
+        .endm
+        pop de
+        ld hl,#0xd100
+        ; Compare 144..147 for wet/dry contours and 148 for plain deck.
+        ; A dry interior returns Z and shares the regular floor painter.
+        .macro relief_cell mirror
+        ld a,(hl)
+        sub #144
+        ld c,a
+        cp #4
+        call c,74101$
+        .if mirror
+        ; Skip the 8 bytes that write a mirrored tile.
+        jr nz,.+10
+        ld a,(de)
+        ld (hl),a
+        inc h
+        inc h
+        set 5,(hl)
+        dec h
+        dec h
+        .else
+        ; Skip the 2 bytes that write the left half.
+        jr nz,.+4
+        ld a,(de)
+        ld (hl),a
+        .endif
+        ld b,c
+        inc l
+        inc de
+        .endm
+74100$:
+        ld b,#255
+        .rept 10
+        relief_cell 0
+        .endm
+        .rept 10
+        relief_cell 1
+        .endm
+        ld a,e
+        add #12
+        ld e,a
+        jr nc,74111$
+        inc d
+74111$:
+        ld a,l
+        add #12
+        ld l,a
+        cp #192
+        jp c,74100$
+        ret
+
+74101$:
+        push de
+        ld a,l
+        and #31
+        ld e,a
+        ld d,#0xd4
+        ld a,(de)
+        sub l
+        cp #2
+        jr c,74132$
+        ld a,c
+        rra
+74132$:
+        bit 0,a
+        jr z,74130$
+        set 6,c
+74130$:
+        ld a,c
+        and #1
+        add l
+        add #32
+        ld (de),a
+        ; Two wet bits per tile. Reuse this column at a clipped edge.
+        ld a,b
+        cp #4
+        jr c,74102$
+        ld a,c
+        and #3
+74102$:
+        add a
+        add a
+        ld b,a
+        ld a,c
+        or b
+        res 6,c
+        ld b,a
+        ld a,e
+        cp #19
+        jr z,74103$
+        inc l
+        ld a,(hl)
+        dec l
+        sub #144
+        cp #4
+        jr c,74105$
+74103$:
+        ld a,c
+        and #3
+74105$:
+        swap a
+        or b
+        ld b,a
+        ld a,l
+        cp #160
+        jr nc,74108$
+        add #32
+        ld l,a
+        ld a,(hl)
+        ld d,a
+        ld a,l
+        sub #32
+        ld l,a
+        ld a,d
+        sub #144
+        cp #4
+        jr c,74109$
+74108$:
+        ld a,c
+        add a
+74109$:
+        bit 1,a
+        jr z,74112$
+        set 7,b
+74112$:
+        ld a,b
+        ld de,#_relief_edges
+        add e
+        ld e,a
+        jr nc,74113$
+        inc d
+74113$:
+        ld a,(de)
+        pop de
+        cp #144
+        ret z
+        ld (hl),a
+        cp #147
+        jr z,74119$
+        ; Keep the warm palette for the two dry edge caps.
+        cp #151
+        jr z,74119$
+        cp #152
+        jr z,74119$
+        inc h
+        inc h
+        ld (hl),#0
+        dec h
+        dec h
+74119$:
+        or a
+        ret
+    __endasm;
+}
+
+/* Travel in camera space, in 1/64 world units. A turn in place has
+   zero displacement even when the heading crosses an axis. Scratch in
+   SRAM1 follows the post pins, before the bearing cache at A400. */
+static void draw_relief(void) {
+    uint8_t *last = (uint8_t *)0xa341u;
+    uint16_t *distance = (uint16_t *)0xa344u;
+    SWITCH_RAM(1);
+    uint16_t phase = *distance;
+    if (last[0]) {
+        int8_t dx = (uint8_t)G.x - last[1];
+        int8_t dy = (uint8_t)G.y - last[2];
+        if (dx || dy) {
+            phase -= (int16_t)dx*sin128[(uint8_t)(G.yaw+64)];
+            phase -= (int16_t)dy*sin128[G.yaw];
+            *distance = phase;
+        }
+    }
+    last[0] = 1;
+    last[1] = G.x;
+    last[2] = G.y;
+    SWITCH_RAM(0);
+    relief_pass(relief_floor+192u*((phase>>10)&3));
+}
+
 
 /* Match a wall at the projected depth before writing anything. A moving
    floor, an open doorway and a partial tile must not host the panel. */
@@ -175,6 +395,7 @@ static void paint(const Panel *p, Edge left, Edge right) {
 }
 
 void draw_switches(void) BANKED {
+    if (view_mode==VIEW_FAST) draw_relief();
     int8_t cs = sin128[(uint8_t)(G.yaw+64)], sn = sin128[G.yaw];
     for (uint8_t i=panel_offsets[G.mission]; i<panel_offsets[G.mission+1]; ++i) {
         const Panel *p=&panels[i];

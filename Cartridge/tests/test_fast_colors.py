@@ -2,16 +2,68 @@
 
 import argparse
 import hashlib
+import io
 import json
 import re
 import struct
 from pathlib import Path
 
 import numpy as np
+from pyboy import PyBoy
+from record_gameplay import ROUTE
 from test_episode_consistency import Camera, Mission, Wad
 from test_source_bsp_render import CASES
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def check_live_tiles(data, relief):
+    """Compare live background patterns at each display swap during the opening fight."""
+    original = np.frombuffer(relief, np.uint8).reshape(128, 16)
+    gb = PyBoy(io.BytesIO(data), window="null", sound_emulated=False, cgb=True)
+    try:
+        gb.set_emulation_speed(0)
+        gb.tick(240, True)
+        gb.button("start", delay=9)
+        gb.tick(249, True)
+        previous = 0
+        held = set()
+        used = set()
+        swaps = checks = 0
+        for buttons, ticks in ROUTE + [("up", 39), ("", 47)]:
+            keys = set(buttons.split("+")) if buttons else set()
+            for key in sorted(held - keys):
+                gb.button_release(key)
+            for key in sorted(keys - held):
+                gb.button_press(key)
+            held = keys
+            for _ in range(ticks):
+                gb.tick(1, True)
+                page = 0x9C00 if gb.memory[0xFF40] & 8 else 0x9800
+                if previous == page:
+                    continue
+                previous = page
+                swaps += 1
+                tiles, attrs = np.array(
+                    [gb.memory[b, page : page + 448] for b in (0, 1)]
+                ).reshape(2, 14, 32)[:, :, :20]
+                # Exclude IDs still lent to sprites on either display page.
+                # PyBoy rejects a banked range ending exactly at E000.
+                loans = gb.memory[7, 0xDE00:0xDFFF] + [gb.memory[7, 0xDFFF]]
+                borrowed = np.array(loans).reshape(2, 256).any(axis=0)
+                ids = np.unique(
+                    tiles[(tiles >= 128) & ((attrs & 8) == 0) & ~borrowed[tiles]]
+                )
+                current = np.array(gb.memory[0, 0x8800:0x9000]).reshape(128, 16)
+                np.testing.assert_array_equal(
+                    current[ids - 128], original[ids - 128], err_msg=f"display {swaps}"
+                )
+                used.update(ids.tolist())
+                checks += len(ids)
+        assert swaps > 100 and len(used) > 30
+        return dict(displays=swaps, patterns=len(used), checks=checks)
+    finally:
+        gb.stop(save=False)
 
 
 def check_colors(rom, wad):
@@ -30,17 +82,22 @@ def check_colors(rom, wad):
     pad = int(re.search(r"#define FAST_INK_PAD (\d+)", source)[1])
     data = rom.read_bytes()
     pairs = blob("fast_pairs")
-    assert 104 <= pad < 256
-    planes = np.frombuffer(pairs[pad - 104 : pad], dtype=np.uint8).reshape(2, 52)
+    assert 0 <= pad < 256
+    relief = blob("relief_patterns")
+    assert len(relief) == 2048 and data.count(relief) == 1
+    sky_shapes = np.frombuffer(blob("relief_sky"), np.uint8).reshape(2, 32)
+    floors = np.frombuffer(blob("relief_floor"), np.uint8).reshape(4, 6, 32)
+    contours = blob("relief_edges")
+    assert len(contours) == 256 and len(set(contours)) > 16
+    assert all(int(x) >= 128 for x in floors[:, :, :20].flat)
+    assert len(set(t.tobytes() for t in floors)) == 4
     raw = pairs[pad:]
     start = data.index(raw)
     assert data[start - pad : start] == pairs[:pad]
     assert start % 256 == 0, "Build uses the slower unaligned color lookup"
     assert start // 16384 == (start + len(raw) - 1) // 16384
     table = np.frombuffer(raw, dtype=np.uint8).reshape(8, 5, 256)
-    ids = table[:, ::2]
-    assert ((ids < 32) | ((48 <= ids) & (ids < 144)) | (ids >= 224)).all()
-    assert set(table[:, 1::2].flatten()) <= {8, 9, 10, 11, 12, 13}
+    assert set(table[:, 1::2].flatten()) <= set(range(6)) | set(range(8, 14))
     # Simulate the seven two-row steps of the assembly packer. Also test
     # that the C fallback indexes the same three pattern pages.
     page = 0
@@ -52,10 +109,15 @@ def check_colors(rom, wad):
         page += step * 2
     assert bytes(pages) == blob("fast_tile_page")
     assert attrs_at == [1] * 6 + [3] * 4 + [1] * 4
+    for t, a in set(zip(pages, attrs_at)):
+        ids = table[:, t]
+        bank0 = (table[:, a] & 8) == 0
+        assert (ids[bank0] >= 128).all()
+        assert ((ids < 32) | ((48 <= ids) & (ids < 144)) | (ids >= 224) | bank0).all()
     shapes = blob("fast_shapes")
     extra = blob("fast_extra")
     assert len(extra) == 48 * 16 and data.count(extra) == 1
-    for i in blob("fast_panel_ids") + blob("fast_lever_ids") + pairs[pad - 104 : pad]:
+    for i in blob("fast_panel_ids") + blob("fast_lever_ids"):
         assert i < 32 or 48 <= i < 144 or i >= 224, "Tile overlaps the face or HUD"
     assert len(shapes) == 112 * 16 and data.count(shapes) == 1
     assert len(data) == 8 * 1024 * 1024 and data[0x148] == 8
@@ -69,6 +131,7 @@ def check_colors(rom, wad):
     m = Mission(data, fixture, 1)
     c = Camera(data, m, 1, sound=False, readiness_refreshes=900)
     coverage = set()
+    seen_edges = set()
     lights = set()
     report = {
         "rom_sha256": hashlib.sha256(data).hexdigest(),
@@ -77,6 +140,8 @@ def check_colors(rom, wad):
     }
     try:
         probes = CASES + (
+            ("crossing", 2936, -3232, 18, ()),
+            ("crossing-turn", 3024, -3278, 16, ()),
             ("landing", 235, -3248, 128, ()),
             ("channel", 1843, -3184, 216, ()),
             ("window", -139, -3180, 104, ()),
@@ -96,6 +161,7 @@ def check_colors(rom, wad):
             assert bytes(gb.memory[1, 0x9300:0x9800]) == shapes[512:]
             assert bytes(gb.memory[1, 0x8800:0x8900]) == extra[:256]
             assert bytes(gb.memory[1, 0x8E00:0x9000]) == extra[256:]
+            assert bytes(gb.memory[0, 0x8800:0x9000]) == relief
             base = 0x9C00 if gb.memory[0xFF40] & 8 else 0x9800
             tiles, attrs = np.array(
                 [gb.memory[b, base : base + 448] for b in (0, 1)]
@@ -121,28 +187,49 @@ def check_colors(rom, wad):
             bands = np.array(columns, dtype=np.uint8).T
             assert bands.max() < 16
             codes = bands[::2] * 16 + bands[1::2]
-            # Test every visible hardware cell against its own clipped pair.
-            # Membership in the set of all possible tiles misses row shifts.
-            for y0 in range(14):
-                expected = table[slot, pages[y0], codes[y0]]
-                if y0 in (0, 1, 12, 13):
-                    # Partial tiles on walls, steps and liquid keep the regular artwork.
-                    permitted = [0] if y0 < 2 else [0, 2, 32, 34]
-                    eligible = np.isin(codes[y0], permitted)
-                    if eligible.any():
-                        coverage.add(y0)
-                    strip = planes[int(y0 >= 12), (y0 % 2) * 32 :][:20]
-                    expected = np.where(eligible, strip, expected)
-                np.testing.assert_array_equal(
-                    tiles[y0],
-                    expected,
-                    err_msg=f"{name} row {y0} tiles",
-                )
-                np.testing.assert_array_equal(
-                    attrs[y0],
-                    table[slot, attrs_at[y0], codes[y0]],
-                    err_msg=f"{name} row {y0} attributes",
-                )
+            # Reconstruct the contour neighbourhood independently from the
+            # immutable samples. The assembly implementation walks in-place.
+            raw_tiles = np.stack(
+                [table[slot, pages[y], codes[y]] for y in range(14)]
+            ).astype(int)
+            expected = raw_tiles.copy()
+            ink = np.stack([table[slot, attrs_at[y], codes[y]] for y in range(14)])
+
+            def sample(y, x, default):
+                if 8 <= y < 14 and 0 <= x < 20 and 144 <= raw_tiles[y, x] <= 147:
+                    return int(raw_tiles[y, x]) - 144
+                return default
+
+            for y, x in np.ndindex(14, 20):
+                value = raw_tiles[y, x]
+                if y < 2 and value == 148:
+                    expected[y, x] = sky_shapes[y, x]
+                    coverage.add(y)
+                if y < 8:
+                    continue
+                if 144 <= value <= 147:
+                    own = value - 144
+                    key = (
+                        own
+                        | (sample(y, x - 1, own) << 2)
+                        | (sample(y, x + 1, own) << 4)
+                    )
+                    key |= (sample(y - 1, x, own >> 1) & 1) << 6
+                    key |= (sample(y + 1, x, (own & 1) << 1) >> 1) << 7
+                    value = contours[key]
+                    if value != 144:
+                        if value not in (147, 151, 152):
+                            ink[y, x] = 0
+                            seen_edges.add(value)
+                        expected[y, x] = value
+                        continue
+                if value in (144, 148):
+                    coverage.add(y)
+                    expected[y, x] = floors[0, y - 8, x]
+                    if x >= 10:
+                        ink[y, x] |= 32
+            np.testing.assert_array_equal(tiles, expected, err_msg=name + " tiles")
+            np.testing.assert_array_equal(attrs, ink, err_msg=name + " attributes")
             if name == "window":
                 sky = bands == 8
                 assert sky.any()
@@ -163,10 +250,11 @@ def check_colors(rom, wad):
                 assert not np.isin(codes, [0x1E, 0x1F]).any(), "Stale door runners"
             if name == "door-closed":
                 assert (attrs[7:9] == 9).any()
-            counts = {str(p): int((attrs == 8 + p).sum()) for p in range(6)}
+            counts = {str(p): int(((attrs & 7) == p).sum()) for p in range(6)}
             assert sum(counts.values()) == 280
             report["cases"][name] = counts
-        assert coverage == {0, 1, 12, 13}
+        assert {0, 1, 12, 13} <= coverage
+        assert len(seen_edges) >= 4, seen_edges
         assert lights == {0, 1, 2}
         scenes = report["cases"]
         assert scenes["door-closed"]["2"] > scenes["door-open"]["2"]
@@ -188,9 +276,30 @@ def check_colors(rom, wad):
                 gb.memory[1, 0x8E00:0x9000]
             )
             assert (loaded == extra) == (mode == 5), mode
-        return report
+            assert (bytes(gb.memory[0, 0x8800:0x9000]) == relief) == (mode == 5)
+
+        # A yaw-only turn must leave the longitudinal plane phase alone.
+        def phase():
+            return (
+                int.from_bytes(bytes(gb.memory[1, 0xA344:0xA346]), "little") >> 10 & 3
+            )
+
+        start_phase = phase()
+        gb.button("right", delay=32)
+        gb.tick(55, True)
+        assert phase() == start_phase
+        gb.button("up", delay=54)
+        phases = set()
+        for _ in range(30):
+            gb.tick(2, True)
+            phases.add(phase())
+        assert len(phases) >= 3, phases
+        report["movement_phases"] = sorted(phases)
+        report["contour_tiles"] = sorted(seen_edges)
     finally:
         c.gb.stop(save=False)
+    report["live_tiles"] = check_live_tiles(data, relief)
+    return report
 
 
 if __name__ == "__main__":

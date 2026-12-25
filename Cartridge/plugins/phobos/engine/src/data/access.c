@@ -1045,7 +1045,12 @@ void fill_cache(void) BANKED {
     cache_masked_faces();
 }
 
+void read_relief_tile(uint8_t id, uint8_t *pixels) BANKED;
 void read_atlas_tile(uint8_t id, uint8_t *pixels) BANKED {
+    if (view_mode==VIEW_FAST && !geometry_only && id>=128) {
+        read_relief_tile(id,pixels);
+        return;
+    }
     /* Actors borrow bank-zero tiles. Rebuild their transparent background
        and restore retired slots from the same atlas loaded on the LCD. */
     if (view_mode && (uint8_t)(id - DEPTH_TILE_BASE) < 13)
