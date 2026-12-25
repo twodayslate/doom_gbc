@@ -45,3 +45,16 @@ The timing script counts distinct decoded backgrounds on the emulated LCD clock.
 The revised build passed 7,232 native lookup checks and 384 comparisons of the first live draw after leaving the panorama. The external ledge test exercised six moving routes and incoming fire. The Chromatic plugin validated the cartridge and ran a boot, movement and firing check. Physical hardware remains untested.
 
 [Before](trim.csv) · [Framing](framing.csv) · [Revised](shaded.csv) · [Color scores](art-metrics.json) · [Lookup checks](shaded-check.log) · [Boundary comparisons](shaded-boundary.log) · [Ledge checks](shaded-ledge.log)
+
+## Continuous gameplay recordings
+
+The two silent MP4 files show the full 160 × 144 game display enlarged 6×. Each run boots its existing cartridge in PyBoy, presses Start and records every display refresh from the first walk across the pool through the door and the fight in the computer room. The recordings use only controller inputs. The soldiers start at their normal positions. No saves, memory changes, diagnostic overlays or interpolated frames are used.
+
+From `Cartridge` with the PyBoy interpreter and FFmpeg with libx264 available, run
+
+```sh
+python3 tests/record_gameplay.py build/panorama/shaded.gbc build/gameplay/Hangar-Shaded.mp4 --extra-burst
+python3 tests/record_gameplay.py build/doom-fast-v84.gbc build/gameplay/Hangar-v84.mp4
+```
+
+The first 1,209 refreshes follow the same controls in both runs. The revised build needed another burst to finish the encounter, so the clips have different endings. The shaded run lasted 23.05 seconds with 18 shots and 58 health remaining. The v84 run lasted 21.68 seconds with 15 shots and 100 health remaining. Both preserve the native display timing, including repeated frames. Neither cartridge includes the standalone optics probe.
