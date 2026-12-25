@@ -9,6 +9,13 @@
 #define SOURCE_BSP_CANVAS_ADDR 0xa700u
 #define SOURCE_BSP_POINTER_ADDR 0xd480u
 #define SOURCE_BSP_MATERIAL_ADDR 0xd4a8u
+/* Cached rendering borrows two further 20-byte runs from the
+   inactive detailed kernel. Bit 7 of the distance is the face axis. */
+#define SOURCE_BSP_TANGENT_ADDR 0xd4c0u
+#define SOURCE_BSP_FACE_ADDR 0xd4e0u
+void load_wall_views(void) BANKED;
+void draw_wall_views(void) BANKED;
+void read_wall_view(uint8_t id, uint8_t *pixels) BANKED;
 #define SOURCE_BSP_COLUMNS 20u
 #define SOURCE_BSP_BANDS 28u
 uint8_t render_source_bsp(void) BANKED;

@@ -46,6 +46,8 @@ python -m pip install pyboy
 python tests/test_ledge_visibility.py --rom build/doom.gbc --wad "$WAD" --symbols build/doom.gbc.debug/symbols.noi
 ```
 
+The [v89 wall report](Cartridge/experiments/wall-views-v89.md) covers a BX3D-inspired shared tile library for Textured Play. Press **B** once at the title, then **Start**. Across 16 views the mean RGB error fell from 22.30 to 21.99. Visible updates averaged 12.86 per second across 45 routes.
+
 The [v88 projection report](Cartridge/experiments/projected-v88.md) compares shared floor and ceiling textures on the two renderers. Press **B** once at the title for Textured Play or twice for the detailed Textured view. Fast Play remains the default. In game, use **A** on the map to change quality.
 
 The [v87 floor and walkway report](Cartridge/experiments/relief-v87.md) covers six trials with sloped path edges and moving floor seams. Mean color error fell 2.4% across 16 views, with five regressions including the walkway. The 8 MiB cartridge averaged 14.65 visible updates and 12.90 world redraws per second across 45 emulator routes.

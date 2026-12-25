@@ -4,6 +4,12 @@ A native Game Boy Color adaptation of **Knee-Deep in the Dead**. The cartridge c
 
 See the [source checkout instructions](../README.md) for the first build. This development log also links to local build outputs, reference captures and older experiments. Those files stay on the machine that produced them.
 
+## Shared wall tiles, v89
+
+[8 MiB cartridge](build/graphics-v89/textured-play-v89.gbc) · [Gameplay](build/graphics-v89/final/Textured-Play-v89.mp4) · [16 views](build/graphics-v89/final/compare.html) · [Five trials and results](experiments/wall-views-v89.md)
+
+Press **B** once at the title for **Textured Play**, then **Start**. Wall panels now use a shared library of 64 tiles selected by direction, distance, surface and hit position. This adapts the tile-sharing idea from the [BX3D demonstration](https://www.bxfoundry.com/bx3d/) in Phobos. Across 16 poses, average color error fell 1.4%. Across 45 routes, visible updates fell from 13.73 to 12.86 per second. Fast Play remains the default.
+
 ## Projected textures, v88
 
 [8 MiB cartridge](build/graphics-v88/textured-play-v88.gbc) · [Gameplay](build/graphics-v88/final/Textured-Play-v88.mp4) · [Walkway comparison](build/graphics-v88/final/walkway.mp4) · [16 scenes](build/graphics-v88/final/compare.html) · [Tests and results](experiments/projected-v88.md)

@@ -112,7 +112,10 @@ void load_fast_details(void) BANKED {
     /* Signed background tiles 128..255. Sprite overflow restores these
        through read_atlas_tile before returning a borrowed tile. */
     memcpy((void *)0x8800u,relief_patterns,sizeof(relief_patterns));
-    if (view_mode==VIEW_PROJECTED) load_projected_deck();
+    if (view_mode==VIEW_PROJECTED) {
+        load_projected_deck();
+        load_wall_views();
+    }
 }
 
 void read_relief_tile(uint8_t id, uint8_t *pixels) BANKED {
@@ -488,7 +491,10 @@ static void paint(const Panel *p, Edge left, Edge right) {
 void draw_switches(void) BANKED {
     if (CACHED_VIEW(view_mode)) {
         draw_relief();
-        if (view_mode==VIEW_PROJECTED) project_deck();
+        if (view_mode==VIEW_PROJECTED) {
+            project_deck();
+            draw_wall_views();
+        }
     }
     int8_t cs = sin128[(uint8_t)(G.yaw+64)], sn = sin128[G.yaw];
     for (uint8_t i=panel_offsets[G.mission]; i<panel_offsets[G.mission+1]; ++i) {

@@ -17,15 +17,25 @@ from test_source_bsp_render import CASES
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check_live_tiles(data, relief):
+def check_live_tiles(data, relief, projected=False):
     """Compare live background patterns at each display swap during the opening fight."""
-    original = np.frombuffer(relief, np.uint8).reshape(128, 16)
+    original = np.frombuffer(relief, np.uint8).reshape(-1, 16)
+    slots = np.full(256, -1, dtype=int)
+    if projected:
+        slots[48:80] = np.arange(32)
+        slots[96:128] = np.arange(32, 64)
+    else:
+        slots[128:] = np.arange(128)
     gb = PyBoy(io.BytesIO(data), window="null", sound_emulated=False, cgb=True)
     try:
         gb.set_emulation_speed(0)
         gb.tick(240, True)
+        if projected:
+            gb.button("b", delay=9)
+            gb.tick(51, True)
         gb.button("start", delay=9)
         gb.tick(249, True)
+        assert gb.memory[0xC2FF] == (7 if projected else 5)
         previous = 0
         held = set()
         used = set()
@@ -52,15 +62,16 @@ def check_live_tiles(data, relief):
                 loans = gb.memory[7, 0xDE00:0xDFFF] + [gb.memory[7, 0xDFFF]]
                 borrowed = np.array(loans).reshape(2, 256).any(axis=0)
                 ids = np.unique(
-                    tiles[(tiles >= 128) & ((attrs & 8) == 0) & ~borrowed[tiles]]
+                    tiles[(slots[tiles] >= 0) & ((attrs & 8) == 0) & ~borrowed[tiles]]
                 )
-                current = np.array(gb.memory[0, 0x8800:0x9000]).reshape(128, 16)
+                start = 0x9000 if projected else 0x8800
+                current = np.array(gb.memory[0, start : start + 2048]).reshape(128, 16)
                 np.testing.assert_array_equal(
-                    current[ids - 128], original[ids - 128], err_msg=f"display {swaps}"
+                    current[ids % 128], original[slots[ids]], err_msg=f"display {swaps}"
                 )
                 used.update(ids.tolist())
                 checks += len(ids)
-        assert swaps > 100 and len(used) > 30
+        assert swaps > 100 and len(used) > (12 if projected else 30)
         return dict(displays=swaps, patterns=len(used), checks=checks)
     finally:
         gb.stop(save=False)
