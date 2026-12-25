@@ -4,6 +4,14 @@ A native Game Boy Color adaptation of **Knee-Deep in the Dead**. The cartridge c
 
 See the [source checkout instructions](../README.md) for the first build. This development log also links to local build outputs, reference captures and older experiments. Those files stay on the machine that produced them.
 
+## Fast Play textures and controls, v86
+
+[8 MiB cartridge](build/graphics-v86/fast-play-v86.gbc) · [Watch gameplay](build/graphics-v86/final/Hangar-v86.mp4) · [Compare PC, v85 and v86](build/graphics-v86/final/compare.html) · [Switches in use](build/graphics-v86/final/controls.png) · [Measurements and tests](experiments/textures-v86.md)
+
+Press **Start** to play and **B** near a switch to use it. Look for recessed metalwork, door rails, blue equipment cabinets, darker stone and a red control on the barrier at the start of map 8. Large switches have a moving handle and a status light.
+
+Mean absolute color error fell from 25.27 to 22.62 across 16 comparisons with PC captures. Thirteen improved. The entrance lights, open shutter and start of map 6 still need work. Average visible updates per second fell from 15.24 to 14.88 over the 45 PyBoy routes.
+
 ## Fast Play lighting and perspective, v85
 
 [8 MiB cartridge](build/graphics-v85/fast-play-v85.gbc) · [Watch gameplay](build/graphics-v85/final/Hangar-v85.mp4) · [Hangar comparisons](build/graphics-v85/final/hangar.png) · [All nine map starts](build/graphics-v85/final/episode.png) · [Measurements](experiments/graphics-v85.md)

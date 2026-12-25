@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import struct
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def check_colors(rom, wad):
     source = (ROOT / "plugins/phobos/engine/include/fast_color_data.inc").read_text()
+
+    source += (ROOT / "plugins/phobos/engine/include/fast_detail.inc").read_text()
 
     def blob(name):
         return bytes(
@@ -36,7 +39,7 @@ def check_colors(rom, wad):
     assert start // 16384 == (start + len(raw) - 1) // 16384
     table = np.frombuffer(raw, dtype=np.uint8).reshape(8, 5, 256)
     ids = table[:, ::2]
-    assert ((ids < 32) | ((48 <= ids) & (ids < 128))).all()
+    assert ((ids < 32) | ((48 <= ids) & (ids < 144)) | (ids >= 224)).all()
     assert set(table[:, 1::2].flatten()) <= {8, 9, 10, 11, 12, 13}
     # Simulate the seven two-row steps of the assembly packer. Also test
     # that the C fallback indexes the same three pattern pages.
@@ -50,6 +53,10 @@ def check_colors(rom, wad):
     assert bytes(pages) == blob("fast_tile_page")
     assert attrs_at == [1] * 6 + [3] * 4 + [1] * 4
     shapes = blob("fast_shapes")
+    extra = blob("fast_extra")
+    assert len(extra) == 48 * 16 and data.count(extra) == 1
+    for i in blob("fast_panel_ids") + blob("fast_lever_ids") + pairs[pad - 104 : pad]:
+        assert i < 32 or 48 <= i < 144 or i >= 224, "Tile overlaps the face or HUD"
     assert len(shapes) == 112 * 16 and data.count(shapes) == 1
     assert len(data) == 8 * 1024 * 1024 and data[0x148] == 8
     assert data[0x14D] == (-sum(data[0x134:0x14D]) - 25) % 256
@@ -60,7 +67,7 @@ def check_colors(rom, wad):
     material_bytes = b"".join(bytes(classify(fixture, n)) for n in range(1, 10))
     assert len(material_bytes) == 2770 and data.count(material_bytes) == 1
     m = Mission(data, fixture, 1)
-    c = Camera(data, m, 1, sound=True, readiness_refreshes=900)
+    c = Camera(data, m, 1, sound=False, readiness_refreshes=900)
     coverage = set()
     lights = set()
     report = {
@@ -76,19 +83,23 @@ def check_colors(rom, wad):
             ("window-turn", -139, -3180, 108, ()),
         )
         for name, x, y, yaw, opened in probes:
-            gb = c.view(x - m.ox, m.oy - y, yaw, 5, hidden=range(len(m.actors)), opened=opened)
+            gb = c.view(
+                x - m.ox, m.oy - y, yaw, 5, hidden=range(len(m.actors)), opened=opened
+            )
             # The live switch follows sector illumination, independent of wall hue.
             ramp = m.native[gb.memory[0xC1AF]][7]
-            bright = int(ramp & 3 == 3)
+            bright = (0, 0, 2, 1)[ramp & 3]
             lights.add(bright)
             assert gb.memory[0xC2FB] == bright, (name, ramp)
             assert gb.memory[0xC2FF] == 5 and gb.memory[0xC197] == yaw
             assert bytes(gb.memory[1, 0x9000:0x9200]) == shapes[:512]
             assert bytes(gb.memory[1, 0x9300:0x9800]) == shapes[512:]
+            assert bytes(gb.memory[1, 0x8800:0x8900]) == extra[:256]
+            assert bytes(gb.memory[1, 0x8E00:0x9000]) == extra[256:]
             base = 0x9C00 if gb.memory[0xFF40] & 8 else 0x9800
-            tiles, attrs = np.array([gb.memory[b, base : base + 448] for b in (0, 1)]).reshape(
-                2, 14, 32
-            )[:, :, :20]
+            tiles, attrs = np.array(
+                [gb.memory[b, base : base + 448] for b in (0, 1)]
+            ).reshape(2, 14, 32)[:, :, :20]
             # Published Fast Play columns can point at a live canvas or
             # a pinned post. Validate the address before reading each band.
             page = gb.memory[0xC2DB]
@@ -146,17 +157,37 @@ def check_colors(rom, wad):
             if name == "computer":
                 assert (attrs[:7] == 11).any()
             if name == "door-closed":
+                assert np.isin(codes, [0x1E, 0x1F]).any(), "Missing door runners"
+                assert (attrs == 12).any(), "Missing red indicator"
+            if name == "door-open":
+                assert not np.isin(codes, [0x1E, 0x1F]).any(), "Stale door runners"
+            if name == "door-closed":
                 assert (attrs[7:9] == 9).any()
             counts = {str(p): int((attrs == 8 + p).sum()) for p in range(6)}
             assert sum(counts.values()) == 280
             report["cases"][name] = counts
         assert coverage == {0, 1, 12, 13}
-        assert lights == {0, 1}
+        assert lights == {0, 1, 2}
         scenes = report["cases"]
         assert scenes["door-closed"]["2"] > scenes["door-open"]["2"]
         assert scenes["computer"]["3"] > 0
         assert scenes["toxic-walkway"]["0"] > 0 and scenes["toxic-walkway"]["1"] > 0
         assert scenes["stairs-bottom"]["1"] > 0
+        # The detailed renderer borrows these same slots. Use the map
+        # controls to leave Fast Play, cycle every mode and come back.
+        bank, offset = m.spawn
+        start_pose = struct.unpack_from("<HHB", data, bank * 16384 + offset)
+        gb = c.view(*start_pose, 5)
+        gb.tick(50, True)
+        for mode in (0, 3, 1, 2, 5):
+            for key, wait in (("start", 65), ("a", 48), ("start", 186)):
+                gb.button(key, delay=10)
+                gb.tick(wait, True)
+            assert gb.memory[0xC1A4] == 1 and gb.memory[0xC2FF] == mode
+            loaded = bytes(gb.memory[1, 0x8800:0x8900]) + bytes(
+                gb.memory[1, 0x8E00:0x9000]
+            )
+            assert (loaded == extra) == (mode == 5), mode
         return report
     finally:
         c.gb.stop(save=False)

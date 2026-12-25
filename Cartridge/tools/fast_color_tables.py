@@ -17,12 +17,17 @@ def array(name, values):
         "static const uint8_t "
         + name
         + "[]={\n"
-        + "\n".join(",".join(map(str, values[i : i + 24])) + "," for i in range(0, len(values), 24))
+        + "\n".join(
+            ",".join(map(str, values[i : i + 24])) + ","
+            for i in range(0, len(values), 24)
+        )
         + "\n};\n"
     )
 
 
-ramp = list(map(int, re.findall("[0-9]+", source.split("floor_ramp[]={")[1].split("};")[0])))
+ramp = list(
+    map(int, re.findall("[0-9]+", source.split("floor_ramp[]={")[1].split("};")[0]))
+)
 assert len(ramp) == 352
 # Far brown floor shares the warm, darker tread ink. Code 8 is sky.
 newramp = [9 if v in (0, 2) else 6 for v in ramp]
@@ -101,21 +106,29 @@ for x, high in enumerate(ridge):
     middle = max(high + 1, 2 + ridge[(x + 19) % 64])
     low = max(middle + 1, 4 + ridge[(x + 34) % 64])
     for y in range(16):
-        sky.extend((8, 8) if y < high else (8, 7) if y < middle else (7, 8) if y < low else (7, 7))
+        sky.extend(
+            (8, 8)
+            if y < high
+            else (8, 7)
+            if y < middle
+            else (7, 8)
+            if y < low
+            else (7, 7)
+        )
 assert len(sky) == 64 * 32
 (inc / "fast_floor_inks.inc").write_text(
     header + array("floor_inks", newramp) + array("fast_hills", sky)
 )
-# Slots 4, 6 and 7 belong to the HUD and actor compositor. Keep the first
+# Slots 4, 6 and 7 keep the HUD and actor colors. Keep the first
 # two gray ramps close so a half-tile boundary doesn't create a bright stripe.
 # Keep saturated colors on liquid, light sources and hazard stripes.
 # Dark metals, ceiling shadow and paving share a neutral ramp.
 palettes = {
-    0: [(1, 2, 1), (6, 6, 4), (4, 10, 2), (10, 16, 3)],
-    1: [(2, 2, 2), (7, 5, 4), (11, 8, 5), (25, 19, 10)],
-    2: [(2, 2, 2), (7, 7, 7), (13, 13, 13), (23, 23, 23)],
-    3: [(1, 1, 2), (2, 2, 8), (4, 5, 14), (12, 17, 25)],
-    5: [(2, 2, 2), (5, 5, 5), (9, 9, 9), (14, 14, 13)],
+    0: [(1, 2, 1), (4, 5, 3), (3, 8, 2), (7, 13, 2)],
+    1: [(2, 2, 2), (6, 5, 3), (10, 8, 5), (23, 17, 8)],
+    2: [(2, 2, 2), (8, 7, 7), (13, 13, 12), (24, 24, 23)],
+    3: [(1, 1, 2), (1, 1, 8), (3, 4, 15), (10, 13, 23)],
+    5: [(2, 2, 2), (4, 4, 4), (8, 8, 8), (12, 12, 11)],
 }
 
 # Encode 2bpp tiles once. Signed tile IDs 32..47 remain available for the face.
@@ -125,8 +138,10 @@ tiles = {}
 def tile(*scan):
     assert len(scan) == 8 and all(len(row) == 8 for row in scan)
     slot = tiles.setdefault(tuple(scan), len(tiles))
-    assert slot < 112
-    return slot if slot < 32 else slot + 16
+    # Two additional signed tile ranges are available in Fast Play.
+    # The HUD occupies 144..223 and 32..47. OBJ tiles end at 0x87ff.
+    assert slot < 160, slot
+    return slot if slot < 32 else slot + (16 if slot < 128 else 96)
 
 
 # Generic four-line profiles for transitions between different surfaces.
@@ -139,7 +154,10 @@ halves = [
     ["33333333"] * 4,
     ["33333333", "22222222", "11111111", "00000000"],
 ]
-blend = [[tile(*top, *bottom) for bottom in halves] for top in halves]
+
+
+def blend(top, bottom):
+    return tile(*halves[top], *halves[bottom])
 
 
 # Wall classes correspond to the eight entries in fast_materials.py.
@@ -151,80 +169,198 @@ def lines(pattern):
 
 # Broad faceplates with a narrow rolled seam. A panel edge belongs to one
 # side only, so adjacent tiles never create a double-width black line.
-brushed = lines("12222221 12222221 12222221 12222221 12222221 12222221 12222221 12222221")
-recess = lines("11111111 11111110 11111111 11111110 11111111 11111110 11111111 11111110")
+brushed = lines(
+    "12222221 12222221 12222221 12222221 12222221 12222221 12222221 12222221"
+)
+recess = lines(
+    "11111011 11111011 11111011 11111011 11111011 11111111 11110111 11111011"
+)
 
-rebar = lines("01121110 01121110 01121110 01121110 01121110 01121110 01121110 01121110")
-copper = lines("01232210 01222210 01222210 01232210 01232210 01222210 01222210 01222210")
-conduit = lines("11101110 11111110 11111110 11111110 11111110 11111110 11111110 11101110")
+rebar = lines("01122110 01221110 01221110 01221110 01221110 01221110 01221110 01221110")
+copper = lines(
+    "01222110 01221110 01221110 01221110 01221110 01221110 01221110 01221110"
+)
+conduit = lines(
+    "01111100 01121100 01111100 01111100 01111100 01111100 01111100 01111100"
+)
 steel = lines("21111110 21111110 21111110 21111110 21111110 21111110 21111110 21111110")
 skin = lines("22222222 22222222 22222222 22222222 22222222 22222222 22222222 22222222")
-light_strip = lines("22222222 22222222 22222222 33333333 33333333 33333333 33333333 22222222")
+light_strip = lines(
+    "22222222 22222222 22222222 33333333 33333333 33333333 33333333 22222222"
+)
 # The two blue cabinet rows share a bezel. Keep bright points on the
 # instrument row so they don't form a field of dots behind the actors.
-server = lines("01111110 01222110 01222110 01221110 01211110 01111110 01111110 00111000")
-scanner = lines("01111110 01111110 00000000 01111110 01111110 01111110 00111000 00000000")
-led = lines("01111110 02222110 02222110 01221110 01111110 00000000 02300110 00000000")
-edge_metal = lines("33333333 22222222 11111111 00000000 22222221 22222221 22222221 22222221")
-edge_metal_low = lines("22222221 22222221 22222221 22222221 33333333 22222222 11111111 00000000")
-edge_shadow = lines("22222222 11111111 00000000 00000000 11111111 11111111 11111111 11111111")
-edge_shadow_low = lines("11111111 11111111 11111111 11111111 22222222 11111111 00000000 00000000")
-edge_dark = lines("11111111 00000000 00000000 00000000 00000000 00000000 00000000 00000000")
-edge_dark_low = lines("00000000 00000000 00000000 00000000 11111111 00000000 00000000 00000000")
+server = lines(
+    "01010111 01011111 01211101 01111211 01211101 01111211 01011111 01011111"
+)
+scanner = lines(
+    "01111111 01111111 00000000 01111110 01112211 01111110 01111211 01111110"
+)
+led = lines("01111111 01212211 01111111 00000000 01310121 01110111 00000000 01111111")
+edge_metal = lines(
+    "33333333 22222222 11111111 00000000 22222221 22222221 22222221 22222221"
+)
+edge_metal_low = lines(
+    "22222221 22222221 22222221 22222221 33333333 22222222 11111111 00000000"
+)
+edge_shadow = lines(
+    "22222222 00000000 01111111 11111111 11111111 11111111 11111121 11111111"
+)
+edge_shadow_low = lines(
+    "11111111 11111111 11111121 11111111 22222222 00000000 01111111 11111111"
+)
+edge_dark = lines(
+    "11111111 00000000 00000000 00000000 00000000 00000000 00000000 00000000"
+)
+edge_dark_low = lines(
+    "00000000 00000000 00000000 00000000 11111111 00000000 00000000 00000000"
+)
 matte = lines("11111111 11111111 11111111 11111111 11111111 11111111 11111111 11111111")
-oblique = lines("11111111 11111111 11111111 11111111 11111111 11111111 11111111 00000000")
-lower_lip = lines("11111111 11111111 11111111 11111111 22222222 21111111 11111111 00000000")
-wall_light = lines("22222221 22222222 22222221 22222222 22222221 22222222 22222221 11111111")
-block_seam = lines("22222222 22222222 22222222 22222222 22222222 22222222 22222222 11111111")
-smalt = lines("11111111 11111111 11111111 11111111 11111111 11111111 11111111 11111110")
-acid = lines("22222222 22212222 22222222 22122222 22222222 12222221 22222222 22222222")
+oblique = lines(
+    "11111111 11111111 11111111 11111111 11111111 11111111 11101111 00000000"
+)
+lower_lip = lines(
+    "11111111 11111111 11111111 11111111 22222222 21111111 11111111 00000000"
+)
+wall_light = lines(
+    "22222221 22222222 22222222 22222222 22222122 22222222 22222222 11111111"
+)
+block_seam = lines(
+    "22222222 22222222 22221222 22222222 22222222 22222222 22222222 11111111"
+)
+smalt = lines("11111111 11111001 22111111 11111111 11112211 11111111 11001111 11111111")
+acid = lines("11121111 11222111 21111122 11111221 11121111 22111221 11111112 11222111")
 # Register the rolling shutter's ribs across columns. The central band
 # alone uses the amber palette, with black hazard bars that wrap at x=8.
-doorplate = lines("21122222 21122222 21122222 21122222 21122222 21122222 21122222 21122221")
-doorline = lines("11112222 12112222 12112222 11112222 11112222 11112222 11112222 21122222")
-grating = lines("11112222 12112222 11112222 11111111 22222222 22222222 22222222 21122222")
-warning = lines("11111111 00000000 00003332 00033320 00333200 03332000 33320000 00000000")
+doorplate = skin
+doorline = lines(
+    "22222222 22222222 22222222 22222222 22222222 22222222 22222222 11111111"
+)
+grating = lines(
+    "22222222 22222222 11111111 22222222 22222222 22222222 22222222 22222222"
+)
+warning = lines(
+    "22222222 00000000 00003332 00033320 00333200 03332000 33320000 00000000"
+)
 crag = lines("22222222 22212222 22222222 22122221 22222222 12222222 22222122 22222222")
 hills = lines("11111111 11011111 11000111 11101110 11111101 11111111 11101111 11111110")
-bank = lines("22222222 22212222 22222222 22222222 22222222 22222212 22222222 22222222")
-collar = lines("11111110 11111110 11111110 11111110 11111110 11111110 11111110 00000000")
-vent = lines("11111111 11111111 10000011 11111111 10000011 11111111 11111111 00000000")
-trim_plate = lines("33333332 22222221 22222221 22222221 22222221 22222221 22222221 11111110")
+bank = lines("22222222 22222222 21222222 22222222 22222222 22222222 22222222 22222222")
+collar = lines(
+    "01111100 01111100 01111100 01111100 01111100 01111110 11111111 00000000"
+)
+vent = lines("11111111 11111111 10000000 11111111 10000000 11111111 11111111 00000000")
+trim_plate = lines(
+    "22222222 22222221 22222222 22222222 22222222 22222221 22222222 11111111"
+)
 
 plated = wall_light
 # Band 11 marks the top of a step. Preserve its straight edge for the
 # full width. The dark undercut lives inside that same four-pixel band.
-nosing = lines("22222222 11121111 11111111 00000000 11111111 11111111 11111111 11111111")
-moss = matte
-vent_face = lines("00000000 11111111 00000000 00000000 00000000 00000000 00000000 00000000")
-shadow_wall = lines("01111111 01111111 01111111 01111111 01111111 01111111 01111111 01111111")
+nosing = lines(
+    "22222222 22212222 11111111 00000000 11111111 11111211 11111111 12111111"
+)
+moss = lines("11111111 11111111 11121111 11111111 01111111 11111111 11111111 11111111")
+vent_face = lines(
+    "00000000 11111111 00000000 00000000 00000000 00000000 00000000 00000000"
+)
+shadow_wall = lines(
+    "01111111 01111111 01111111 01111111 01111111 01111111 01111111 01111111"
+)
 
 
 # The packer already chooses joint, body and inset rows. Place fasteners
 # along seams only. Distant wall profiles use plain metal, and partial
 # tiles keep the ray's exact four-line silhouette.
-iron_joint = lines("11111111 11111111 11111111 11111111 11111111 11111111 11111111 01111110")
-alloy_joint = lines("22222222 22222222 22222222 22222222 22222222 22222222 22222222 11211111")
-bronze_joint = lines("12222221 12222221 12222221 12222221 12222221 12222221 12222221 11111110")
-rail = lines("21111110 21112110 21110110 21111110 21111110 21111110 21111110 11111110")
-stanchion = lines("01111000 01111000 01111000 01111000 01111000 01111000 01111000 01111000")
+iron_joint = lines(
+    "11111111 11111111 11111111 11111111 11111111 11111111 11111111 01111110"
+)
+alloy_joint = doorline
+bronze_joint = lines(
+    "12222221 12222221 12222221 12222221 12222221 12222221 11222211 00000000"
+)
+rail = lines("01121110 01000110 01222110 01121110 01121110 01121110 01000110 01111110")
+stanchion = lines(
+    "01111000 01121000 01111000 01111000 01111000 01111000 01111000 01111000"
+)
 inset = lines("22222222 11111111 10000001 11111111 10000001 11111111 11111111 00000000")
-brass = lines("12222221 12222221 11222221 12222221 12222221 12222221 12222221 12222221")
-shutter = lines("21122222 21122222 21122222 11111111 22222222 21122222 21122222 21122222")
-shutter_lip = lines("22222222 11111111 11111111 00000000 11111111 12222221 11111111 00000000")
+brass = lines("12222221 12222221 12222221 12222221 12222221 12222121 12222221 12222221")
+shutter = lines(
+    "22222222 22222222 22222222 11111111 11211111 22222222 22222222 22222222"
+)
+shutter_lip = lines(
+    "22222222 11111111 11111111 00000000 01111111 11111111 11111111 00000000"
+)
 # A projected door seam (ink 3) can occupy either half. Keep the
 # dark joint at the shared boundary when neighboring samples disagree.
-door_upper = lines("22222221 22222221 11111111 00000000 11111111 11111111 11111111 11111111")
-door_lower = lines("11111111 11111111 11111111 00000000 11111111 22222221 22222221 22222221")
+door_upper = lines(
+    "22222221 22222221 11111111 00000000 11111111 11111111 11111111 11111111"
+)
+door_lower = lines(
+    "11111111 11111111 11111111 00000000 11111111 22222221 22222221 22222221"
+)
 # Keep the horizontal planes quiet. A broken seam on the deck is
 # deliberately dimmer than the continuous highlight on a vertical step.
-paving = lines("11111111 11111111 11111111 11111111 11111111 11111011 11111111 11111111")
-stone = skin
-deck = lines("11111111 11111111 11111111 11111111 11111111 11111111 11111111 01111111")
-ledge = lines("22222222 22222222 22222222 22222222 22222222 11111121 11111111 00000000")
-basin = lines("11111111 11112111 11111111 11111111 11111111 11111111 21111111 11111111")
-far_panel = lines("11111110 11111110 11111110 11111110 11111110 11111110 11111110 01111110")
-tarmac = lines("11111111 11111111 11111111 11111111 11111111 11111101 11111111 11111111")
+paving = lines(
+    "11111111 11111111 11111111 11111111 11111121 11111111 11111111 11111111"
+)
+stone = lines("22122222 22222222 22212222 22222222 22222222 21222222 22222222 22222222")
+deck = lines("11111111 11111111 21111111 11111111 11112111 11111111 11111111 10111111")
+ledge = lines("22222222 22222212 22122222 22222222 22222222 11111111 11111111 00000000")
+basin = lines("11111111 11011111 11112211 11111111 11111111 11111110 11121111 11111111")
+tarmac = lines(
+    "11111111 11111101 11111111 11111111 11111111 11111111 11111111 11111111"
+)
+
+
+tile_shadow = lines(
+    "11111111 11111111 11111111 11101111 11111111 11111111 11111111 11111111"
+)
+panel = lines("21111111 21111111 21111111 21111101 21111111 21111111 21111111 21111111")
+pillar = lines(
+    "01211110 01211110 01211110 01211110 01211110 01211110 01211110 01211110"
+)
+column = lines(
+    "01111110 01111110 01111110 01111110 01111110 01111110 01111110 01111110"
+)
+alloy_rib = lines(
+    "01222211 01222211 01222211 01222211 01222211 01222211 01222211 01222211"
+)
+alloy_vent = lines(
+    "11111111 12222221 11000011 12222221 11000011 12222221 11111111 11111111"
+)
+patina = lines(
+    "01111110 01111110 01111110 01110110 01111110 01111110 01111110 01111110"
+)
+oxide = shadow_wall
+rivet = lines("01111110 02122210 01000210 01010210 01000210 01111210 01222210 01111110")
+trim_rib = lines(
+    "11111111 12111111 10111111 11111111 11111111 11111111 22222222 00000000"
+)
+lamp_housing = lines(
+    "11111111 22222222 33333333 33333333 33333333 33333333 33333333 22222222"
+)
+lift = lines("11222110 11222110 11222110 11222110 11222110 11222110 11222110 11222110")
+lift_joint = lines(
+    "11222111 11222121 11111121 11000121 11112121 11222121 11222121 11222111"
+)
+lift_lock = lines(
+    "11111111 10000001 10222201 10222201 10000001 11111111 10000001 00000000"
+)
+lift_bolt = lines(
+    "11222111 11222110 11000110 11211110 11000110 11222110 11222110 11222111"
+)
+duct = lines("11111111 11111111 11222211 11000011 11222211 11000011 11111111 11111111")
+sill = lines("11111111 11111111 11111111 11111111 11111111 11111111 11111111 00000000")
+
+
+# Recessed stone returns carry chipped edges, inset joints and a broad face.
+masonry = matte
+ashlar = lines(
+    "11111111 11111111 11111111 11111111 11111111 11111111 11011111 00000000"
+)
+stone_face = lines(
+    "00000000 11110111 11111111 11111111 11111111 11111111 11111111 11111111"
+)
 
 
 def finish(body, palette, joint=None, inset=None):
@@ -237,16 +373,16 @@ def finish(body, palette, joint=None, inset=None):
     )
 
 
-dark = finish(blend[0][0], 5, vent_face)
+dark = finish(blend(0, 0), 5, vent_face)
 iron = finish(matte, 5, oblique)
 shadow = finish(shadow_wall, 5, oblique)
 bright = finish(skin, 5, block_seam)
 sage = finish(skin, 5, wall_light)
 silver = finish(skin, 2, block_seam)
-earth = finish(far_panel, 1, oblique)
+earth = finish(brushed, 1, bronze_joint)
 panels = finish(server, 3, scanner, led)
 green = finish(recess, 0, collar)
-lit = finish(light_strip, 2)
+lit = finish(light_strip, 2, lamp_housing)
 ferrous = finish(matte, 5, iron_joint)
 aluminum = finish(skin, 2, alloy_joint)
 casing = finish(brushed, 1, bronze_joint, brass)
@@ -254,7 +390,7 @@ cabinet = finish(matte, 5, vent, inset)
 # Each entry gives a post or recess, the two near wall directions, then
 # their distance-attenuated versions. The wall can be across an open door.
 walls = [
-    (dark, ferrous, finish(skin, 5, alloy_joint), shadow, iron),
+    (dark, ferrous, finish(matte, 5, trim_rib), shadow, iron),
     (ferrous, lit, aluminum, lit, silver),
     (
         green,
@@ -264,11 +400,11 @@ walls = [
         finish(stanchion, 0, oblique),
     ),
     (panels, panels, cabinet, panels, panels),
-    (shadow, dark, ferrous, shadow, iron),
+    (shadow, dark, finish(skin, 5, block_seam, alloy_joint), shadow, iron),
     (
         ferrous,
         finish(plated, 2, bronze_joint),
-        finish(skin, 2, trim_plate, alloy_joint),
+        finish(skin, 5, trim_plate, alloy_joint),
         finish(steel, 2),
         finish(steel, 2),
     ),
@@ -283,9 +419,22 @@ ribs = [
     finish(recess, 0),
     finish(rebar, 5),
     dark,
-    finish(copper, 1),
+    finish(copper, 1, rail),
     finish(rebar, 1),
-    finish(copper, 1),
+    finish(alloy_rib, 2, trim_plate, bronze_joint),
+]
+
+
+# Recesses flank the raised ribs and have separate end caps.
+reveals = [
+    (finish(panel, 5, trim_rib), finish(matte, 5, iron_joint, duct)),
+    (lit, finish(skin, 2, alloy_joint, doorline)),
+    (finish(oxide, 0, collar), finish(patina, 0, collar)),
+    (finish(scanner, 3, server, led), cabinet),
+    (finish(masonry, 5, ashlar, stone_face), finish(pillar, 5, rail)),
+    (finish(skin, 5, alloy_joint), finish(skin, 5, alloy_joint, alloy_vent)),
+    (finish(brushed, 1, bronze_joint), finish(brushed, 1, bronze_joint, brass)),
+    (finish(skin, 5, wall_light), finish(brushed, 5, trim_plate, bronze_joint)),
 ]
 
 
@@ -293,13 +442,26 @@ ribs = [
 # 94/95 place the same trim in the upper or lower four lines. 34/35
 # indicate distant faces. C0 is an enclosed stair ceiling.
 def surface(u, v, profile):
+    # Recesses on a wall and runners on a moving door are selected by
+    # the hit coordinate along the face. They keep the direction or
+    # door slab code on clipped half-tiles.
+    if u == 1 and v in (4, 5):
+        return reveals[profile][v - 4]
+    if u == 1 and v in (14, 15):
+        if profile == 5:
+            return finish(column, 1, rivet, rail)
+        if v == 14:
+            return lift_joint, lift, lift_lock, 2, 4
+        return finish(lift, 2, lift_bolt, lift_joint)
     if (u, v) in ((5, 4), (4, 5)):
-        if profile == 1 and v == 5:
-            return finish(plated, 2)
+        if profile == 1:
+            return (
+                finish(brushed, 2, bronze_joint) if v == 5 else finish(lamp_housing, 2)
+            )
         return ribs[profile]
     if u in (6, 9) and v in (4, 5):
         if profile == 1:
-            return lit if v == 4 else silver
+            return lit if v == 4 else aluminum
         if profile == 3:
             return panels if v == 4 else cabinet
         palette, level = edge_tones[profile]
@@ -315,12 +477,22 @@ def surface(u, v, profile):
         return finish(crag, 5)
     if u == 7 and v == 8:
         return finish(hills, 5)
+    # Use a darker door against light alloy so the frame stays distinct.
+    if profile == 5 and (u >= 14 or v >= 14):
+        if u == v == 14:
+            return finish(duct, 1, sill)
+        if u == 3 or v == 3:
+            return finish(sill, 1)
+        if u >= 14 and v >= 14:
+            return finish(matte, 1, sill, matte)
     if u >= 14 and v >= 14:
         if u == v == 14:
             return grating, grating, warning, 2, 1
         if u == v == 15:
-            return finish(doorplate, 2, doorline)
-        return finish(shutter if u == 15 else grating, 2)
+            return finish(doorplate, 2, doorline, alloy_joint)
+        return finish(
+            shutter if u == 15 else grating, 2, block_seam if u == 15 else shutter
+        )
     if u >= 14 and v == 3:
         return finish(door_upper, 2)
     if u == 3 and v >= 14:
@@ -330,15 +502,15 @@ def surface(u, v, profile):
     if (u, v) == (12, 0):
         return finish(moss, 0)
     if u == v == 7:
-        return finish(blend[0][0], 5)
+        return finish(blend(0, 0), 5)
     # A single CGB tile can only use one palette. The olive middle
     # shade doubles as the dry bank on a four-line liquid boundary.
     if u == 10 and v in (6, 9):
-        return finish(blend[4][2], 0)
+        return finish(blend(4, 2), 0)
     if u in (6, 9) and v == 10:
-        return finish(blend[2][4], 0)
+        return finish(blend(2, 4), 0)
     if (u, v) == (6, 2):
-        return finish(blend[2][4], 1)
+        return finish(blend(2, 4), 1)
     # The same lip can land on either half of the tile over tall walls.
     if u == 11 and v in (3, 6):
         return finish(nosing, 1)
@@ -352,13 +524,13 @@ def surface(u, v, profile):
         if 3 <= u <= 5:
             return walls[profile][u - 3]
         if u == 0:
-            return finish(matte, 5)
+            return finish(tile_shadow, 5, matte)
         if u == 2:
             return finish(tarmac, 5, deck)
         if u == 6:
-            return finish(paving, 1)
+            return finish(paving, 1, matte)
         if u == 8:
-            return finish(blend[5][5], 2)
+            return finish(blend(5, 5), 2)
         if u == 9:
             return finish(stone, 1, bank)
         if u == 10:
@@ -418,7 +590,7 @@ def surface(u, v, profile):
             a = 0
         if q != k:
             b = 0
-    t = blend[a][b]
+    t = blend(a, b)
     return t, t, t, k, k
 
 
@@ -435,17 +607,24 @@ for base in range(0, len(rows), 1280):
         if page % 2:
             assert set(values) <= set(range(8, 14))
         else:
-            assert all(0 <= v < 32 or 48 <= v < 128 for v in values)
+            assert all(0 <= v < 32 or 48 <= v < 144 or 224 <= v <= 255 for v in values)
 
 
 # A pair of two-row strips fits in the unused alignment gap. The LCD
 # tilemap has a 32-byte stride, of which only 20 columns are visible.
 # Lines converge toward the horizon. Avoid any full-width highlights
 # here, which would imply a step in an otherwise continuous surface.
-def slab(ceiling, row, slope):
+def slab(ceiling, row, slope, variation):
     image = []
     for y in range(8):
-        line = list("11111111")
+        # A soft, irregular aggregate. Vary the grain across several
+        # patterns so the broad joins remain more visible than the grit.
+        seed = 23 * row + 53 * slope + 71 * int(ceiling) + 97 * y + 177 * variation
+        line = []
+        for x in range(8):
+            seed = (seed * 25173 + 13849) & 65535
+            noise = seed >> 8
+            line.append("0" if noise < 10 else "2" if noise >= 250 else "1")
         if ceiling:
             if y == 0 and row == 1:
                 line = list("00000000")
@@ -472,20 +651,85 @@ def perspective(ceiling):
             joint = row if ceiling else 1 - row
             left = (1 + joint, 6 + joint)
             direction = 1 if x in left else -1 if 19 - x in left else 0
-            strip.append(slab(ceiling, row, direction if ceiling else -direction))
+            phase = 0 if direction else (x * 7 + x // 3) % 5
+            strip.append(
+                slab(ceiling, row, direction if ceiling else -direction, phase)
+            )
     assert len(strip) == 52
     return strip
 
 
 planes = perspective(True) + perspective(False)
+# The switch occupies a framed rectangle. The CGB can mirror the
+# edge tiles, including the single-column variant on a distant wall.
+panel_tiles = [
+    lines("11111111 10111111 11111111 11100000 11100000 11100000 11100000 11100000"),
+    lines("11111111 11111111 11111111 00000000 00000000 00000000 00000000 00000000"),
+    lines("11100000 11100000 11100000 11100000 11100000 11100000 11100000 11100000"),
+    lines("00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000"),
+    lines("11111111 10000001 10000001 10222201 10233201 10222201 10222201 10000001"),
+    lines("11111111 10111111 11111111 11100000 11102222 11102333 11102322 11102322"),
+    lines("11111111 11111111 11111111 00000000 22222222 33333333 22222222 22222222"),
+    lines("11102322 11102322 11102322 11102322 11102322 11102322 11102322 11102322"),
+    lines("22222222 22222222 22222222 22222222 22222222 22222222 22222222 22222222"),
+    lines("11111111 10000001 10000001 10333301 10333301 10333301 10333301 10000001"),
+]
+# Large controls use a separate bolted bezel, track, handle and
+# red/green lamp. Repeat only the interior when the player gets close.
+lever_tiles = [
+    lines("00011111 01222222 02111111 12112222 12121122 12120122 12122221 12122210"),
+    lines("11111111 22222222 11111111 22222222 22222222 11111111 00000000 11111111"),
+    lines("12122210 12122210 12122210 12122210 12122210 12122210 12122210 12122210"),
+    lines("11111111 11111111 11111111 11111111 11111111 11111111 11111111 11111111"),
+    lines("11120000 11120000 11120000 11120000 11120000 11120000 11120000 11120000"),
+    lines("11000000 10222222 12233333 12222222 12222222 11111111 10000000 11000000"),
+    lines("00000000 22222222 33333333 22222222 22222222 11111111 00000000 00000000"),
+    lines("11111111 00000000 00222222 00233333 00222222 00000000 11110000 11110000"),
+    lines("11200021 11200021 11200021 11200021 11200021 11200021 11200021 11200021"),
+    lines("11000011 10222201 10233201 10222201 10000001 11100111 11200211 11200211"),
+    lines("10000001 12333321 12222221 11111111 10000001 11100111 11200211 11200211"),
+    lines("01111110 12122121 11000011 10233201 10222201 10000001 12111121 01111110"),
+]
 patterns = [
     sum(((int(code) >> bit) & 1) << (7 - x) for x, code in enumerate(scan))
     for image in tiles
     for scan in image
     for bit in (0, 1)
 ]
-print(len(tiles), "Fast Play tiles used of 112")
-patterns.extend([0] * (112 * 16 - len(patterns)))
+print(len(tiles), "Fast Play tiles used of 160")
+patterns.extend([0] * (160 * 16 - len(patterns)))
+extra = header + array("fast_extra", patterns[112 * 16 :])
+extra += array("fast_panel_ids", panel_tiles)
+extra += array("fast_lever_ids", lever_tiles)
+# Only full tiles on a wall, door or high step can accept a switch.
+hosts = (
+    0x14,
+    0x15,
+    0x1E,
+    0x1F,
+    0x33,
+    0x34,
+    0x35,
+    0x44,
+    0x45,
+    0x54,
+    0x55,
+    0x64,
+    0x65,
+    0x94,
+    0x95,
+    0x3E,
+    0x3F,
+    0xE3,
+    0xF3,
+    0xEE,
+    0xEF,
+    0xFE,
+    0xFF,
+)
+extra += array("fast_panel_host", [int(i in hosts) for i in range(256)])
+(inc / "fast_detail.inc").write_text(extra)
+patterns = patterns[: 112 * 16]
 
 
 # Pad the first lookup to a page on the current compiler. The renderer also
@@ -496,8 +740,9 @@ assert len(planes) <= pad < 256
 out += array("fast_pairs", [0] * (pad - len(planes)) + planes + rows)
 
 out += "static const uint16_t fast_colors[]={\n"
-daylight = [(3, 3, 3), (10, 10, 9), (14, 14, 13), (21, 21, 20)]
-for palette in (*palettes.values(), daylight):
+daylight = [(5, 5, 4), (10, 10, 9), (13, 14, 12), (19, 20, 17)]
+indirect = [(2, 2, 2), (5, 5, 5), (9, 9, 8), (14, 14, 12)]
+for palette in (*palettes.values(), daylight, indirect):
     out += "    " + ",".join(f"RGB({r},{g},{b})" for r, g, b in palette) + ",\n"
 out += "};\n"
 out += array("fast_shapes", patterns)

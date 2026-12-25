@@ -824,8 +824,68 @@ static void raster(void) NAKED {
     ld a,(hl)
     ld b,#0
     call 60205$
-    ld a,#28
     ld c,#6
+    ld a,(#_geometry_only)
+    or a
+    jr nz,61304$
+    ; The part below a shut panel can itself be a raised barrier.
+    ; Use wall stone on a high sill, never the horizontal paving ink.
+    call 61300$
+    and #63
+    ld b,a
+    ldh a,(#0xff9d)
+    ld l,a
+    ld h,#0xd8
+    ldh a,(#0xffa2)
+    add #19
+    cp (hl)
+    jr nc,61301$
+    ld c,#0x14
+    ld a,b
+    cp #10
+    jr nc,61301$
+    inc c
+61301$:
+    ; Add a vertical runner in wall coordinates. Only whole door tiles
+    ; qualify. A changed cached post must never seed the next column.
+    ld a,b
+    sub #8
+    cp #14
+    jr nc,61304$
+    ld a,(#0xd422)
+    inc a
+    and #254
+    ld e,a
+    ldh a,(#0xffa0)
+    sub e
+    jr c,61304$
+    srl a
+    jr z,61304$
+    ld b,a
+    ld a,#255
+    ld (#0xd420),a
+    ldh a,(#0xffa9)
+    add e
+    ld l,a
+    ldh a,(#0xffaa)
+    adc #0
+    ld h,a
+61302$:
+    ld a,(hl+)
+    cp #14
+    jr c,61303$
+    ld a,(hl)
+    cp #14
+    jr c,61303$
+    dec hl
+    ld (hl),#1
+    inc hl
+61303$:
+    inc hl
+    dec b
+    jr nz,61302$
+61304$:
+    ld a,#28
     call 60150$
     jp 60120$
 60109$:
@@ -842,30 +902,13 @@ static void raster(void) NAKED {
     jr 60117$
 60812$:
     ld c,#5
+    call 61300$
+    ld b,a
     ldh a,(#0xffa6)
     or a
-    ldh a,(#0xffc0)
-    jr nz,60111$
+    jr nz,61305$
     dec c
-    bit 1,a
-    ldh a,(#0xffa7)
-    jr z,60112$
-    cpl
-60112$:
-    ld b,a
-    ldh a,(#0xffad)
-    jr 60114$
-60111$:
-    bit 0,a
-    ldh a,(#0xffa7)
-    jr z,60113$
-    cpl
-60113$:
-    ld b,a
-    ldh a,(#0xffac)
-60114$:
-    add b
-    ld b,a
+61305$:
     ldh a,(#0xffa3)
     cp #55
     jr nc,60115$
@@ -876,7 +919,14 @@ static void raster(void) NAKED {
     ld a,b
     and #63
     cp #12
+    jr c,61306$
+    cp #28
     jr nc,60117$
+    ; A second part of the 64-unit panel has its own recessed face.
+    ; Keep the low nibble for the clipped first and last half tiles.
+    set 4,c
+    jr 60117$
+61306$:
     ld a,c
     cp #5
     ld c,#0x54
@@ -1176,6 +1226,32 @@ static void raster(void) NAKED {
     jp c,60100$
     xor a
     ld (#0x4000),a
+    ret
+
+    ; Recover the low byte of the hit along the wall tangent.
+61300$:
+    ldh a,(#0xffa6)
+    or a
+    ldh a,(#0xffc0)
+    jr nz,60111$
+    bit 1,a
+    ldh a,(#0xffa7)
+    jr z,60112$
+    cpl
+60112$:
+    ld b,a
+    ldh a,(#0xffad)
+    jr 60114$
+60111$:
+    bit 0,a
+    ldh a,(#0xffa7)
+    jr z,60113$
+    cpl
+60113$:
+    ld b,a
+    ldh a,(#0xffac)
+60114$:
+    add b
     ret
 
     ; Active doors have an extra two world units of travel per command

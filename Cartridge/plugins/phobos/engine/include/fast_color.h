@@ -153,10 +153,11 @@ static void pack_fast_color(void) {
     const uint8_t *index=fast_pairs+FAST_INK_PAD;
     /* Sector lighting uses the two low bits. Only the neutral material
        ramp changes. Never relight the HUD, actors, liquid or hazard bands. */
-    uint8_t bright=(SECT[G.zone].light_ramp & 3u)==3u;
+    uint8_t light=SECT[G.zone].light_ramp & 3u;
+    uint8_t bright=light<2u ? 0u : (light==3u ? 1u : 2u);
     if (bright!=G.fast_bright) {
         G.fast_bright=bright;
-        set_bkg_palette(5,1,fast_colors+(bright ? 20u : 16u));
+        set_bkg_palette(5,1,fast_colors+16u+4u*bright);
     }
     if (((uint16_t)index & 255u)==0) {
         pack_fast_aligned((uint16_t)index>>8);

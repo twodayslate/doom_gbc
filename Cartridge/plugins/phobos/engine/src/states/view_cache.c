@@ -11,6 +11,7 @@
 #define LAST_CX (*(int16_t *)0xb1f6u)
 #define LAST_CY (*(int16_t *)0xb1f8u)
 #define LAST_FLOOR (*(int16_t *)0xd524u)
+void load_fast_details(void) BANKED;
 void prepare_view(void) BANKED {
     int8_t floor = G.view_floor;
     if (floor != LAST_FLOOR || G.redraw == 1) {
@@ -58,6 +59,7 @@ void prepare_render_buffers(void) BANKED {
     if (!geometry_only) load_view_art();
     if (view_mode==VIEW_FAST) {
         install_fast_color();
+        load_fast_details();
         SWITCH_RAM(1);
         FLAT_FACE_WRITER[0]=255;
         /* Fast Play owns the detailed ray extension pages in SRAM1.
@@ -199,7 +201,10 @@ retry_window:
            The canvas ends before the player's collision-line cache. */
         POST_WIDTH=1;
         if (geometry_only) geometry_source_pack();
-        else pack_fast_color();
+        else {
+            pack_fast_color();
+            draw_switches();
+        }
         if (!geometry_only) {
             /* Hardware sprites and overflow share the same depth pairs.
                This page has no leased plane palette or deferred edge work. */

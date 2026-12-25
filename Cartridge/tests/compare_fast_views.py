@@ -36,14 +36,25 @@ def captures(data, wad, rooms):
         if n == 1 and rooms:
             for name, x, y, angle, opened in CASES:
                 views.append(
-                    (name, x - level.ox, level.oy - y, angle, opened, range(len(level.actors)))
+                    (
+                        name,
+                        x - level.ox,
+                        level.oy - y,
+                        angle,
+                        opened,
+                        range(len(level.actors)),
+                    )
                 )
         cam = Camera(data, level, n, sound=False, readiness_refreshes=900)
         try:
             for name, x, y, angle, opened, hidden in views:
                 gb = cam.view(x, y, angle, 5, hidden=hidden, opened=opened)
                 gb.tick(6, True)
-                assert (position(gb), gb.memory[0xC197], gb.memory[0xC2FF]) == ((x, y), angle, 5)
+                assert (position(gb), gb.memory[0xC197], gb.memory[0xC2FF]) == (
+                    (x, y),
+                    angle,
+                    5,
+                )
                 frames[name] = gb.screen.image.convert("RGB").crop((0, 0, 160, 112))
         finally:
             cam.gb.stop(save=False)
@@ -85,19 +96,26 @@ def font(size):
     return ImageFont.load_default(size=size)
 
 
-def sheet(dst, frames, names, scale=2):
+def sheet(dst, frames, names, labels, scale=2):
     w, h = 160 * scale, 112 * scale
     step = h + 55
     panel = Image.new("RGB", (3 * w + 80, 76 + step * len(names)), "#111724")
     draw = ImageDraw.Draw(panel)
-    for i, label in enumerate(("PC reference", "Fast Play   /   v84", "Fast Play   /   v85")):
+    for i, label in enumerate(("PC reference", *labels)):
         left = 20 + i * (w + 20)
-        draw.text((left, 16), label, font=font(24), fill="#68e1cc" if i == 2 else "#f0f4ff")
+        draw.text(
+            (left, 16), label, font=font(24), fill="#68e1cc" if i == 2 else "#f0f4ff"
+        )
         for j, key in enumerate(names):
             top = 52 + step * j
             if not i:
-                draw.text((left, top + 5), NAMES.get(key, key), font=font(19), fill="#b2c2da")
-            panel.paste(frames[i][key].resize((w, h), Image.Resampling.NEAREST), (left, top + 32))
+                draw.text(
+                    (left, top + 5), NAMES.get(key, key), font=font(19), fill="#b2c2da"
+                )
+            panel.paste(
+                frames[i][key].resize((w, h), Image.Resampling.NEAREST),
+                (left, top + 32),
+            )
     panel.save(dst)
 
 
@@ -133,29 +151,35 @@ def main(args):
     out.mkdir(parents=True, exist_ok=True)
     wad = Wad(args.wad)
     pc = references(args.rooms)
+    labels = [f"Fast Play   /   {v}" for v in args.labels]
     frames = [pc]
     for path in (args.before, args.after):
         data = path.read_bytes()
         print(path, hashlib.sha256(data).hexdigest())
         frames.append(captures(data, wad, args.rooms is not None))
         if args.benchmark:
-            benchmark(data, wad, out / ("before.csv" if len(frames) == 2 else "after.csv"))
+            benchmark(
+                data, wad, out / ("before.csv" if len(frames) == 2 else "after.csv")
+            )
     with (out / "views.csv").open("w", newline="") as stream:
         csvout = csv.writer(stream)
-        csvout.writerow(["view", "before_rgb", "before_tile", "after_rgb", "after_tile"])
+        csvout.writerow(
+            ["view", "before_rgb", "before_tile", "after_rgb", "after_tile"]
+        )
         values = []
         for name, ref in pc.items():
             row = [n for run in frames[1:] for n in errors(ref, run[name])]
             csvout.writerow([name, *row])
             values.append(row)
         print("Mean errors", np.mean(values, axis=0))
-    sheet(out / "episode.png", frames, [f"E1M{i}" for i in range(1, 10)])
+    sheet(out / "episode.png", frames, [f"E1M{i}" for i in range(1, 10)], labels)
     if args.rooms is not None:
-        sheet(out / "hangar.png", frames, ["E1M1", *NAMES])
+        sheet(out / "hangar.png", frames, ["E1M1", *NAMES], labels)
         sheet(
             out / "highlights.png",
             frames,
-            ["E1M1", "stairs-bottom", "toxic-walkway", "door-open", "computer"],
+            ["door-closed", "E1M7", "E1M8", "computer", "toxic-walkway", "stairs-top"],
+            labels,
             3,
         )
 
@@ -165,9 +189,16 @@ if __name__ == "__main__":
     for key in ("before", "after", "wad", "out"):
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument(
-        "--rooms", type=Path, help="Local directory of room captures and camera manifest"
+        "--rooms",
+        type=Path,
+        help="Local directory of room captures and camera manifest",
     )
     parser.add_argument(
-        "--benchmark", action="store_true", help="Run five movement and firing routes per map"
+        "--benchmark",
+        action="store_true",
+        help="Run five movement and firing routes per map",
+    )
+    parser.add_argument(
+        "--labels", nargs=2, default=("Before", "After"), metavar=("BEFORE", "AFTER")
     )
     main(parser.parse_args())
