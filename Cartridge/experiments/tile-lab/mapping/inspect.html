@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hangar • Shared Tiles comparison</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101214;color:#f2f1eb;font:16px/1.45 system-ui;margin:0}
+main{max-width:clamp(470px,calc(111vh - 300px),870px);margin:2vh auto;padding:0 20px 40px}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.2;margin:5px 0 18px}
+small{letter-spacing:2px;color:#73dbcb;font-weight:650;font-size:11px}
+nav,header,footer{display:flex;gap:8px;align-items:center;margin:10px 0}
+select,button{color:inherit;min-height:42px;min-width:0;background:#24272c;border:1px solid #484b52;border-radius:7px;padding:7px 11px;font:inherit}
+button{cursor:pointer}select{flex:1}button[aria-pressed=true]{border-color:#6cdbcb;color:#96eee2;background:#19352f}
+header,footer{justify-content:space-between;font-weight:600;font-size:14px}
+header span:last-child,footer span:last-child{color:#7ee2d1}
+section{position:relative;overflow:hidden;border:1px solid #4a4d50;cursor:ew-resize;touch-action:pan-y;user-select:none}
+img{width:100%;display:block;image-rendering:pixelated}
+#top{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+i{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#eee;pointer-events:none}
+input{width:100%;margin:0;height:32px;accent-color:#7ee2d1;cursor:ew-resize}
+p{font-size:15px;color:#bfc4ca}footer{margin-top:0}
+@media(max-width:540px){main{padding:0 10px}button,select{font-size:13px;padding:5px 8px}p{font-size:14px}}
+</style>
+<main>
+<small>HANGAR &nbsp; / &nbsp; GAME BOY COLOR</small>
+<h1>What a cached view changes</h1>
+<nav>
+<button id="prev" aria-label="Previous view">←</button>
+<select aria-label="Camera" id="pose"></select>
+<button id="next" aria-label="Next view">→</button>
+</nav>
+<nav><button id="full">Gameplay</button><button id="bg">Background</button><button id="pc">PC comparison</button></nav>
+<header><span id="left"></span><span>Cached on cartridge</span></header>
+<section id="pair"><img id="back" draggable="false" alt="Cached view"><img id="top" draggable="false" alt="Comparison view"><i id="line"></i></section>
+<input id="cut" type="range" value="50" aria-label="Move comparison boundary">
+<footer><span>← All cached</span><span id="right"></span></footer>
+<p id="hint"></p>
+<p>The test ROM stores the desktop projector’s tile choices at 21 camera positions and headings. All 21 reproduced the full desktop image in PyBoy. The other 116 locations in the background test used the ordinary renderer. The PC comparison averages each 4 × 4 block of the original image before resizing it to the playfield.</p>
+</main>
+<script>
+const frames=FRAME_DATA;
+const el=id=>document.getElementById(id);
+let mode="full";
+function render(){
+ const row=frames[el('pose').selectedIndex], game=mode==='full';
+ el('left').textContent=mode==='pc'?'PC reference':'Current cartridge';
+ el('right').textContent='All '+el('left').textContent.toLowerCase()+' →';
+ el('back').src=game?row.cache:row.newBG;
+ el('top').src=game?row.old:mode==='pc'?row.ref:row.oldBG;
+ el('hint').textContent=row.note;
+ for (const id of ['full','bg','pc']) el(id).setAttribute('aria-pressed',id===mode);
+}
+for (let i=0;i<frames.length;i++)el('pose').add(new Option(frames[i].name,i));
+el('pose').onchange=render;
+for (const id of ['full','bg','pc'])el(id).onclick=()=>{mode=id;render()};
+function step(n){el('pose').selectedIndex=(el('pose').selectedIndex+n+frames.length)%frames.length;render()}
+el('prev').onclick=()=>step(-1);
+el('next').onclick=()=>step(1);
+el('cut').oninput=()=>{const x=+el('cut').value;el('top').style.clipPath='inset(0 '+(100-x)+'% 0 0)';el('line').style.left=x+'%'};
+const pair=el('pair');
+function slide(e){
+ const bounds=pair.getBoundingClientRect();
+ el('cut').value=100*(e.clientX-bounds.left)/bounds.width;
+ el('cut').oninput();
+}
+pair.onpointerdown=e=>{pair.setPointerCapture(e.pointerId);slide(e)};
+pair.onpointermove=e=>{if(pair.hasPointerCapture(e.pointerId))slide(e)};
+render();
+</script>
+</html>
