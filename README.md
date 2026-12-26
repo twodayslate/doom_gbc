@@ -26,6 +26,8 @@ The [multi-height column tests](Cartridge/experiments/tile-lab/relay/posts/READM
 
 The [Hangar rasterizer trials](Cartridge/experiments/tile-lab/relay/raster/README.md) skip hidden ceilings and reduce repeated work on wall columns. Raster time fell 15.38%, with the six-route average up from 18.32 to 19.28 FPS. The first-level replay kept identical backgrounds and 100% cache coverage.
 
+The [Hangar tile writer](Cartridge/experiments/tile-lab/relay/writer/README.md) checks consecutive wall tiles and calculates edge shading only when needed. It uses 14.3% fewer writer cycles. The six-route average rose from 19.28 to 19.51 FPS, with the stair climb up from 14.34 to 15.13 FPS. All 394 fixed views and 1,734 replay maps matched.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.

@@ -1,0 +1,11 @@
+build,step,keys,refreshes,flips,fps,overflow,wide,grid,live
+before,1,up,210,81,23.038,0,81,0,0
+before,2,right+a,150,72,28.669,0,72,0,0
+before,3,up+right,150,55,21.9,0,1,55,0
+before,4,up,150,35,13.936,0,0,34,0
+before,5,left+a,150,55,21.9,0,0,56,0
+after,1,up,210,81,23.038,0,81,0,0
+after,2,right+a,150,72,28.669,0,72,0,0
+after,3,up+right,150,56,22.298,0,1,56,0
+after,4,up,150,36,14.335,0,0,35,0
+after,5,left+a,150,56,22.298,0,0,57,0
