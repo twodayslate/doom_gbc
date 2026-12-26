@@ -391,10 +391,10 @@ static void cast(void) NAKED {
     ld a,(hl+)
     ld h,(hl)
     ld l,a
-    ldh a,(#0xffe6)
-    ld e,a
-    ld a,l
-    sub e
+    ; The mapped crossing program and intersection table stay fixed
+    ; for the ray. Patch their bases into the WRAM copy once per ray.
+60006$:
+    sub #0
     ld e,a
     ld a,l
     sub #5
@@ -409,10 +409,8 @@ static void cast(void) NAKED {
     ld l,e
     ld e,(hl)
     ld d,#0
-    ld hl,#0xfff2
-    ld a,(hl+)
-    ld h,(hl)
-    ld l,a
+60007$:
+    ld hl,#0
     add hl,de
     ld d,#0xd7
     ldh a,(#0xff9c)
@@ -454,26 +452,23 @@ static void cast(void) NAKED {
     ld a,#253
 60008$:
     ld (de),a
-    pop de
-    pop bc
-    pop hl
-    inc sp
-    inc sp
+    ; A terminal crossing never resumes the compiled ray. Drop
+    ; its saved strides, grid pointer and nested return address.
+    add sp,#8
     ldh a,(#__current_bank)
-    call _pcm_restore_render_bank
-    ret
+    jp _pcm_restore_render_bank
 60001$:
     ld a,e
-    ldh (#0xffe6),a
+    ld (#(0xd600+60006$-_cast+1)),a
     ld (#(0xd600+60002$-_cast+1)),a
     ld a,d
     ld (#(0xd600+60002$-_cast+2)),a
     ld hl,#480
     add hl,de
     ld a,l
-    ldh (#0xfff2),a
+    ld (#(0xd600+60007$-_cast+1)),a
     ld a,h
-    ldh (#0xfff3),a
+    ld (#(0xd600+60007$-_cast+2)),a
     ld h,b
     ld l,c
     ldh a,(#0xffc0)
@@ -674,6 +669,7 @@ static void raster(void) NAKED {
     ld e,(hl)
     inc l
     ld a,(hl+)
+    ld c,a
     ldh (#0xffa6),a
     ld a,(hl+)
     ldh (#0xffa7),a
@@ -689,8 +685,6 @@ static void raster(void) NAKED {
     cp #61
     jr nc,60128$
     ld b,a
-    ldh a,(#0xffa6)
-    ld c,a
     ldh a,(#0xffb6)
     cp c
     ld a,b
@@ -713,16 +707,15 @@ static void raster(void) NAKED {
     ldh a,(#0xffaf)
     cp #253
     jp nc,60108$
-    ld e,a
+    ld c,a
     ldh a,(#0xffa4)
     ld l,a
     ld h,#0xd9
-    ld a,e
     ; A continuous plane can be painted at its next boundary. Skip
     ; its two projections and both interval operations here.
     ld e,l
     ld b,(hl)
-    ld l,a
+    ld l,c
     ld a,(hl)
     cp b
     jr z,60106$
@@ -753,14 +746,14 @@ static void raster(void) NAKED {
     jp 60105$
 60913$:
     push af
-    ld a,(#_geometry_only)
-    or a
-    call z,60300$
+    call 60300$
+    pop af
+    jr c,60914$
+    push af
     call 60144$
     ldh a,(#0xffaf)
     ldh (#0xffa4),a
     pop af
-    jp c,60105$
 60107$:
     ; One height unit is eight world units. Give low steps a thin lit
     ; edge. Treat taller obstructions as vertical masonry.
@@ -774,13 +767,25 @@ static void raster(void) NAKED {
     ld c,#3
     jr nc,60915$
     ld c,#11
+    jr 60915$
+60914$:
+    ; A drop uses the near floor. Reuse the already projected
+    ; support edge and keep the same floor distance calculation.
+    ldh a,(#0xffa2)
+    ld c,a
+    ld a,b
+    sub c
+    add #2
+    ldh (#0xffae),a
+    ldh a,(#0xff9c)
+    ld c,#1
+    call 60160$
+    ldh a,(#0xffaf)
+    ldh (#0xffa4),a
+    jp 60105$
 60915$:
-    push bc
-    ldh a,(#0xffa4)
-    ld l,a
-    ld h,#0xd8
-    call 60140$
-    pop bc
+    ; On a rise the same edge belongs to the far floor.
+    ldh a,(#0xff9c)
     ; On tall risers only, mark an exposed lip above the masonry.
     ; Skip crests hidden behind a nearer ceiling or above the display.
     ld b,a
@@ -904,6 +909,7 @@ static void raster(void) NAKED {
 60812$:
     ld c,#5
     call 61300$
+    ldh (#0xff9c),a
     ld b,a
     ldh a,(#0xffa6)
     or a
@@ -1193,7 +1199,12 @@ static void raster(void) NAKED {
     ld a,l
     add #24
     ld l,a
-    call 61300$
+    ; A solid wall's world coordinate was already computed for its
+    ; joint. A clipped wall, door or distance limit still needs it.
+    ldh a,(#0xffaf)
+    inc a
+    ldh a,(#0xff9c)
+    call nz,61300$
     ld (hl),a
     set 5,l
     ; Only sector 255 is a solid hit. Reject door sills, the
@@ -1540,11 +1551,17 @@ static void raster(void) NAKED {
     xor a
 60302$:
     call 60141$
+    ; FF9C holds the record count until rasterization begins. Reuse
+    ; it for the shared sprite support and visible riser boundary.
+    ldh (#0xff9c),a
     add a
     add a
     ld c,a
     pop af
     ld b,a
+    ld a,(#_geometry_only)
+    or a
+    jr nz,60304$
     ld a,c
     cp #112
     jr nc,60304$
@@ -1610,13 +1627,13 @@ static void raster(void) NAKED {
     jr c,60142$
     ld a,#39
 60142$:
-    srl a
+    ; DE = row * 128 + depth. These seven-bit bins never overflow.
     ld d,a
     ldh a,(#0xffa3)
-    jr nc,60143$
-    or #128
-60143$:
+    add a
     ld e,a
+    srl d
+    rr e
     ld hl,#_bands
     add hl,de
     ld a,(hl)
