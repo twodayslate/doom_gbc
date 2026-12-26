@@ -1,0 +1,5 @@
+build,refreshes,draws,pages,writes,visible_writes,without_flip,latest_flip
+live,1209,219,219,5,4,5,150
+fixed,1209,219,219,5,0,0,150
+steady,1209,223,223,5,0,0,151
+moving,1209,229,229,5,0,0,150

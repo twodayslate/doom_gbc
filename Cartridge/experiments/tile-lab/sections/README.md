@@ -1,5 +1,7 @@
 # Expanding the paired camera cache
 
+See the [movement follow-up](../stability/README.md) for the flashing in this experiment, the regular renderer fix and the 815-view alternative.
+
 ## Findings
 
 The expanded cache fits **773 exact camera and depth pairs** in 8 MiB while keeping all nine missions. This is 2.39 times the previous 324. The green floor fix is also in the regular build. The cache is experimental and requires a separate build. It only accelerates Shared Tiles on the first map.
