@@ -123,20 +123,20 @@ def patterns(src):
                     if key not in keys:
                         keys.append(key)
                     candidates.append((keys.index(key), pal[p][left], pal[p][right]))
-        for l, r in np.ndindex((16, 16)):
+        for lhs, rhs in np.ndindex((16, 16)):
             # Require a material difference and an improvement over keeping
             # the majority tile. No screenshot data is used here.
-            cost = min(split, 8 - split) * np.square(anchors[l] - anchors[r]).sum()
+            cost = min(split, 8 - split) * np.square(anchors[lhs] - anchors[rhs]).sum()
             best = 0
             for k, left, right in candidates:
                 loss = (
-                    split * np.square(anchors[l] - left).sum()
-                    + (8 - split) * np.square(anchors[r] - right).sum()
+                    split * np.square(anchors[lhs] - left).sum()
+                    + (8 - split) * np.square(anchors[rhs] - right).sum()
                 )
                 if loss < cost:
                     best = k
                     cost = loss
-            lookup[split - 1, l, r] = best
+            lookup[split - 1, lhs, rhs] = best
     ids, at = np.array(keys, "u1").T
     return classes, lookup, ids, at
 
@@ -203,7 +203,11 @@ class Width(Glide):
             assert addr + len(code) <= BRIDGE
             return code
         assert name == "fetch.c"
-        dec = (WORLD / "fetch.c").read_text().split("#endif\n    ld a,(#0xd6d4)")[-1]
+        source = (WORLD / "fetch.c").read_text()
+        marker = "#endif\n    ld a,(#0xd6d4)"
+        assert source.count(marker) == 1, "Check the shared record decoder entry"
+        dec = source.split(marker)[1]
+        assert dec.count("    ei\n") == 1, "Check the shared record decoder exit"
         body = "ld a,(#0xd6d4)" + dec.split("    ei\n")[0] + "    ei"
         code = compile_src(name, 0xD600, RECORD_DECODE=body)
         self.offset = len(code)

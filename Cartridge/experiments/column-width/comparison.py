@@ -155,7 +155,7 @@ def verify_baseline(rows):
     print("20-column capture agrees with every prior first-level score.")
 
 
-def sheet(out, refs, frames, rows, keys, scale):
+def sheet(out, refs, frames, rows, keys, scale, *, dense=False):
     """Only enlarge by whole pixels. The PC panel is exactly what was scored."""
     pc = {s.name: pair(s.pc, frames[20][s.name], "pc-4x4")[0] for s in refs}
     values = {
@@ -165,7 +165,7 @@ def sheet(out, refs, frames, rows, keys, scale):
     gap, margin = 10 * scale, 14 * scale
     columns = [
         "PC  /  4×4",
-        "Before  /  20",
+        "20 columns" if dense else "Before  /  20",
         *[f"{w} columns" for w in frames if w != 20],
     ]
     panel_width = len(columns) * (width + gap) - gap + 2 * margin
@@ -178,7 +178,12 @@ def sheet(out, refs, frames, rows, keys, scale):
     def put(x, y, s, size, color=white, anchor="lt"):
         pen.text((x, y), s, font=font(size), fill=color, anchor=anchor)
 
-    put(margin, margin, "First level   /   Column width", 16 + 5 * scale)
+    heading = (
+        "Fixed camera   /   1,024 directions"
+        if dense
+        else "First level   /   Column width"
+    )
+    put(margin, margin, heading, 16 + 5 * scale)
     if len(frames) > 1:
         put(
             panel_width - margin,
@@ -219,6 +224,45 @@ def sheet(out, refs, frames, rows, keys, scale):
     page.save(out)
 
 
+def detail(out, refs, frames):
+    """Use the same 40 × 28 crop in all panels. Locate it without the reference."""
+    keys = ("stairs-top", "toxic-walkway", "computer")
+    source = {s.name: s.pc for s in refs}
+    page = Image.new("RGB", (1080, 86 + len(keys) * 182), "#10151f")
+    pen = ImageDraw.Draw(page)
+
+    def put(x, y, s, size=16, color="#f7f9ff"):
+        pen.text((x, y), s, font=font(size), fill=color, anchor="lt")
+
+    put(20, 18, "Whole-level cache   /   Edge detail", 22)
+    put(662, 22, "40 × 28 crops enlarged 5× with nearest sampling", 16, "#aabbd1")
+    for i, title in enumerate(
+        ["PC  /  4×4", "Before  /  20", "40 columns", "80 columns", "160 columns"]
+    ):
+        put(20 + i * 210, 55, title, 18, "#60e1ca" if not i else "#f7f9ff")
+    for j, k in enumerate(keys):
+        base = frames[20][k]
+        changes = sum(
+            np.any(frames[w][k] != base, axis=2).astype(int) for w in frames if w != 20
+        )
+        windows = np.lib.stride_tricks.sliding_window_view(changes, (28, 40)).sum(
+            (-2, -1)
+        )
+        y, x = np.unravel_index(windows.argmax(), windows.shape)
+        top = 86 + j * 182
+        pen.line((20, top, 1060, top), fill="#334256")
+        put(20, top + 7, TITLE.get(k, k))
+        put(230, top + 7, f"Crop starts at ({x}, {y})", 15, "#aabbd1")
+        pictures = [pair(source[k], base, "pc-4x4")[0], *(frames[w][k] for w in frames)]
+        for i, pic in enumerate(pictures):
+            crop = Image.fromarray(pic[y : y + 28, x : x + 40])
+            page.paste(
+                crop.resize((200, 140), Image.Resampling.NEAREST),
+                (20 + i * 210, top + 29),
+            )
+    page.save(out)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -255,12 +299,13 @@ def main():
     save(OUT / "summary.csv", stats)
     (OUT / "comparison-hashes.txt").write_text("".join(hashes))
     sheet(OUT / "comparisons.png", refs, frames, rows, VIEWS, 2)
+    detail(OUT / "detail.png", refs, frames)
     sheet(
         OUT / "compact.png",
         refs,
         frames,
         rows,
-        ("climb-235", "toxic-walkway", "door-open"),
+        ("stairs-top", "toxic-walkway", "computer"),
         1,
     )
 

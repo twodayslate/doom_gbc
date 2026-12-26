@@ -132,13 +132,13 @@ def lines(sectors=None):
     return np.array(records, dtype=np.float32).T
 
 
-def trace(pos, *, sectors=None, watch=None):
+def trace(pos, *, sectors=None, watch=None, bearings=512):
     sectors = m.sectors if sectors is None else sectors
-    # Two samples per yaw unit. Nearest crossings first, through variable-height
+    # Default to two samples per yaw unit. Nearest crossings first, through variable-height
     # portals. Depth and the nearest rising floor remain separate from the image.
-    t = (np.arange(512) + 0.01) * (math.tau / 512)
+    t = (np.arange(bearings) + 0.01) * (math.tau / bearings)
     rx, ry = (np.tile(a, len(pos)).astype("f")[:, None] for a in (np.cos(t), np.sin(t)))
-    x, y, sec = (np.repeat(col, 512) for col in np.array(pos).T)
+    x, y, sec = (np.repeat(col, bearings) for col in np.array(pos).T)
     heights = np.array([s[:2] for s in sectors])
     floors, ceilings = heights.T
     mats = np.array(
@@ -245,7 +245,7 @@ def trace(pos, *, sectors=None, watch=None):
         visible = passed
         sec = np.where(passed, nxt, sec)
     buf[buf == 255] = STEEL
-    return [q.reshape(len(pos), 512, -1) for q in (buf, z, cap, foot, lip)]
+    return [q.reshape(len(pos), bearings, -1) for q in (buf, z, cap, foot, lip)]
 
 
 if __name__ == "__main__":
