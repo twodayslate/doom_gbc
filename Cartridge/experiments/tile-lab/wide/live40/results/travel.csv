@@ -1,0 +1,5 @@
+build,route,last_move,last_flip,final_x,final_y,pages_to_last_move,fps_to_last_move,fps_150,fps_300
+20,walk,164,165,1856,896,41,14.932,13.936,8.362
+20,stairs,177,180,496,1232,37,12.485,12.344,7.565
+40,walk,166,169,1856,896,23,8.275,7.565,4.778
+40,stairs,176,182,496,1232,21,7.127,6.769,4.38
