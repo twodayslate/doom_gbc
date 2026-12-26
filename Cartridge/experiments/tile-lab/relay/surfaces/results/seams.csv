@@ -1,0 +1,5 @@
+mode,trial,contacts,unmatched,unmatched_pct,seam_match_pct,seam_ink_pct
+shared,before,408306,155016,37.9656,92.4559,9.882
+shared,after,380024,86571,22.7804,92.653,9.9191
+textured,before,408306,155016,37.9656,92.1755,10.1854
+textured,after,380024,86571,22.7804,92.3914,10.1979

@@ -18,6 +18,8 @@ The [full first-level grid](Cartridge/experiments/tile-lab/relay/grid/README.md)
 
 The [cached projection width trials](Cartridge/experiments/tile-lab/relay/columns/README.md) keep full first-level coverage at 20, 40, 80 and 160 columns. The optimized 20-column cartridge preserved every replay frame and raised the six-route mean from 17.25 to 17.92 FPS. The walkthrough, matched PC scores and controller timings explain why the higher widths remain experiments.
 
+The [surface tile trials](Cartridge/experiments/tile-lab/relay/surfaces/README.md) add vertical door grooves and computer cabinets, join floor seams and protect display transfers during input sampling. The recommended experimental cartridge is `both.gbc`. Grid agreement with downsampled PC views rose from 33.51% to 35.43% at 17.79 FPS across six movement and combat routes. The report also covers the small regression against the desktop replay and the cost of streaming additional tiles.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.

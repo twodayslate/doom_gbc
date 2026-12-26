@@ -1,0 +1,29 @@
+build,surface,pixels,match_pct,exact_pct
+before,boundary,134702,32.7709,2.0401
+before,floor,214397,30.4883,1.9669
+before,ceiling,73811,52.2835,6.3202
+before,sky,587257,36.1855,1.5402
+before,wall,1000697,34.4064,1.5049
+before,other,32,0.0,0.0
+before,lower wall,193264,17.3845,2.0697
+walls,boundary,134702,36.0715,2.8173
+walls,floor,214397,31.0149,2.0103
+walls,ceiling,73811,52.629,6.3947
+walls,sky,587257,37.0032,1.6724
+walls,wall,1000697,37.9186,2.4785
+walls,other,32,0.0,0.0
+walls,lower wall,193264,15.6941,2.0573
+floors,boundary,134702,32.7694,2.0393
+floors,floor,214397,30.4944,1.9804
+floors,ceiling,73811,52.2835,6.3202
+floors,sky,587257,36.1855,1.5402
+floors,wall,1000697,34.406,1.5051
+floors,other,32,0.0,0.0
+floors,lower wall,193264,17.3855,2.0697
+both,boundary,134702,36.07,2.8166
+both,floor,214397,31.021,2.0238
+both,ceiling,73811,52.629,6.3947
+both,sky,587257,37.0032,1.6724
+both,wall,1000697,37.9182,2.4787
+both,other,32,0.0,0.0
+both,lower wall,193264,15.6951,2.0573
