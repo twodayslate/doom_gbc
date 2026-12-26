@@ -1,0 +1,16 @@
+build,scene,keys,refreshes,fps
+dense160,walk,up,300,16.126
+r20,walk,up,300,7.565
+r40,walk,up,300,4.38
+dense160,climb,up,300,15.728
+r20,climb,up,300,7.167
+r40,climb,up,300,4.181
+dense160,zigzag,right,300,24.09
+r20,zigzag,right,300,10.95
+r40,zigzag,right,300,5.973
+dense160,fight,right+a,300,23.692
+r20,fight,right+a,300,12.543
+r40,fight,right+a,300,6.968
+dense160,offset,right,300,24.289
+r20,offset,right,300,20.307
+r40,offset,right,300,10.751

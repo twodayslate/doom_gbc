@@ -10,6 +10,8 @@ Shared Tiles now keeps the green hazard floor distinct from dark walls. The [pai
 
 The [wide projection builds](Cartridge/experiments/tile-lab/wide/README.md) use up to 160 horizontal samples at 1,336 guarded Hangar views. Both fit in 8 MiB. Outside the cache, `dense160.gbc` draws 20 live rays and `hybrid.gbc` draws 40. The [first-level replay](Cartridge/experiments/tile-lab/wide/results/coverage.csv) hit only 1.15% of those camera requests. Run `Cartridge/experiments/tile-lab/wide/run.sh build` with the linked surface ROM and symbols to produce both variants.
 
+The [Relay experiment](Cartridge/experiments/tile-lab/relay/README.md) selects preprojected wall strips from live geometry. Over the same continuous controls, 20 rays reached 14.53 FPS, 40 reached 8.19 FPS and the 160-column cache reached 20.57 FPS. The report separates exact camera hits from ordinary movement and compares each build with both the PC game and our desktop renderer.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.

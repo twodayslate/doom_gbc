@@ -10,6 +10,8 @@ Press **Start** for Shared Tiles on a fresh boot. **B** at the title or **A** on
 
 The [native mode](plugins/phobos/engine/src/states/shared_cells.c) projects 20 columns, then matches the resulting walls, floors, steps and ceilings to the 240 patterns and five base palettes adapted from the [Hangar video](experiments/tile-lab/README.md#host-assisted-hangar-replay). It preserves tile flips, sector lighting and the live panel and foreground passes. The [desktop player](experiments/tile-lab/README.md#play-the-hangar-projection-interactively) computes the video’s finer projection for interactive E1M1. It uses the current camera and moving sectors. Only the recorded video can use future frames for smoothing.
 
+The [live strip comparison](experiments/tile-lab/relay/README.md) tests 20 and 40 live rays against the [160-column cache](experiments/tile-lab/wide/README.md). It includes matched PC views, replay coverage, input timings, a smaller lookup table and checks on every mission. The linked experiments leave the standard build unchanged.
+
 ### Cartridge layout
 
 The atlas and base palettes occupy 3,880 bytes in MBC5 bank 498. The E1M6 surface directory moved to bank 499. Both banks are reserved from PCM overflow. Bank 249 holds a 4,352-byte lookup of final tile and attribute pairs. A separate 6,144-byte table serves as the offline test reference. The [generator](experiments/tile-lab/native.py) matches projected patterns to the shared library in advance. All four generated includes are tracked. Normal builds need no tile training or replay files.
