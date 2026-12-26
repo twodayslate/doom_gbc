@@ -1,5 +1,7 @@
 # Live wall strips on Game Boy Color
 
+The [full first-level grid](grid/README.md) combines Glide, Relay and the 160-column cache. It includes map-wide coverage checks and comparisons with the single-pass ROM.
+
 The [single-pass follow-up](single/README.md) keeps the 160-column cache and integrates strip selection into the final tile writer on misses. It includes isolated fallback timings, PC pixel measurements and a replay across the first level.
 
 The two standalone test cartridges draw from live rays at every camera position. **Relay 20 is the more practical experiment.** It cleared 10 world FPS on the movement and combat tests. The 40-ray build ran below 7 FPS in combat and offered essentially the same PC pixel agreement. The [160-column cache](../wide/README.md) is still faster at the tested locations and shows finer geometry on a hit. The standard GB Studio build remains unchanged.

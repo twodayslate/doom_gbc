@@ -1,5 +1,7 @@
 # Single-pass Relay on cache misses
 
+The [Glide follow-up](../grid/README.md) caches sector paths for the entire first level and keeps this renderer for live tile selection. The report compares both cartridges on the same controls and cameras.
+
 The experimental cartridge keeps all 1,336 entries from [cached 160](../../wide/README.md). Shared Tiles uses the same 160-column background on a hit. On a miss, it traces 20 live rays and writes projected wall details as it selects the final tiles. Press Start to use it in `single.gbc`. There is no extra quality setting. The normal GB Studio export is unchanged.
 
 **Keep this build experimental.** On the continuous control sequence the hybrid produced one more frame in 13.56 seconds. Isolated misses were as fast or slower than the previous fallback. Against the original PC game, the new fallback picked up detail at the foot of the stairs and in the computer room but lost agreement across the 123 views as a whole. It performed better against the project's desktop renderer on the longer Hangar replay.

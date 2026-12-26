@@ -14,6 +14,8 @@ The [Relay experiment](Cartridge/experiments/tile-lab/relay/README.md) selects p
 
 The [single-pass Relay experiment](Cartridge/experiments/tile-lab/relay/single/README.md) keeps all 1,336 cached views and uses live projected strips on a miss. Continuous play measured 20.65 FPS versus 20.57 before. Uncached turns slowed from 24.29 to 23.10 FPS. The report includes matched PC views and a separate 1,734-draw replay against the desktop renderer.
 
+The [full first-level grid](Cartridge/experiments/tile-lab/relay/grid/README.md) adds cached sector paths to the 160-column and Relay renderers. It covered all 17,312 mapped cells and served every draw of the 1,734-camera replay. Of those draws, 20 used exact backgrounds and 1,714 used cached geometry. Continuous play reached 21.02 FPS. The report covers the pixel accuracy tradeoff, cartridge tests and reproduction steps.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
