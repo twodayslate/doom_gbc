@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hangar · Renderer tests</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101417;color:#edf2f3;font:15px/1.4 system-ui}
+main{max-width:1230px;margin:24px auto 60px;padding:0 20px}
+h1{font-size:clamp(24px,3vw,34px);margin:4px 0 18px;letter-spacing:-.04em}
+small{font-size:11px;text-transform:uppercase;font-weight:650;letter-spacing:.18em;color:#82dfce}
+nav,.frames{display:flex;gap:12px;align-items:center}
+nav{flex-wrap:wrap}
+select,button{background:#222b30;border:1px solid #415056;border-radius:7px;font:inherit;color:inherit;padding:9px;min-width:0}
+button{cursor:pointer;font-weight:500}
+select{flex:1;min-width:150px}
+button[aria-pressed=true]{background:#183732;border-color:#75cdba;color:#99eed6}
+button:disabled{opacity:.4;cursor:default}
+figure{margin:12px 0 0;flex:1}
+figcaption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0;font-weight:630}
+figure:nth-child(2){color:#82dfce}
+figure:last-child{color:#edc185}
+img{image-rendering:pixelated;width:100%;display:block;outline:1px solid #384245}
+p{color:#c0ccd0;margin:12px 0}
+h2{font-size:18px;margin:22px 0 8px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #263137}
+th{font-size:13px;color:#afbdc1}
+tr :first-child{text-align:left}
+tr[aria-selected=true]{color:#98ead7;background:#193734}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#243438}
+@media(max-width:720px){main{padding:0 12px}nav{gap:7px}.frames{display:grid;grid-template-columns:1fr 1fr}figure:last-child{grid-column:1/-1;width:calc(50% - 6px);margin:auto}figcaption{font-size:13px;gap:3px}select:first-child{flex-basis:100%}body{font-size:14px}}
+</style>
+<main>
+<small>Hangar &nbsp; / &nbsp; Game Boy Color &nbsp; / &nbsp; PyBoy</small>
+<h1>Four renderer experiments</h1>
+<nav>
+<select id="trial" aria-label="Experiment"></select>
+<button id="prev" aria-label="Previous camera">←</button>
+<select id="view" aria-label="Camera"></select>
+<button id="next" aria-label="Next camera">→</button>
+<button id="mode" aria-pressed="false">Show actors</button>
+</nav>
+<div class="frames">
+<figure><figcaption>Current <span id="prior"></span></figcaption><img id="a" alt="Current ROM"></figure>
+<figure><figcaption><span id="name"></span><span id="post"></span></figcaption><img id="b" alt="Test ROM"></figure>
+<figure><figcaption>PC reference <span>4×4</span></figcaption><img id="c" alt="Downsampled PC background"></figure>
+</div>
+<p id="cap"></p>
+<h2>World FPS and pixel match across 123 views</h2>
+<div style="overflow:auto">
+<table><thead><tr><th>ROM</th><th>PC match</th><th>At edges</th><th>Turn</th><th>+32 units</th><th>Walk 2s</th><th>Walk 5s</th><th>Turn + fire</th><th>Room fight</th><th>Stairs</th><th>Forced sweep</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<p>Click a row to compare its ROM. S adds projected wall seams, E refines sub-tile edges, C stores compressed views, and D restores scene depth. Paired caches share one background. The compressed view takes precedence over the two surface effects when a camera matches.</p>
+<p>Scores count background pixels within two RGB555 levels per channel of the PC reference. The PC image is averaged in 4×4 blocks, then resized to 160×112. The seven named views also have full gameplay captures. Actors, the weapon and the HUD are excluded from scoring.</p>
+<p>All rates count world updates per emulated second with sound on. The +32 column repeats the turn 32 map units ahead. Dashes mark unmeasured runs. The longer walks include time at an obstruction. The forced sweep cycles 14 starting angles and requests a fresh world page every time. Other columns use ordinary button input.</p>
+</main>
+<script>
+const db=FRAME_DATA;
+const get=id=>document.getElementById(id), trial=get('trial'), view=get('view'), mode=get('mode');
+const rows={};
+const label=t=>db.labels[t]||t;
+for(const item of db.summary){
+ const tag=item.trial;
+ if(tag!=='stock')trial.add(new Option(label(tag),tag));
+ const row=rows[tag]=get('rows').insertRow();
+ row.insertCell().textContent=label(tag);
+ for(const k of ['pc','edge','turn','offset','early','walk','fire','fight','stairs','forced'])row.insertCell().textContent=item[k]==null?'—':Number(item[k]).toFixed(2)+(['pc','edge'].includes(k)?'%':'');
+ if(tag!=='stock')row.onclick=()=>{trial.value=tag;render()};
+}
+db.names.forEach((name,i)=>view.add(new Option((i+1)+' / '+db.names.length+'   '+name,i)));
+let full=false;
+function render(){
+ const i=view.selectedIndex,t=trial.value,f=db.frames[t],old=db.frames.stock;
+ const actors=full && i<7,key=actors?'fg':'bg';
+ get('a').src=db.images[old[key][i]];
+ get('b').src=db.images[f[key][i]];
+ get('c').src=db.images[db.ref[i]];
+ get('prior').textContent=old.score[i];
+ get('post').textContent=f.score[i];
+ get('name').textContent=label(t);
+ mode.disabled=i>=7;
+ mode.setAttribute('aria-pressed',actors);
+ mode.textContent=actors?'Hide actors':'Show actors';
+ for(const k in rows)rows[k].setAttribute('aria-selected',k===t);
+ const cache=i<7&&(t.includes('C')||t.includes('P'));
+ const note=cache?['The ceiling gains trim, but the center lighting changes.','More stair treads are visible below the landing.','The back wall and ceiling gain detail.','Look below the enemy. The darker wall obscures the ledge.','The panel shapes are clearer, but their colors differ from the reference.','Compare the far wall through the opening.','The ceiling lamp and floor stripes give the room depth.'][i]:'';
+ get('cap').textContent=(old.bg[i]===f.bg[i]?'The backgrounds match exactly. ':cache?'Stored background. ':'Live surface mapping. ')+note+(actors?' Scores compare backgrounds only.':'');
+}
+trial.value='P';view.selectedIndex=6;
+trial.onchange=view.onchange=render;
+mode.onclick=()=>{full=!full;render()};
+function step(n){view.selectedIndex=(view.selectedIndex+n+db.names.length)%db.names.length;render()}
+get('prev').onclick=()=>step(-1);get('next').onclick=()=>step(1);
+render();
+</script>
+</html>

@@ -2,7 +2,7 @@
 
 This is an independent renderer and timing experiment. [BX3D](https://www.bxfoundry.com/bx3d/) describes a shared 8×8 library across precomputed angles. [Breathing Earth](https://www.bxfoundry.com/breathing-earth-nes/) also prepares walking views and applies ordered dithering. [nes3d](https://github.com/vidstige/nes3d) discusses pattern clustering with flips. These are research references. No code, textures or pictures from the demos are required.
 
-See the [cartridge cache experiment](mapping/README.md) for a direct comparison of 21 stored views, the desktop projector and three alternative tile lookups.
+See the [four-way cartridge study](four/README.md) for the 16 combinations and paired-cache follow-up. See the [cartridge cache experiment](mapping/README.md) for a direct comparison of 21 stored views, the desktop projector and three alternative tile lookups.
 
 ## Play the Hangar projection interactively
 
