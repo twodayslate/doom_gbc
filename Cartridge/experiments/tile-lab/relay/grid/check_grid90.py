@@ -115,7 +115,7 @@ def expected(rom, x, y, yaw, doors):
     return bytes(output), s if flag == 253 else None
 
 
-def exercise(rom):
+def exercise(rom, *, raster_bank=232):
     # Disabled dense directory here only. All gameplay timings are separate.
     c = camera(rom)
     g = c.gb
@@ -147,7 +147,7 @@ def exercise(rom):
             errors.append(exc)
 
     try:
-        g.hook_register(232, 0x418D, watch, None)
+        g.hook_register(raster_bank, 0x418D, watch, None)
         for h, name in ((GRID_HIT, "grid"), (linker.BSP, "bsp"), (linker.HIT, "dense")):
             g.hook_register(*h, lambda key: counts.update([key]), name)
         for case in shots()[0]:

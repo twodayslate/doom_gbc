@@ -28,10 +28,11 @@ GAPS = {
 }
 
 
-def snapshot(gb, *, wide=False):
+def snapshot(gb, *, wide=False, individual=False):
     """Capture the active columns just before draw_shared_tiles.
 
     One depth byte encodes two identical 16-bit samples in units of four.
+    With individual=True, retain all 40 independent samples for comparisons.
     With wide=True the size tag wraps and the 20 counts are authoritative.
     Keep active step triples only. Unused slots may contain retired data.
     """
@@ -41,8 +42,11 @@ def snapshot(gb, *, wide=False):
     )
     sectors = b"".join(bytes(m[i : i + 2]) for i in range(0xC500, 0xC500 + 8 * 85, 8))
     depth = struct.unpack("<40H", bytes(m[0xC1B8:0xC208]))
-    assert depth[::2] == depth[1::2] and not any(z % 4 for z in depth)
-    body = bytearray(z // 4 for z in depth[::2])
+    assert not any(z % 4 for z in depth)
+    if not individual:
+        assert depth[::2] == depth[1::2]
+        depth = depth[::2]
+    body = bytearray(z // 4 for z in depth)
     for i in (0xD4A8, 0xD4C0, 0xD4E0):
         body.extend(m[i : i + 20])
     clips = bytearray(m[7, 0xD3C0:0xD3D4])
