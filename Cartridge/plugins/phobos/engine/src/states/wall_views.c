@@ -92,17 +92,31 @@ static const uint8_t materials[]={
     0,0,0,0,0,  0,96,96,0,0,  96,96,96,0,0,  64,64,48
 };
 
+/* The shared library adds two more world-space strips. These numbers
+   select temporary material keys, never the resident VRAM tile IDs.
+   The back of a luminous panel has rails, the emitting side keeps its
+   continuous lights. Leave the other view's shorter strip set intact. */
+static const uint8_t shared_materials[]={
+    48,48,48,0,0,  80,80,80,0,0,  112,112,112,0,0,  16,16,16,0,0,
+    0,0,0,0,0,  0,96,96,0,0,  96,96,96,0,0,  64,64,48
+};
+
 void draw_wall_views(void) BANKED {
+    const uint8_t *profiles=view_mode==VIEW_SHARED ? shared_materials : materials;
     for (uint8_t x=0;x<SOURCE_BSP_COLUMNS;++x) {
         uint8_t face=((uint8_t *)SOURCE_BSP_FACE_ADDR)[x];
         if (!face) continue;
         uint8_t z=face&127;
         uint8_t scale=z<34 ? 0 : z<64 ? 1 : 2;
-        uint8_t base=materials[((uint8_t *)SOURCE_BSP_MATERIAL_ADDR)[x]+scale];
+        uint8_t base=profiles[((uint8_t *)SOURCE_BSP_MATERIAL_ADDR)[x]+scale];
         if (!base) continue;
         uint8_t angle=G.yaw+rays[x]+4u;
         if (face&128) angle+=64;
         uint8_t u=((uint8_t *)SOURCE_BSP_TANGENT_ADDR)[x];
+        if (base==80) {
+            if (face&128) strip(x,80+((u>>1)&12));
+            continue;
+        }
         uint8_t index=(angle&248u)|((u>>3)&7);
         const uint8_t *page=wall_angles+((uint16_t)scale<<8);
         strip(x,base+page[index]);
