@@ -10,6 +10,7 @@ from benchmark_fps import ROOT, tap
 from test_sprite_visibility import place_actors, position
 from command_history import CommandHistory
 from wave_observer import WaveObserver
+from view_modes import select_title_view
 
 PLAYER, NONE = 65534, 65535
 SLOTS = (0xcd00, 0xcd08, *range(0xce10, 0xce40, 8))
@@ -22,10 +23,7 @@ def check(rom):
     gb.tick(180, False)
     # This scenario explicitly checks the eight-voice mixer. Select the
     # full audio profile from the title instead of relying on boot defaults.
-    if gb.memory[0xc2ff] == 5:
-        for _ in range(3):
-            tap(gb, "b")
-    assert gb.memory[0xc2ff] == 1
+    select_title_view(gb, 1)
     tap(gb, "start")
     for i in range(int.from_bytes(gb.memory[0xc102:0xc104], "little")):
         gb.memory[4, 0xd004+6*i] = 255

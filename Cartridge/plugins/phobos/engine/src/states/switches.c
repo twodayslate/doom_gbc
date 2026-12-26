@@ -11,6 +11,7 @@ typedef struct {
 #include "switch_layout.inc"
 #include "source_render.h"
 #include "fast_detail.inc"
+#include "shared_tiles.h"
 
 /* The shared deck lookup is [0, 1, 4, 6..8, 17..31, 80..87].
    Load the same art contiguously in the unused end of the signed BG
@@ -112,7 +113,8 @@ void load_fast_details(void) BANKED {
     /* Signed background tiles 128..255. Sprite overflow restores these
        through read_atlas_tile before returning a borrowed tile. */
     memcpy((void *)0x8800u,relief_patterns,sizeof(relief_patterns));
-    if (view_mode==VIEW_PROJECTED) {
+    if (view_mode==VIEW_SHARED) load_shared_tiles();
+    else if (view_mode==VIEW_PROJECTED) {
         load_projected_deck();
         load_wall_views();
     }
@@ -363,6 +365,8 @@ static void fast_column(uint8_t x, int16_t first, int16_t end, int16_t top,
         uint8_t flip=y+1==bottom ? 64u : 0u;
         if (!(style&2)) {
             *dst=ids[(w==1 || h==1) ? 4 : (cap ? 0 : 2)+!side];
+            /* Tile 87 moves out of the shared dictionary for the dark inset. */
+            if (view_mode==VIEW_SHARED && *dst==87) *dst=226;
             dst[512]=ink|flip;
             continue;
         }
@@ -491,9 +495,10 @@ static void paint(const Panel *p, Edge left, Edge right) {
 void draw_switches(void) BANKED {
     if (CACHED_VIEW(view_mode)) {
         draw_relief();
-        if (view_mode==VIEW_PROJECTED) {
+        if (view_mode>=VIEW_PROJECTED) {
             project_deck();
             draw_wall_views();
+            if (view_mode==VIEW_SHARED) draw_shared_tiles();
         }
     }
     int8_t cs = sin128[(uint8_t)(G.yaw+64)], sn = sin128[G.yaw];

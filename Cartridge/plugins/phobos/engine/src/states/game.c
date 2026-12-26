@@ -645,7 +645,8 @@ static void show_level(void) {
 static void cycle_view(void) {
     if (view_mode == VIEW_DITHERED_COLOR) view_mode = VIEW_GEOMETRY;
     else if (view_mode == VIEW_GEOMETRY) view_mode = VIEW_FAST;
-    else if (view_mode == VIEW_FAST) view_mode = VIEW_PROJECTED;
+    else if (view_mode == VIEW_FAST) view_mode = VIEW_SHARED;
+    else if (view_mode == VIEW_SHARED) view_mode = VIEW_PROJECTED;
     else if (view_mode == VIEW_PROJECTED) view_mode = VIEW_TEXTURED;
     else if (view_mode == VIEW_TEXTURED) view_mode = VIEW_DITHERED;
     else view_mode = VIEW_DITHERED_COLOR;
@@ -908,7 +909,7 @@ void doom_main(void) BANKED {
     geometry_only = 0;
     /* Start in the interactive renderer. B at the title and A on the
        automap still cycle every presentation, including geometry. */
-    view_mode = VIEW_FAST;
+    view_mode = VIEW_SHARED;
     NR52_REG = 0x80;
     NR50_REG = 0x77;
     NR51_REG = 0xff;

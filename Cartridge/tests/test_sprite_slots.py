@@ -8,6 +8,7 @@ import io, struct, sys
 from pathlib import Path
 from pyboy import PyBoy
 from command_history import symbols_for
+from view_modes import select_title_view
 
 
 def verify(rom, baseline=False):
@@ -72,6 +73,7 @@ def verify(rom, baseline=False):
 
     try:
         gb.tick(180, False)
+        select_title_view(gb, 5)
         gb.hook_register(bank, target, inject, None)
         gb.hook_register(0, sy["___sdcc_bcall_ehl"] + 10, inspect, None)
         gb.button("start", 6)

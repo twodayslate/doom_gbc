@@ -8,7 +8,6 @@ from functools import cache
 import subprocess
 import sys
 import numpy as np
-from scene import m, wad, load
 from test_walls import level_chunks
 
 HERE = Path(__file__).resolve().parent
@@ -183,6 +182,8 @@ def mat(name):
 
 
 def cameras(group):
+    from scene import m, load
+
     if group == "audit":
         with open("experiments/column-width/scores.csv") as f:
             for r in csv.DictReader(f):
@@ -218,7 +219,12 @@ def cameras(group):
 
 
 @cache
-def geometry():
+def geometry(m=None, wad=None):
+    # Historical audits use a pinned ROM. Allow a fresh cartridge build to
+    # supply its own E1M1 geometry without loading those local fixtures.
+    if m is None:
+        from scene import m, wad
+
     sect = np.array(
         [(a, b, mat(c), mat(d), e) for a, b, c, d, e, *_ in m.sectors], dtype="i4"
     )
@@ -241,7 +247,7 @@ def geometry():
     return sect, sides, walls, stock()
 
 
-def render(group, ss, lib, cylindrical=False, *, replay=None):
+def render(group, ss, lib, cylindrical=False, *, replay=None, world=None):
     if replay is None:
         labels, poses = zip(*cameras(group))
     else:
@@ -250,7 +256,7 @@ def render(group, ss, lib, cylindrical=False, *, replay=None):
     if cylindrical:
         labels = labels[:4]
         poses = [(*poses[0][:2], a, *poses[0][3:]) for a in (32, 96, 160, 224)]
-    sect, sides, walls, tex = geometry()
+    sect, sides, walls, tex = geometry() if world is None else world
     sect = sect.copy()
     params = np.array(poses, dtype="i4")
     out = np.empty((len(poses), 112, 160, 3), dtype="u1")

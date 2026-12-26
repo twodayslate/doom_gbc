@@ -13,6 +13,7 @@ from pyboy import PyBoy
 from record_gameplay import ROUTE
 from test_episode_consistency import Camera, Mission, Wad
 from test_source_bsp_render import CASES
+from view_modes import SHARED, TITLE_CYCLE, select_title_view
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,9 +31,7 @@ def check_live_tiles(data, relief, projected=False):
     try:
         gb.set_emulation_speed(0)
         gb.tick(240, True)
-        if projected:
-            gb.button("b", delay=9)
-            gb.tick(51, True)
+        select_title_view(gb, 7 if projected else 5)
         gb.button("start", delay=9)
         gb.tick(249, True)
         assert gb.memory[0xC2FF] == (7 if projected else 5)
@@ -141,6 +140,8 @@ def check_colors(rom, wad):
     assert len(material_bytes) == 2770 and data.count(material_bytes) == 1
     m = Mission(data, fixture, 1)
     c = Camera(data, m, 1, sound=False, readiness_refreshes=900)
+    # v89 starts in Fast Play and lacks the Shared Tiles entry.
+    cycle = TITLE_CYCLE[1:] if c.gb.memory[0xC2FF] == 5 else TITLE_CYCLE
     coverage = set()
     seen_edges = set()
     lights = set()
@@ -278,7 +279,7 @@ def check_colors(rom, wad):
         start_pose = struct.unpack_from("<HHB", data, bank * 16384 + offset)
         gb = c.view(*start_pose, 5)
         gb.tick(50, True)
-        for mode in (7, 0, 3, 1, 2, 5):
+        for mode in cycle:
             for key, wait in (("start", 65), ("a", 48), ("start", 186)):
                 gb.button(key, delay=10)
                 gb.tick(wait, True)
@@ -286,7 +287,12 @@ def check_colors(rom, wad):
             loaded = bytes(gb.memory[1, 0x8800:0x8900]) + bytes(
                 gb.memory[1, 0x8E00:0x9000]
             )
-            if mode == 7:
+            if mode == SHARED:
+                # The new dictionary takes bank-one panel tile 87. Its
+                # original pattern moves to 226, immediately after the lever.
+                inset = shapes[(87 - 16) * 16 : (88 - 16) * 16]
+                assert loaded == extra[:288] + inset + extra[304:]
+            elif mode == 7:
                 assert loaded[:304] == extra[:304] and loaded[304:] != extra[304:]
             else:
                 assert (loaded == extra) == (mode == 5), mode

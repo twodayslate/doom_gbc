@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 from pyboy import PyBoy
+from view_modes import TITLE_CYCLE
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -409,7 +410,7 @@ def select_view(gb, mode, return_frames=150):
         return
     gb.button("start", 6)
     gb.tick(100, True)
-    for _ in range(5):
+    for _ in range(len(TITLE_CYCLE) - 1):
         gb.button("a", 6)
         gb.tick(24, True)
         if gb.memory[0xc2ff] == mode:

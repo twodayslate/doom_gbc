@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,io,json,struct
 from pyboy import PyBoy
 from command_history import symbols_for
+from view_modes import select_title_view
 
 def run(rom, dest):
     data=rom.read_bytes()
@@ -69,7 +70,9 @@ def run(rom, dest):
         gb.hook_register(loc>>16,loc&65535,check,None)
         held=set()
         try:
-            for part in ('_240 start9 _240 '+route).split():
+            gb.tick(240, True)
+            select_title_view(gb, 5)
+            for part in ('start9 _240 '+route).split():
                 keys=set(part.rstrip('0123456789').replace('_','').split('+'))-{''}
                 count=int(part.lstrip('_abcdefghijklmnopqrstuvwxyz+'))
                 for k in sorted(held-keys):gb.button_release(k)

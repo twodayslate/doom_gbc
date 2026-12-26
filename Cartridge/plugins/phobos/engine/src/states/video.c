@@ -378,6 +378,15 @@ static void number(uint8_t column,uint16_t value) {
 }
 static void hud_keys(uint8_t value) {
     static const uint8_t colors[]={3,7,4};
+    /* Material matching leaves ink 3 of the blue ramp unused. The
+       background keeps the atlas colors until the blue key is held. */
+    if (view_mode==VIEW_SHARED && (value&1)) {
+        BCPS_REG=128u+3u*8u+6u;
+        while (STAT_REG&2) {}
+        BCPD_REG=(uint8_t)RGB(10,13,23);
+        while (STAT_REG&2) {}
+        BCPD_REG=RGB(10,13,23)>>8;
+    }
     uint8_t steel=steel_ink();
     for (uint8_t page=0;page<2;++page) {
         uint8_t *dst=(uint8_t *)(page ? 0x9dd2 : 0x99d2);

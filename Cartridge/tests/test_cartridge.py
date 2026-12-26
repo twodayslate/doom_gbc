@@ -13,6 +13,7 @@ import numpy as np
 from pyboy import PyBoy
 
 from benchmark_fps import displayed_tiles
+from view_modes import SHARED, TITLE_CYCLE
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -134,7 +135,7 @@ def check_automap(gb):
     tap(gb, "start", 150)
     playing = io.BytesIO()
     gb.save_state(playing)
-    assert gb.memory[0xc2ff] == 5, "New games should start in Fast Play"
+    assert gb.memory[0xc2ff] == SHARED, "New games should start in Shared Tiles"
     baseline = displayed_tiles(gb)
     def camera():
         # Renderer-specific depth columns can differ while the camera
@@ -178,6 +179,8 @@ def check_automap(gb):
     assert gb.memory[0xc2ff] == 2 and gb.memory[0xc2fe] == 0
     tap(gb, "a")
     assert gb.memory[0xc2ff] == 5 and gb.memory[0xc2fe] == 0
+    tap(gb, "a")
+    assert gb.memory[0xc2ff] == SHARED and gb.memory[0xc2fe] == 0
     tap(gb, "start", 150)
     assert camera() == pose and displayed_tiles(gb) == baseline
     assert gb.memory[MODE] == 1 and position(gb) == (1856, 1616)
@@ -214,13 +217,14 @@ def check_automap(gb):
 
 def check_keycards(gb):
     tap(gb,"start",150)
-    for mode in (5, 7, 0, 3, 1):
-        if gb.memory[0xc2ff] != mode:
+    for mode in TITLE_CYCLE:
+        if mode == 2:  # Geometry Only suspends normal gameplay.
+            continue
+        if mode != SHARED:
             tap(gb,"start")
             tap(gb,"a")
-            if gb.memory[0xc2ff] == 2:
-                tap(gb,"a")
-                assert gb.memory[0xc2ff] == 5
+            if mode == 5:
+                assert gb.memory[0xc2ff] == 2
                 tap(gb,"a")
             tap(gb,"start",150)
         assert gb.memory[0xc2ff] == mode
@@ -253,7 +257,7 @@ def check_keycards(gb):
                 for i,slot in enumerate(slots):
                     expected = cards[i] if keys & (1 << i) else empty
                     assert slot.tobytes() == expected, ("Key slot",i,mode,keys)
-    print("All eight keycard inventories matched the LCD in all five gameplay modes.")
+    print("All eight keycard inventories matched the LCD in all six gameplay modes.")
 
 
 class SpriteReference:

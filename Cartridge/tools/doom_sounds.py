@@ -18,8 +18,8 @@ POSACT BGACT DMACT BAREXP PUNCH GETPOW SLOP NOWAY""".split()
 # Banks 497, 500 and 501 hold collision grids loaded through tagged pointers.
 # Bank439 holds the shared flat-face contrast matrices. Keep these explicit
 # exclusions even if future PCM allocation expands beyond its current ranges.
-PCM_RESERVED_BANKS = (439, 460, 461, *range(485, 498), *range(500, 512))
-PCM_BANKS = (*range(257, 274), 400, *range(473, 485), *range(498, 500))
+PCM_RESERVED_BANKS = (439, 460, 461, *range(485, 512))
+PCM_BANKS = (*range(257, 274), 400, *range(473, 485))
 assert not set(PCM_BANKS).intersection(PCM_RESERVED_BANKS)
 
 

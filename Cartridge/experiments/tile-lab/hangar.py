@@ -13,19 +13,23 @@ from PIL import Image
 
 import record_hangar as player
 from live import bench
-from motion import choose, dictionary, stabilize
 from scene import heights, meta
-from studio import compile_projection, render
+from shared import Projector as SharedProjector, SLOTS, COLORS, verify_tiles
 
 ROM = Path("build/graphics-v89/textured-play-v89.gbc")
 ROOT = Path("build/tile-lab")
 OUT = ROOT / "hangar"
-# Projected mode may reclaim bank-zero tile 5 after a billboard. Avoid it.
-SLOTS = [
-    (bank, i) if (bank, i) != (0, 5) else (8, 116) for bank, i, _ in bench.SLOTS[:240]
-]
-# IDs owned by the original interactive lever in VRAM bank 1.
-LEVER = [135, 136, 137, 17, 138, 139, 140, 141, 142, 143, 224, 225]
+
+
+class Projector(SharedProjector):
+    def __init__(self):
+        assert SLOTS == [
+            (bank, i) if (bank, i) != (0, 5) else (8, 116)
+            for bank, i, _ in bench.SLOTS[:240]
+        ]
+        assert np.array_equal(COLORS, bench.COLORS)
+        with np.load(ROOT / "rails-live.npz") as pack:
+            super().__init__(pack["tiles"], pack["palette"])
 
 
 def source(bank, i):
@@ -51,71 +55,6 @@ def install(r, tiles, palette):
     # The fifth ramp has three variants in this build. Lighting is already
     # baked into the projection. Leave HUD, overlay and OBJ colors alone.
     override(0x3AAA00, palette.tobytes() + palette[-1].tobytes() * 2)
-
-
-def verify_tiles(r, tiles):
-    for (bank, i), tile in zip(SLOTS, tiles, strict=True):
-        addr = 0x9000 + ((i + 128) % 256 - 128) * 16
-        assert bytes(r[bank >> 3, addr : addr + 16]) == tile.tobytes(), (bank, i)
-
-
-class Projector:
-    def __init__(self):
-        self.lib = compile_projection()
-        with np.load(ROOT / "rails-live.npz") as pack:
-            self.tiles = pack["tiles"]
-            self.palette = pack["palette"]
-        bits = np.unpackbits(self.tiles.reshape(-1, 8, 2), axis=2)
-        pixels = bits[:, :, :8] + 2 * bits[:, :, 8:]
-        colors = (self.palette[:, :, None] >> [0, 5, 10]) & 31
-        self.cache = dictionary(pixels.reshape(-1, 64), colors.astype("i4"))
-        self.maps = {}
-        self.extra = 0
-
-    def prepare(self, views):
-        poses, levels = zip(*views)
-        state = (
-            np.frombuffer(b"".join(levels), "i1")
-            .reshape(len(poses), -1, 2)
-            .astype("i4")
-            * 8
-        )
-        images = render("hangar", 2, self.lib, replay=(poses, state))
-        index = choose(images, self.cache, True)
-        if len(poses) > 1:
-            # This route is not cyclic. Clamp both ends as on the walk test.
-            index = stabilize(images, index, "walk", self.cache[0])
-        banks, ids = np.array(SLOTS, dtype="u1").T
-        tile = index % len(ids)
-        attr = (
-            banks[tile]
-            | ((index // len(ids) % 4) * 32)
-            | bench.COLORS[index // (4 * len(ids))]
-        )
-        maps = np.stack([ids[tile], attr], axis=1).reshape(-1, 2, 14, 20).astype("u1")
-        self.maps.update(zip(views, maps, strict=True))
-
-    def draw(self, r, key):
-        # Foreground work can change the time at which a new view starts.
-        # On a new pose, project it exactly instead of using the nearest view.
-        if key not in self.maps:
-            self.prepare([key])
-            self.extra += 1
-        frame = self.maps[key]
-        assert r[0xFF70] & 7 == r[0xC289]
-        # Native controls are painted just before the hook. Only preserve
-        # the panel itself, including its handle when the switch changes.
-        old = np.array([r[a : a + 448] for a in (0xD000, 0xD200)], dtype="u1").reshape(
-            2, 14, 32
-        )[:, :, :20]
-        panel = ((old[1] & 8) != 0) & np.isin(old[0], LEVER)
-        if np.any(panel & (old[0] != 17)):
-            frame = frame.copy()
-            frame[:, panel] = old[:, panel]
-        for plane, offset in zip(frame, (0xD000, 0xD200), strict=True):
-            for row in plane:
-                r[offset : offset + 20] = row.tolist()
-                offset += 32
 
 
 def run(folder, projector=None):

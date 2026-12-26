@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 from test_episode_consistency import Camera, Mission, Wad, position
 from test_source_bsp_render import CASES
 from benchmark_combat import encounter, measure
+from view_modes import SHARED
 
 STARTS = Path(__file__).parent / "fixtures/pc-mission-starts.npz"
 NAMES = {
@@ -151,7 +152,7 @@ def main(args):
     out.mkdir(parents=True, exist_ok=True)
     wad = Wad(args.wad)
     pc = references(args.rooms)
-    modes = {0: "Textured", 5: "Fast Play", 7: "Textured Play"}
+    modes = {0: "Textured", 5: "Fast Play", 7: "Textured Play", SHARED: "Shared Tiles"}
     labels = [f"{modes[m]}   /   {v}" for m, v in zip(args.modes, args.labels)]
     frames = [pc]
     for path, mode in zip((args.before, args.after), args.modes):
@@ -209,8 +210,8 @@ if __name__ == "__main__":
         "--modes",
         nargs=2,
         type=int,
-        choices=(0, 5, 7),
+        choices=(0, 5, 7, SHARED),
         default=(5, 5),
-        help="Compare Textured (0), Fast Play (5) or Textured Play (7)",
+        help="Compare Textured (0), Fast Play (5), Textured Play (7) or Shared Tiles (9)",
     )
     main(parser.parse_args())

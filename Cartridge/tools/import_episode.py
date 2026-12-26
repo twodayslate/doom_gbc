@@ -21,7 +21,7 @@ DATA = ROOT / "src/data"
 HEAD = ROOT / "include"
 # These directories are consumed only by the nine-bit fixed-ROM copy routine.
 # Each reserved bank contains only its directory, linked at 0x4000 and flagged as 0xc000.
-SURFACE_DIRECTORY_BANKS = {2: 461, 8: 496}
+SURFACE_DIRECTORY_BANKS = {2: 461, 6: 499, 8: 496}
 # Use only full collision pages. Banks 500 and 501 leave enough space in
 # the low half of the cartridge for the banked Fast Play renderer.
 COLLISION_BANKS = (416, 417, 508, 507, 510, 503, 463, 497, 500, 501)

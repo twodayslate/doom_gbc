@@ -17,6 +17,7 @@ from PIL import Image
 
 from test_episode_consistency import Camera, Mission, ROOT, Wad
 from test_sprite_visibility import set_thinker
+from view_modes import SHARED
 
 
 FIXTURE = Path(__file__).parent / "fixtures/pc-ledge-repro.npz"
@@ -26,7 +27,7 @@ CAMERAS = ((3024, -3278, 28), (3024, -3278, 32),
 # pursued the player for 1,200 refreshes inside the original sector polygon.
 POSITIONS = ((3440, -3472), (3362, -3518), (3380, -3500),
              (3366, -3526), (3388, -3496), (3404, -3492))
-MODES = (5, 1, 0, 3)  # Fast Play, colored geometry, textured and monochrome.
+MODES = (SHARED, 7, 5, 1, 0, 3)
 
 
 def finish_pages(gb, actor=None):
@@ -72,8 +73,8 @@ def stage_imp(gb, level, position):
     gb.memory[4, 0xd00c:0xd012] = struct.pack("<HHBB", x-level.ox, level.oy-y, 2, 60)
     gb.memory[4, 0xd900:0xd902] = [actor, 0]
     gb.memory[0xc271:0xc273] = [1, 0]
-    if gb.memory[0xc2ff] == 5:
-        # Fast Play reads a second, compact list after ACTIVE. The fixture
+    if gb.memory[0xc2ff] >= 5:
+        # Cached renderers read a second, compact list after ACTIVE. The fixture
         # started without actors, so rebuild that list for the staged pose.
         gb.memory[4, 0xd902:0xd904] = [actor, 0]
         gb.memory[4, 0xd8ff] = 1

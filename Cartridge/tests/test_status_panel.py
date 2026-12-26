@@ -10,6 +10,7 @@ import re
 import sys
 from pyboy import PyBoy
 from command_history import symbols_for
+from view_modes import SHARED, TITLE_CYCLE
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from status_panel import (
@@ -65,7 +66,7 @@ def check(rom, folder, initial_only=False):
         (1, 10, 10, 26, 100, 0, 0, 3, 0),
         (1, 9, 10, 26, 1, 0, 0, 3, 0),
     ]
-    for taps, mode in enumerate((5, 7, 0, 3, 1, 2)):
+    for taps, mode in enumerate(TITLE_CYCLE):
         g = PyBoy(io.BytesIO(data), window="null", cgb=True, sound_emulated=True)
         g.set_emulation_speed(0)
         r = g.memory
@@ -92,7 +93,7 @@ def check(rom, folder, initial_only=False):
             ids = maps(0)
             attrs = maps(1)
             assert all(t & 8 for t in attrs)
-            steel = 10 if mode in (5, 7) else 8
+            steel = 10 if mode in (5, 7, SHARED) else 8
             for i, tid in enumerate(tile_ids):
                 assert tile(tid) == patterns[i * 16 : i * 16 + 16], (
                     mode,

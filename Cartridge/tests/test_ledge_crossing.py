@@ -4,14 +4,15 @@ Only the starting view is staged. During playback the CPU is never hooked,
 and all sprite, grid, thinker, animation and projectile state is read-only.
 """
 from pathlib import Path
+import argparse
 import csv
 import struct
-import sys
 
 import numpy as np
 
 from test_episode_consistency import Camera, Mission, Wad
 from test_cartridge import position
+from view_modes import SHARED
 
 ROUTES = ((3024, -3278, 28), (2936, -3232, 18), (3024, -3278, 16),
           (3040, -3280, 20), (3024, -3278, 32), (2890, -3210, 18))
@@ -82,7 +83,15 @@ def run(rom, target=None, baseline=False, mode=5):
 
 
 if __name__ == '__main__':
-    out=Path(sys.argv[2]) if len(sys.argv)>2 else None
-    if out:
-        out.mkdir(parents=True,exist_ok=True)
-    run(Path(sys.argv[1]),out,'--baseline' in sys.argv,7 if '--projected' in sys.argv else 5)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("rom", type=Path)
+    parser.add_argument("target", type=Path, nargs="?")
+    parser.add_argument("--baseline", action="store_true")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--projected", action="store_const", dest="mode", const=7)
+    modes.add_argument("--shared", action="store_const", dest="mode", const=SHARED)
+    parser.set_defaults(mode=5)
+    args = parser.parse_args()
+    if args.target:
+        args.target.mkdir(parents=True, exist_ok=True)
+    run(**vars(args))

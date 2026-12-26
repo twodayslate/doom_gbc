@@ -11,6 +11,7 @@ from test_cartridge import position
 from deck import DECK_IDS, project_deck
 from test_episode_consistency import Camera, Mission, Wad
 from test_fast_colors import check_live_tiles
+from view_modes import SHARED, TITLE_CYCLE
 from wall_views import generate, tables
 
 # Same per-column viewing angles as the rapid ray caster, in turns / 256.
@@ -107,9 +108,9 @@ def check_mode_changes(data, art):
         gb.set_emulation_speed(0)
         gb.tick(240, True)
         press("start", 249)
-        assert gb.memory[0xC2FF] == 5 and gb.memory[0xC1A4] == 1
+        assert gb.memory[0xC2FF] == SHARED and gb.memory[0xC1A4] == 1
         start = position(gb)
-        for mode in (7, 0, 3, 1, 2, 5, 7):
+        for mode in TITLE_CYCLE[1:] + (SHARED, 7):
             press("start", 245)
             assert gb.memory[0xC1A4] != 1
             press("a", 60)

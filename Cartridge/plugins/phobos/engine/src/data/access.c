@@ -1,6 +1,7 @@
 #pragma bank 255
 #include "masked_view.h"
 #include "source_render.h"
+#include "shared_tiles.h"
 #include "combat_index.h"
 #include "sector_lookup.h"
 #include "thing_solidity.h"
@@ -1048,6 +1049,7 @@ void fill_cache(void) BANKED {
 
 void read_relief_tile(uint8_t id, uint8_t *pixels) BANKED;
 void read_atlas_tile(uint8_t id, uint8_t *pixels) BANKED {
+    if (view_mode==VIEW_SHARED && !geometry_only && read_shared_tile(id,pixels)) return;
     if (view_mode==VIEW_PROJECTED && !geometry_only &&
             ((uint8_t)(id-48)<32 || (uint8_t)(id-96)<32)) {
         read_wall_view(id,pixels);

@@ -50,15 +50,21 @@ def dictionary(lib, pal):
     return table, np.ascontiguousarray(-2.0 * op.T), norm
 
 
-def choose(rgb, cache, preserve=False):
+def edge_cost(table):
+    # Only the library contributes to this term. Interactive play reuses
+    # the same 4,800 patterns on every camera update.
+    tile = table.reshape(-1, 8, 8, 3)
+    return np.stack([tile.var(i).mean((1, 2)) for i in (1, 2)])
+
+
+def choose(rgb, cache, preserve=False, *, pen=None):
     table, op, norm = cache
     src = cells(rgb).reshape(-1, 192)
     best = np.empty(len(src), "i4")
-    if preserve:
-        tile = table.reshape(-1, 8, 8, 3)
+    if preserve and pen is None:
         # Reject artificial waviness on an axis along which the projected
         # surface is flat. Only apply to strong, nearly parallel ridges.
-        pen = np.stack([tile.var(i).mean((1, 2)) for i in (1, 2)])
+        pen = edge_cost(table)
 
     for i in range(0, len(src), 1024):
         ix = slice(i, i + 1024)

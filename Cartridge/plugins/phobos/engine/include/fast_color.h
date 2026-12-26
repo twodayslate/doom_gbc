@@ -110,6 +110,14 @@ static void install_fast_color(void) {
     G.fast_bright=0;
 }
 
+/* The neutral palette follows the sector while the HUD remains on the
+   fixed steel ramp. The desktop projector bakes this light per surface. */
+const uint16_t shared_light[]={
+    RGB(2,2,2),RGB(4,4,4),RGB(6,6,6),RGB(9,9,9),
+    RGB(5,5,4),RGB(10,10,9),RGB(13,14,12),RGB(19,20,17),
+    RGB(2,2,2),RGB(5,5,5),RGB(9,9,8),RGB(14,14,12),
+};
+
 static void pack_fast_color(void) {
     const uint8_t *index=fast_pairs+FAST_INK_PAD;
     /* Sector lighting uses the two low bits. Only the neutral material
@@ -118,7 +126,7 @@ static void pack_fast_color(void) {
     uint8_t bright=light<2u ? 0u : (light==3u ? 1u : 2u);
     if (bright!=G.fast_bright) {
         G.fast_bright=bright;
-        set_bkg_palette(5,1,fast_colors+16u+4u*bright);
+        set_bkg_palette(5,1,(view_mode==VIEW_SHARED ? shared_light : fast_colors+16u)+4u*bright);
     }
     if (((uint16_t)index & 255u)==0) {
         pack_fast_aligned((uint16_t)index>>8);

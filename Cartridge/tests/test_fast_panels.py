@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 from test_episode_consistency import Camera, Mission, Wad, position
+from view_modes import SHARED
 
 
 INCLUDE = Path(__file__).resolve().parents[1] / "plugins/phobos/engine/include"
@@ -59,6 +60,8 @@ def check(rom, wad, output, mode=5):
     offsets = array(geometry, "panel_offsets")
     panels = np.array(array(geometry, "panels")).reshape(-1, 8).tolist()
     narrow = array(art, "fast_panel_ids")
+    if mode == SHARED:
+        narrow[narrow.index(87)] = 226  # Inset relocated out of the shared tile bank.
     lever = array(art, "fast_lever_ids")
     # Exclude the background fill, which can also be an ordinary dark wall.
     unique = lever[:3] + lever[4:]
@@ -151,5 +154,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("rom", "wad", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
-    parser.add_argument("--mode", type=int, default=5, choices=(5, 7))
+    parser.add_argument("--mode", type=int, default=5, choices=(5, 7, SHARED))
     check(**vars(parser.parse_args()))

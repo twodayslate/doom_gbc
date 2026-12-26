@@ -4,10 +4,13 @@ import argparse
 import io
 from pathlib import Path
 from pyboy import PyBoy
+from view_modes import SHARED, TITLE_CYCLE
 
 MODE, MISSION, GEOMETRY, QUALITY = 0xc1a4, 0xc196, 0xc2fe, 0xc2ff
-COLOR, EMPTY, TEX, MONO, FAST = 1, 2, 0, 3, 5
-LABELS = ["TEXTURED", "DITHERED + COLOR", "GEOMETRY ONLY", "DITHERED", None, "FAST PLAY"]
+COLOR, EMPTY, TEX, MONO, FAST, PROJECTED = 1, 2, 0, 3, 5, 7
+LABELS = {TEX: "TEXTURED", COLOR: "DITHERED + COLOR", EMPTY: "GEOMETRY ONLY",
+          MONO: "DITHERED", FAST: "FAST PLAY", PROJECTED: "TEXTURED PLAY",
+          SHARED: "SHARED TILES"}
 
 
 def check(rom, output):
@@ -42,6 +45,13 @@ def check(rom, output):
         assert (m[MODE], m[QUALITY]) == (mode, quality), (m[MODE], m[QUALITY], mode, quality)
         assert text == (" " + key + "  " + LABELS[quality]).ljust(20), text
 
+    def cycle_to(mode, quality):
+        index = TITLE_CYCLE.index(m[QUALITY])
+        for _ in range((TITLE_CYCLE.index(quality) - index) % len(TITLE_CYCLE)):
+            index = (index + 1) % len(TITLE_CYCLE)
+            tap("b" if mode == 3 else "a")
+            label(mode, TITLE_CYCLE[index])
+
     def playing(quality):
         actual = (m[MODE], m[QUALITY], m[GEOMETRY], actors(), parked(), m[0xffff], m[0xff40])
         assert actual[:3] == (1, quality, int(quality == EMPTY)), actual
@@ -54,12 +64,11 @@ def check(rom, output):
     try:
         gb.tick(180, False)
         gb.tick(2, True)
-        label(3, COLOR)
+        label(3, SHARED)
         save("title")
         title = io.BytesIO()
         gb.save_state(title)
-        tap("b")
-        label(3, EMPTY)
+        cycle_to(3, EMPTY)
         save("title-geometry")
         tap("start", 240)
         playing(EMPTY)
@@ -72,10 +81,7 @@ def check(rom, output):
         save("map-geometry")
         old = pose()
         count = parked()
-        tap("a")
-        label(2, FAST)
-        tap("a")
-        label(2, TEX)
+        cycle_to(2, TEX)
         assert not actors()
         tap("b", 240)
         playing(TEX)
@@ -85,6 +91,7 @@ def check(rom, output):
 
         title.seek(0)
         gb.load_state(title)
+        cycle_to(3, COLOR)
         tap("start", 240)
         playing(COLOR)
         save("color")
@@ -106,9 +113,7 @@ def check(rom, output):
         assert bytes(m[4, 0xd000:0xd000+6*count]) == data
         tap("start", 100)
         label(2, EMPTY)
-        for q in (FAST, TEX, MONO, COLOR):
-            tap("a")
-            label(2, q)
+        cycle_to(2, COLOR)
         tap("start", 240)
         playing(COLOR)
         assert count == actors() and pose() == old
@@ -122,9 +127,7 @@ def check(rom, output):
 
         title.seek(0)
         gb.load_state(title)
-        tap("b")
-        tap("b")
-        label(3, FAST)
+        cycle_to(3, FAST)
         save("title-fast")
         tap("start", 240)
         playing(FAST)
@@ -136,9 +139,8 @@ def check(rom, output):
         assert pose() != old
         title.seek(0)
         gb.load_state(title)
-        for q in (EMPTY, FAST, TEX, MONO, COLOR, EMPTY):
-            tap("b")
-            label(3, q)
+        cycle_to(3, FAST)
+        cycle_to(3, EMPTY)
         tap("select", 100)
         for mission in range(9):
             if mission:
@@ -162,9 +164,13 @@ def check(rom, output):
             save(f"fast-mission-{mission+1}")
             tap("start", 400)
             label(2, FAST)
-            for q in (TEX, MONO, COLOR):
-                tap("a")
-                label(2, q)
+            cycle_to(2, SHARED)
+            tap("start", 270)
+            playing(SHARED)
+            assert actors() == count and m[MISSION] == mission and pose() == old, mission
+            tap("start", 400)
+            label(2, SHARED)
+            cycle_to(2, COLOR)
             tap("start", 340)
             playing(COLOR)
             assert actors() == count and m[MISSION] == mission and pose() == old, mission
