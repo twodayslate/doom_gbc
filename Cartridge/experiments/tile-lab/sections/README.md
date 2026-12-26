@@ -13,3 +13,9 @@ A [map stream](strips.py) reuses strips from the preceding row or the last decod
 The directory in bank 505 checks both coordinates, heading, sector, eye, door and all 85 live height pairs. On a miss the game renders the frame normally. The assembler restores mapper state between groups of reads. A best-fit allocator leaves a guard block at the end of existing data. All addresses depend on the exact v90 build.
 
 Before the additional depth differences and hazard changes, 757 views occupied 219,659 map bytes including 12,288 bytes of dictionaries, 69,027 bytes of geometry and 13,220 bytes of index and guards. In PyBoy, [the joint check](checks.py) verified all 1,514 observed draws for those views, including both live coordinates changing independently and a distant floor, ceiling and door changing and reverting. The held-out route had 15 exact matches in 1,734 draws, up from 11. A guard test that changed the high byte of Y by 17 moved the player outside the level. The corrected test changes the low byte in bounds.
+
+## Depth differences and staging
+
+The [SM83 depth reader](zipdepth.asm) decodes two face-bin differences per byte. Values 1–15 represent signed changes of −7 through +7 relative to the previous lane. Zero selects an absolute face, including each first lane. An absent face retains the explicit depth that controls sprite clipping. For the same 757 cameras, this cut the depth stream from 69,027 to 65,535 bytes. All 123 measured backgrounds were pixel-identical. The 253-byte kernel fits in the 256-byte WRAM reservation.
+
+A separate [SRAM trial](turbo.asm) stages tokens before switching to the shared dictionary. It costs an extra byte per camera. At 757 cameras, firing while turning went from 32.25 to 32.45 world FPS, but fighting in the computer room fell from 23.69 to 23.49. The final build uses the direct reader.

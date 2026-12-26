@@ -19,7 +19,33 @@ Transfer:
     ld de,$c1b8
     ld bc,$d4e0
 .depth
+IF DEF(DIFFERENCES)
+    ; High then low nibble. Each delta advances the previous face's depth
+    ; bin. Zero switches to an absolute byte, mandatory in the first lane.
+    ; The immediate lives in this kernel's writable copy in WRAM2.
+    bit 0,c
+    jr nz,.odd
     ld a,[hli]
+    ld [.odd+1],a
+    swap a
+    jr .delta
+.odd
+    ld a,0
+.delta
+    and 15
+    jr z,.raw
+    sub 8
+    push hl
+    ld h,b
+    ld l,c
+    dec l
+    add [hl]
+    pop hl
+    jr .ready
+.raw
+ENDC
+    ld a,[hli]
+.ready
     ld [bc],a
     inc c
     and a

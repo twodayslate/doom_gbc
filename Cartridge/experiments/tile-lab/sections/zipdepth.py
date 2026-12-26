@@ -7,12 +7,17 @@ import struct
 LIMIT = 4000
 
 
-def transform(src):
+def transform(src, differences=True):
     """Replace the paired transfer body only. Keep bank switching and lookup."""
     asm = Path(__file__).with_suffix(".asm").read_text()
     start = src.index("Transfer:\n")
     end = src.index("\n.record\n", start) + 1
-    return src[:start] + asm + src[end:]
+    return (
+        ("DEF DIFFERENCES EQU 1\n" if differences else "")
+        + src[:start]
+        + asm
+        + src[end:]
+    )
 
 
 def distance(f):
@@ -65,14 +70,20 @@ def clips(buf, raw):
     buf.append(0)
 
 
-def append(buf, row):
+def append(buf, row, differences):
     # The clip length byte wraps after 255. Per-post counts retain the
     # complete length even for 160 active steps, the engine's limit.
     assert max(row[81:101]) <= 8
     assert len(row) == 101 + 3 * sum(row[81:101])
     assert (len(row) - 81) & 255 == row[80]
-    for d, f in zip(row[:20], row[60:80], strict=True):
-        buf.append(f)
+    for i, (d, f) in enumerate(zip(row[:20], row[60:80], strict=True)):
+        if differences and i % 2 == 0:
+            tag = len(buf)
+            buf.append(0)
+        if differences and i and -7 <= f - row[59 + i] <= 7:
+            buf[tag] |= (8 + f - row[59 + i]) << (0 if i % 2 else 4)
+        else:
+            buf.append(f)
         if f:
             assert distance(f) == d, (f, d)
         else:
@@ -83,12 +94,19 @@ def append(buf, row):
     clips(buf, row[101:])
 
 
-def unpack(buf, p):
+def unpack(buf, p, differences):
     """Host mirror used to verify every chunk before it is published."""
     ds, fs = bytearray(), bytearray()
-    for _ in range(20):
-        f = buf[p]
-        p += 1
+    for i in range(20):
+        if differences and i % 2 == 0:
+            tag = buf[p]
+            p += 1
+        code = (tag & 15 if i % 2 else tag >> 4) if differences else 0
+        if code:
+            f = fs[-1] + code - 8
+        else:
+            f = buf[p]
+            p += 1
         fs.append(f)
         ds.append(distance(f) if f else buf[p])
         p += not f
@@ -125,7 +143,7 @@ def unpack(buf, p):
     ), p + 1
 
 
-def pack(rows, put):
+def pack(rows, put, differences=True):
     """Publish independent bank-local chunks and return one MBC5 pointer per key."""
     pointers = {}
     buf = bytearray()
@@ -141,14 +159,14 @@ def pack(rows, put):
 
     for key, (_, payload) in rows.items():
         p = len(buf)
-        append(buf, payload)
+        append(buf, payload, differences)
         if len(buf) > LIMIT:
             del buf[p:]
             commit()
             p = 0
-            append(buf, payload)
+            append(buf, payload, differences)
         assert len(buf) <= LIMIT
-        decoded, end = unpack(buf, p)
+        decoded, end = unpack(buf, p, differences)
         assert decoded == payload and end == len(buf)
         offsets[key] = p
     if buf:

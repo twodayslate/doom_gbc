@@ -17,9 +17,9 @@ GUARDS = 0x7E00
 SEARCH = 0x7F60
 
 
-def install(buf):
+def install(buf, differences, codec):
     src = Path(depth.__file__).with_suffix(".asm").read_text()
-    src = zipdepth.transform(src)
+    src = zipdepth.transform(src, differences)
     for before, after in [
         ("ld a,242", f"ld a,{BANK - 256}"),
         ("DIRECTORY EQU $5000", f"DIRECTORY EQU ${DIRECTORY:x}"),
@@ -30,7 +30,7 @@ def install(buf):
     asm = OUT / "joint.asm"
     asm.write_text(src)
     depth.patch(buf, paired=True, source=asm, output=OUT, search=(BANK, SEARCH))
-    strips.patch(buf)
+    codec.patch(buf)
 
 
 class Space:
@@ -94,23 +94,26 @@ def directory(buf, rows, dp, mp):
     return len(index) + 170 * len(states)
 
 
-def build(rows, maps, *, wet=False):
+def build(rows, maps, *, wet=False, differences=True, staged=False):
     buf = bytearray(depth.ROM.read_bytes())
     assert hashlib.sha256(buf).hexdigest() == depth.BASE
     if wet:
         import liquid
 
         liquid.patch(buf)
-    install(buf)
+    import turbo
+
+    codec = turbo if staged else strips
+    install(buf, differences, codec)
     space = Space(buf)
     print("room", space.free(), flush=True)
     # Reserve the global dictionary before allocating the largest chunks.
     space.reserve(strips.BANK, strips.START, strips.SIZE)
     space.label = "depth"
-    dp = zipdepth.pack(rows, space.put)
+    dp = zipdepth.pack(rows, space.put, differences)
     space.chunks.append((strips.BANK, strips.START, strips.START + strips.SIZE))
     space.label = "maps"
-    mp = strips.pack(dict(zip(rows, maps, strict=True)), space.put)
+    mp = codec.pack(dict(zip(rows, maps, strict=True)), space.put)
     space.sizes["index"] = directory(buf, rows, dp, mp)
     print("layout", space.sizes, "unused", space.free(), flush=True)
     buf[334:336] = bytes(2)
