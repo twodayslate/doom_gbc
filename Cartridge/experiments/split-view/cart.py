@@ -222,7 +222,11 @@ def build(n, variant=None, layout=None):
     draw = assembly("draw.c", DRAW)
     f = link.work / "route.c"
     base = layout.base if layout else BASE
-    f.write_text(router(len(fetch), layout))
+    f.write_text(
+        layout.router(len(fetch))
+        if hasattr(layout, "router")
+        else router(len(fetch), layout)
+    )
     code = link.compile_code(f, base)
     assert len(code) <= 0x5A00 - base and len(fetch) <= 192 and len(draw) <= 896, (
         len(code),

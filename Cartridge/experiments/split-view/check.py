@@ -10,16 +10,7 @@ from transition_test import output
 from test_ledge_crossing import run
 
 
-def sample(name, refine=None, regions=REGIONS):
-    dense = name.startswith("dense") or refine is not None
-    ref = dict(np.load(OUT / (name + ".npz")))
-    poses = (
-        ref["poses"]
-        if refine
-        else np.load(OUT / ("dense.npz" if dense else "rays.npz"))["poses"]
-    )
-    data = ref["records"][ref["index"]] if refine else ref["data"]
-    records = data.reshape(len(poses), 64 if dense else 128, -1)
+def decoder(ref, records, dense, refine=None):
     heights = [5, 4, 5] if dense else [4, 3, 3, 4]
     angles = np.array([4, 16, 24, 30] if dense else range(0, 36, 6))
     scale = np.cos(angles * np.pi / 128)
@@ -60,6 +51,20 @@ def sample(name, refine=None, regions=REGIONS):
             refine(r, record, ref, result)
         return result
 
+    return expected
+
+
+def sample(name, refine=None, regions=REGIONS):
+    dense = name.startswith("dense") or refine is not None
+    ref = dict(np.load(OUT / (name + ".npz")))
+    poses = (
+        ref["poses"]
+        if refine
+        else np.load(OUT / ("dense.npz" if dense else "rays.npz"))["poses"]
+    )
+    data = ref["records"][ref["index"]] if refine else ref["data"]
+    records = data.reshape(len(poses), 64 if dense else 128, -1)
+    expected = decoder(ref, records, dense, refine)
     cases = [(*map(int, p), i, i * 43 % 256) for i, p in enumerate(poses)]
     for _, x, y, w, h in regions:
         i = np.argmin(((poses[:, :2] - [x + w * 8, y + h * 8]) ** 2).sum(1))

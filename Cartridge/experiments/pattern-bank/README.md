@@ -70,3 +70,5 @@ Run `./experiments/pattern-bank/run.sh` from Cartridge with the [split-view prer
 - `patterns-all.png` shows eleven views across all six cartridges. Fixed screenshots hide actors except at the starting view.
 - `patterns-reference.png` compares the previous and combined builds with the eight PC views.
 - `patterns.mp4` shows nine gameplay runs at one video frame per emulated refresh, with actors active and no audio track. Panel rates are the averages of the corresponding input trials. The moving-door clip is a functional check without an FPS label.
+
+The [full-grid follow-up](../full-grid/README.md) tests first-level coverage, door changes, visual artifacts and movement away from the original regions.

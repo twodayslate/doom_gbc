@@ -103,20 +103,21 @@ def surface(name, dx, dy):
     return STEEL if abs(dx) > abs(dy) else SIDE
 
 
-def lines():
+def lines(sectors=None):
+    sectors = m.sectors if sectors is None else sectors
     side = list(struct.iter_unpack("<hh8s8s8sH", level_chunks(wad, 1, 1)["SIDEDEFS"]))
     records = []
     for i, (*_, r, left) in enumerate(m.lines):
         x, y, dx, dy = map(int, m.edges[:4, i])
         a = side[r][-1]
         b = side[left][-1] if left != 65535 else a
-        low, hi = m.sectors[a][:2]
-        low2, hi2 = m.sectors[b][:2]
+        low, hi = sectors[a][:2]
+        low2, hi2 = sectors[b][:2]
         if (
             left != 65535
             and low == low2
             and hi == hi2
-            and m.sectors[a][2:4] == m.sectors[b][2:4]
+            and sectors[a][2:4] == sectors[b][2:4]
         ):
             continue
         sealed = left == 65535 or max(low, low2) >= min(hi, hi2)
@@ -131,13 +132,14 @@ def lines():
     return np.array(records, dtype=np.float32).T
 
 
-def trace(pos):
+def trace(pos, *, sectors=None, watch=None):
+    sectors = m.sectors if sectors is None else sectors
     # Two samples per yaw unit. Nearest crossings first, through variable-height
     # portals. Depth and the nearest rising floor remain separate from the image.
     t = (np.arange(512) + 0.01) * (math.tau / 512)
     rx, ry = (np.tile(a, len(pos)).astype("f")[:, None] for a in (np.cos(t), np.sin(t)))
     x, y, sec = (np.repeat(col, 512) for col in np.array(pos).T)
-    heights = np.array([s[:2] for s in m.sectors])
+    heights = np.array([s[:2] for s in sectors])
     floors, ceilings = heights.T
     mats = np.array(
         [
@@ -151,7 +153,7 @@ def trace(pos):
             for s in m.sectors
         ]
     )
-    ax, ay, dx, dy, front, back, solid, paint = lines()
+    ax, ay, dx, dy, front, back, solid, paint = lines(sectors)
     near = (
         (np.minimum(ax, ax + dx) < x.max() + 1024)
         & (np.maximum(ax, ax + dx) > x.min() - 1024)
@@ -175,7 +177,8 @@ def trace(pos):
         & (np.abs(div) > 0.00001)
     )
     distance[~keep] = 4096
-    order = np.argpartition(distance, 23, axis=1)[:, :24]
+    limit = min(24, distance.shape[1])
+    order = np.argpartition(distance, limit - 1, axis=1)[:, :limit]
     order = np.take_along_axis(
         order, np.argsort(np.take_along_axis(distance, order, axis=1), axis=1), axis=1
     )
@@ -208,6 +211,10 @@ def trace(pos):
         )
         buf[free & (sy <= top[:, None])] = CEIL
         free &= buf == 255
+        if watch is not None:
+            # Tag the actual first contact, including a door that closes
+            # the view of another door farther down the same sightline.
+            watch(idx, live & free.any(axis=1), front, back)
         stop = live & (solid[idx] != 0)
         passed = live & ~stop
         color = paint[idx]

@@ -45,8 +45,8 @@ EXTRAS = {
 VIDEO = [ALL[0], "Coverage", "Packed"]
 
 
-def rates():
-    with (OUT / "patterns-times.csv").open() as f:
+def rates(data="patterns-times.csv"):
+    with (OUT / data).open() as f:
         return {
             (r["tag"], r["test"]): float(r["background"]) for r in csv.DictReader(f)
         }
@@ -182,8 +182,13 @@ def compare():
     pairs(frames)
 
 
-def movie():
-    speeds = rates()
+def movie(
+    names=VIDEO,
+    labels=("Before", "All four changes", "More positions, old tiles"),
+    filename="patterns.mp4",
+    data="patterns-times.csv",
+):
+    speeds = rates(data)
     size = (1504, 554)
     runs = [
         *SEQUENCE[:3],
@@ -217,7 +222,7 @@ def movie():
         "yuv420p",
         "-movflags",
         "+faststart",
-        str(OUT / "patterns.mp4"),
+        str(OUT / filename),
     ]
     with (
         patch.dict(measure.trials, {**EXTRA, "open": (2288, 496, 0, "", 135)}),
@@ -239,7 +244,7 @@ def movie():
                 "ra",
             )
             try:
-                for i, name in enumerate(VIDEO):
+                for i, name in enumerate(names):
                     g, keys = headroom.init("fast", key, rom(name))
                     machines.append(g)
                     if key == "open":
@@ -250,7 +255,7 @@ def movie():
                         d,
                         x,
                         63,
-                        ["Before", "All four changes", "More positions, old tiles"][i],
+                        labels[i],
                         22,
                         ["white", TEAL, GOLD][i],
                     )
