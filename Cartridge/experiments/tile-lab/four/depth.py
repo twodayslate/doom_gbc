@@ -28,10 +28,11 @@ GAPS = {
 }
 
 
-def snapshot(gb):
+def snapshot(gb, *, wide=False):
     """Capture the active columns just before draw_shared_tiles.
 
     One depth byte encodes two identical 16-bit samples in units of four.
+    With wide=True the size tag wraps and the 20 counts are authoritative.
     Keep active step triples only. Unused slots may contain retired data.
     """
     m = gb.memory
@@ -50,7 +51,7 @@ def snapshot(gb):
         for q in range(j * 8, j * 8 + n):
             clips.append(m[7, 0xD540 + q])
             clips.extend(m[7, 0xD280 + 2 * q : 0xD282 + 2 * q])
-    body.append(len(clips))
+    body.append(len(clips) & 255 if wide else len(clips))
     body.extend(clips)
     for base in (0xD000, 0xD200):
         for i in range(base, base + 448, 32):
