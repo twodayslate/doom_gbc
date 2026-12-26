@@ -12,6 +12,8 @@ The [wide projection builds](Cartridge/experiments/tile-lab/wide/README.md) use 
 
 The [Relay experiment](Cartridge/experiments/tile-lab/relay/README.md) selects preprojected wall strips from live geometry. Over the same continuous controls, 20 rays reached 14.53 FPS, 40 reached 8.19 FPS and the 160-column cache reached 20.57 FPS. The report separates exact camera hits from ordinary movement and compares each build with both the PC game and our desktop renderer.
 
+The [single-pass Relay experiment](Cartridge/experiments/tile-lab/relay/single/README.md) keeps all 1,336 cached views and uses live projected strips on a miss. Continuous play measured 20.65 FPS versus 20.57 before. Uncached turns slowed from 24.29 to 23.10 FPS. The report includes matched PC views and a separate 1,734-draw replay against the desktop renderer.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.

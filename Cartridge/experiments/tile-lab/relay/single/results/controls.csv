@@ -1,0 +1,11 @@
+build,step,keys,refreshes,flips,fps,overflow,hits,misses
+dense160,1,up,210,82,23.322,0,82,0
+dense160,2,right+a,150,70,27.873,0,71,0
+dense160,3,up+right,150,50,19.909,0,1,49
+dense160,4,up,150,33,13.14,0,0,32
+dense160,5,left+a,150,44,17.52,0,0,44
+single,1,up,210,82,23.322,0,82,0
+single,2,right+a,150,70,27.873,0,71,0
+single,3,up+right,150,46,18.316,0,1,45
+single,4,up,150,34,13.538,0,0,33
+single,5,left+a,150,48,19.113,0,0,49
