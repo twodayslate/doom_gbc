@@ -1,6 +1,13 @@
 ; v90 profiling only. RGBDS bank numbers here index the patch file.
 ; In the live ROM, bank 1 below corresponds to 234, bank 2 to 236
 ; and bank 3 to upper bank 256. See depth.py.
+IF DEF(PAIRED)
+    DEF DIRECTORY EQU $5000
+    DEF FIELDS EQU 6
+ELSE
+    DEF DIRECTORY EQU $7400
+    DEF FIELDS EQU 4
+ENDC
 SECTION "Install call", ROMX[$76c1], BANK[1]
     call Install
     ds 5,0
@@ -52,7 +59,11 @@ TryDepth:
     ld e,$e9
     ld hl,$7e8a
     call $3ea7
+IF DEF(PAIRED)
+    jp Fallback
+ELSE
     jp $7b09
+ENDC
 DepthHit:
     ; Step triples staged in SRAM3. Restore clip counts, active records
     ; and signed support height for all 20 lanes in WRAM7.
@@ -120,6 +131,11 @@ DepthHit:
     ld [$4000],a
     pop af
     ldh [$ff70],a
+IF DEF(PAIRED)
+    ; The codebook decoder restores its own light ramp.
+    ld a,[$d443]
+    ld [$d4f8],a
+ELSE
     ld a,[$d443]
     ld hl,$c2fb
     cp [hl]
@@ -138,19 +154,31 @@ DepthHit:
     call $0eac
     add sp,4
 .done
+ENDC
     ld hl,$d1bc
     ld [hl],1
     ld e,$ec
     ld hl,Switches
     call $3ea7
     jp $7b2c
+IF DEF(PAIRED)
+Fallback:
+    ; Clear after raster so misses cannot reuse a stale codebook pointer.
+    ld hl,$d4f8
+    ld [hl],0
+    jp $7b09
+ENDC
 TryEnd:
     ASSERT TryEnd <= $4200
 
 SECTION "Ninth bit transfer", ROMX[$7200], BANK[3]
 LOAD "Dormant span kernel",WRAMX[$df00],BANK[2]
 Transfer:
+IF DEF(PAIRED)
+    ld a,242
+ELSE
     xor a
+ENDC
     call .map
     call Search
     call .restore
@@ -205,6 +233,10 @@ Transfer:
     dec b
     jr nz,.clip
     call .restore
+IF DEF(PAIRED)
+    xor a
+    ret
+ELSE
     ; Keep interrupt service points between groups of rows.
     ld de,$d000
     call .plane
@@ -233,6 +265,7 @@ Transfer:
     dec c
     jr nz,.half
     ret
+ENDC
 .row
     ld b,20
 .loop
@@ -275,7 +308,7 @@ Search:
     ld l,a
     ld h,0
     add hl,hl
-    ld de,$7400
+    ld de,DIRECTORY
     add hl,de
     ld a,[hli]
     ld h,[hl]
@@ -316,7 +349,7 @@ Search:
     ENDR
     pop de
     ld de,$d440
-    REPT 4
+    REPT FIELDS
         ld a,[hli]
         ld [de],a
         inc e
@@ -347,10 +380,28 @@ Search:
     ret
 .reject
     pop hl
-    ld de,14
+    ld de,10+FIELDS
     add hl,de
     dec b
     jr nz,.scan
     or 1
     ret
 SearchEnd:
+
+IF DEF(PAIRED)
+; The joint directory checks both pointers once. A hit leaves the map bank
+; and address on the stack, exactly as the original codebook reader expects.
+SECTION "Paired map dispatch", ROMX[$443b], BANK[4]
+Paired:
+    ld a,[$d4f8]
+    and a
+    jp z,$44ea
+    push af
+    ld hl,$d444
+    ld a,[hli]
+    ld c,a
+    ld b,[hl]
+    push bc
+    jp $503b
+PairedEnd:
+ENDC

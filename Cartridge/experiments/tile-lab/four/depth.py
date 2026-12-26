@@ -91,14 +91,17 @@ def insert(buf, bank, addr, payload):
     buf[base : base + len(payload)] = payload
 
 
-def apply(buf, source=None):
+def patch(buf, paired=False):
     """Mutate one v90 ROM copy. The caller recomputes the checksum."""
     stock = ROM.read_bytes()
     assert len(buf) == 512 * PAGE and hashlib.sha256(stock).hexdigest() == BASE
     OUT.mkdir(exist_ok=True, parents=True)
-    obj, binary, sym = [OUT / ("depth." + name) for name in ("o", "bin", "sym")]
+    prefix = "paired." if paired else "depth."
+    flags = ["-DPAIRED=1"] if paired else []
+    obj, binary, sym = [OUT / (prefix + name) for name in ("o", "bin", "sym")]
     subprocess.run(
-        ["rgbasm", "-Werror", "-o", obj, Path(__file__).with_suffix(".asm")], check=True
+        ["rgbasm", "-Werror", *flags, "-o", obj, Path(__file__).with_suffix(".asm")],
+        check=True,
     )
     subprocess.run(["rgblink", "-o", binary, "-n", sym, obj], check=True)
     labels = {
@@ -116,7 +119,31 @@ def apply(buf, source=None):
     insert(buf, 234, 0x4150, code[0x4150 : labels["TryEnd"]])
     insert(buf, 234, 0x7FC5, code[0x7FC5 : labels["InstallEnd"]])
     insert(buf, 236, 0x7FEA, code[PAGE + 0x7FEA : PAGE + 0x7FEF])
-    insert(buf, 256, 0x7200, code[2 * PAGE + 0x7200 : 2 * PAGE + labels["SearchEnd"]])
+    if paired:
+        insert(
+            buf,
+            256,
+            0x7200,
+            code[
+                2 * PAGE + 0x7200 : 2 * PAGE + 0x7200 + labels["TransferEnd"] - 0xDF00
+            ],
+        )
+        insert(
+            buf, 498, 0x7300, code[2 * PAGE + 0x7300 : 2 * PAGE + labels["SearchEnd"]]
+        )
+        buf[248 * PAGE + 0x443B : 248 * PAGE + labels["PairedEnd"]] = code[
+            3 * PAGE + 0x443B : 3 * PAGE + labels["PairedEnd"]
+        ]
+    else:
+        insert(
+            buf, 256, 0x7200, code[2 * PAGE + 0x7200 : 2 * PAGE + labels["SearchEnd"]]
+        )
+
+
+def apply(buf, source=None):
+    """Install separate depth and uncompressed map records."""
+    patch(buf)
+    stock = ROM.read_bytes()
     rows = samples(stock if source is None else bytes(source))
     current = dict(GAPS)
     states = {}
