@@ -60,6 +60,29 @@ The matched comparison runs 48 poses per segment, across one walk and four turns
 
 These are changes to the indexed background per emulated second with simulation and sound enabled. Timed runs use no CPU hooks. Actor positions are controlled for the entry combat tests. The walks last only 44 refreshes, about 0.74 seconds. The largest unchanged interval on that firing walk fell from 184 to 100 ms. In the longer test only 24 of 34 firing draws used the prepared data. The longer trials leave the sampled region and can show invalid fallback graphics. They are excluded from these claims. The temporary images use the earlier depth records, so unchanged clipping data does not guarantee exact alignment of sprites with new surfaces.
 
+### Playing with the live foreground
+
+[Replay inputs and checks](gameplay.py) · [Rates](results/gameplay.csv) · [Per-refresh events](results/events.csv)
+
+Eight independent takes show the shared 240-tile renderer with the existing player, weapon, HUD, AI, damage and pickups. Each starts the v84 timing fixture at a prepared camera. The camera groups are linked separately. The entry walk has no pickups in reach, so three takes temporarily reposition existing objects before boot. The two room fights keep the original actor positions. Only joypad input drives each take after setup. Sound emulation runs during measurement. The video is silent.
+
+| Start (s) | Take | Relocated before boot | Whole clip view/s | D-pad view/s | D-pad background/s |
+|---:|---|---|---:|---:|---:|
+| 0.00 | Turn at entry | None | 27.57 | 31.49 | 33.66 |
+| 1.09 | Walk forward and back | None | 34.06 | 34.27 | 33.29 |
+| 3.11 | Collect ammo and armor | Clip and armor | 27.28 | 29.86 | 28.90 |
+| 5.24 | Collect, equip and fire shotgun | Shotgun and soldier | 20.71 | 22.18 | 22.18 |
+| 8.14 | Walk and fire at two soldiers | Two soldiers | 26.28 | 20.63 | 22.81 |
+| 10.65 | Aim and fire in computer room | None | 17.54 | 20.26 | 18.13 |
+| 13.33 | Exchange fire with ledge enemy | None | 19.17 | — | — |
+| 17.40 | Turn on stairs | None | 19.41 | 29.86 | 31.06 |
+
+View/s counts RGB changes in the top 160 × 112 pixels, including the weapon and actors. The recording retains the entire 160 × 144 LCD. Background/s counts indexed background changes on page flips. Display and page events can fall on opposite sides of an input boundary. D-pad columns count only refreshes with directional input held, including response delay. These samples span just 35–62 refreshes each. The whole clip also includes pauses, recoil and movement after release. The stationary ledge fight reused a single background throughout. Its 19.17 view changes per second measure foreground activity only. None of these figures establishes a sustained frame rate across the level.
+
+Ammo rose from 50 to 60 and armor from 0 to 100. The shotgun supplied eight shells, auto-equipped and spent one shell on a kill. In the moving fight the pistol spent five rounds and picked up five, leaving the counter unchanged overall. Both computer-room soldiers died and player health fell to 88. The elevated enemy launched two type-29 missiles. The first disappeared on the refresh where player health fell from 100 to 91. The second remained active after the enemy died. The enemy is small against a dark wall and the ledge is still hard to distinguish.
+
+Unhooked timing was repeated with separate lookup and fallback probes. The observed player, inventory, enemy and projectile states matched at every refresh. There were 309 completed background draws, zero fallback calls and no overflow flags. A second run reproduced all 1,119 raw LCD frames and both CSVs exactly. This checks selected in-range views in PyBoy. Free traversal between prepared cameras, opening doors and physical hardware remain untested here.
+
 ### Why the other performance numbers differ
 
 The [transfer test](transport/README.md) can publish 59.73 prepared screens/s with 56 pattern uploads per frame. It consumes all eight background palettes and both banks. No actors, gameplay, audio or scene selection run in this test. PyBoy skips the GDMA stall. A separate padded control models the cost. The highest-detail path uses approximately 8,368 of 9,120 double-speed VBlank cycles including margin. This makes it a visual upper bound with very little time for other VBlank work.
@@ -76,6 +99,7 @@ Run `./experiments/tile-lab/run.sh` from Cartridge after preparing the [pinned s
 
 * `quick.png`, `comparison.png` and `more.png` show enlarged unchanged LCD pixels. The full comparison includes the averaged PC reference. The shared result is rails. The 56-update result is stream.
 * `motion.mp4` plays the same 240 pose sequence for each renderer at 20 poses per second. It deliberately removes differences in playback speed. `scroll.mp4` shows the four local-library turns in parallel at emulated speed. Both are silent background diagnostics.
+* `gameplay/gameplay.mp4` shows eight cuts at the original 262144/4389 Hz with repeated frames intact. `gameplay/gameplay.png` contains six sample screens. To repeat only this test, run `gameplay.py` using the environment in `run.sh` and the existing `rails-live.npz`. The output folder also contains the raw per-take LCD arrays and the two gameplay CSVs.
 * The committed CSVs record the named experiments. Binary ROMs, saved reference art, derived visual comparisons and local inputs stay out of source control.
 
 The final rails rerun reproduced the entire timing and validation CSVs byte for byte. The independent decoder and emulator also agreed on all static and motion frames. The ModRetro ROM inspector validated the rails and stream transfer diagnostics, the stream sweep and the local entry panorama. No diagnostic was flashed.

@@ -31,3 +31,4 @@ for tag in mixed joint calm lit contrast trim rails; do
 done
 "$P" "$E/report.py"
 "$P" "$E/show.py"
+"$P" "$E/gameplay.py"
