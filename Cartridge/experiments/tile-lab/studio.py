@@ -4,6 +4,7 @@ from pathlib import Path
 import csv
 import ctypes as ct
 import struct
+from functools import cache
 import subprocess
 import sys
 import numpy as np
@@ -216,11 +217,8 @@ def cameras(group):
             )
 
 
-def render(group, ss, lib, cylindrical=False):
-    labels, poses = zip(*cameras(group))
-    if cylindrical:
-        labels = labels[:4]
-        poses = [(*poses[0][:2], a, *poses[0][3:]) for a in (32, 96, 160, 224)]
+@cache
+def geometry():
     sect = np.array(
         [(a, b, mat(c), mat(d), e) for a, b, c, d, e, *_ in m.sectors], dtype="i4"
     )
@@ -240,9 +238,22 @@ def render(group, ss, lib, cylindrical=False):
         ],
         dtype="i4",
     )
+    return sect, sides, walls, stock()
+
+
+def render(group, ss, lib, cylindrical=False, *, replay=None):
+    if replay is None:
+        labels, poses = zip(*cameras(group))
+    else:
+        poses, heights = replay
+        assert not cylindrical and len(poses) == len(heights)
+    if cylindrical:
+        labels = labels[:4]
+        poses = [(*poses[0][:2], a, *poses[0][3:]) for a in (32, 96, 160, 224)]
+    sect, sides, walls, tex = geometry()
+    sect = sect.copy()
     params = np.array(poses, dtype="i4")
     out = np.empty((len(poses), 112, 160, 3), dtype="u1")
-    tex = stock()
     draw = lib.render
     draw.argtypes = [ct.c_void_p] * 3 + [
         ct.c_int,
@@ -271,6 +282,17 @@ def render(group, ss, lib, cylindrical=False):
             int(cylindrical),
         )
 
+    if replay is not None:
+        # Include the exact sector state at the time the game drew this view.
+        # Consecutive views with the same active heights can share one call.
+        assert heights.shape == (len(poses), len(sect), 2)
+        start = 0
+        for end in range(1, len(poses) + 1):
+            if end == len(poses) or not np.array_equal(heights[start], heights[end]):
+                sect[:, :2] = heights[start]
+                batch(start, end)
+                start = end
+        return out
     batch(0, len(poses))
     if group == "audit":
         assert len(poses) == 123

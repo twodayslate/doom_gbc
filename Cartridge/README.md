@@ -16,7 +16,7 @@ Press **B** once at the title for **Textured Play**, then **Start**. Wall panels
 
 The v89 Textured Play run starts at the first visible level frame and ends with the completed tally. It includes the armor staircase in both directions, two computer-room soldiers, the corridor and walkway fights, the courtyard, the shotgun, the timed lift and the last enemy near the exit. The game reports **100% kills (6/6), 29% items, 100% secrets (3/3)** and a time of 2:14. The 2:27 recording retains all 8,765 LCD refreshes through the results screen. Each frame is enlarged sixfold. The mixer routes only the effects channel to the recording.
 
-Reproduce from this directory with the pinned local v89 ROM, PyBoy 2.7.0, NumPy and FFmpeg. The script boots from memory, supplies controller input and checks the six deaths, armor pickup, shotgun and final tally. It never reads a save or changes any actor placements. The separate tile-lab experiment only supports selected views and is excluded from this run.
+Reproduce from this directory with the pinned local v89 ROM, PyBoy 2.7.0, NumPy and FFmpeg. The script boots from memory, supplies controller input and checks the six deaths, armor pickup, shotgun and final tally. It never reads a save or changes any actor placements. The [host-assisted replay](experiments/tile-lab/README.md#host-assisted-hangar-replay) uses the same controller sequence with externally supplied shared-tile backgrounds. The original v89 recording above runs entirely from the cartridge.
 
 ```sh
 python3 tests/record_hangar.py build/graphics-v89/textured-play-v89.gbc build/hangar-full/Hangar.mp4

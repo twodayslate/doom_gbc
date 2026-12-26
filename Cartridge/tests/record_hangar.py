@@ -54,7 +54,7 @@ ROUTE = [
 ]
 
 
-def capture(rom, folder):
+def capture(rom, folder, *, setup=None):
     data = rom.read_bytes()
     assert hashlib.sha256(data).hexdigest() == SHA256, (
         "This input recording requires the exact v89 cartridge"
@@ -112,12 +112,14 @@ def capture(rom, folder):
             frames += 1
 
         try:
+            if setup is not None:
+                setup(gb)
             gb.tick(240, True)
             gb.button("b", delay=9)
             gb.tick(45, True)
             assert r[0xC2FF] == 7
             # Output routing only. PCM effects play on channel 3. Neither pulse
-            # channel is sent to the recording. No game RAM or ROM edits.
+            # channel is sent to the recording. No gameplay state changes.
             r[0xFF25] = 0x44
             gb.button("start", delay=9)
             frames = -44
@@ -159,13 +161,13 @@ def capture(rom, folder):
     return frames, markers
 
 
-def encode(folder, output, frames, markers):
+def encode(folder, output, frames, markers, *, label="GBC Textured Play v89"):
     # Convert the emulator's sample clock to the actual duration of the LCD run.
     sample_count = (folder / "sfx.f32").stat().st_size // 4
     sr = round(sample_count * RATE / frames)
     meta = folder / "chapters.txt"
     with meta.open("w") as f:
-        print(";FFMETADATA1\ntitle=Hangar | GBC Textured Play v89", file=f)
+        print(f";FFMETADATA1\ntitle=Hangar | {label}", file=f)
         for (start, name), (end, _) in zip(markers, markers[1:] + [(frames, None)]):
             print(
                 f"[CHAPTER]\nTIMEBASE=1/1000\nSTART={round(start * 1000 / RATE)}\nEND={round(end * 1000 / RATE)}\ntitle={name}",

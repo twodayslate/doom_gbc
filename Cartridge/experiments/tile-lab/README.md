@@ -2,6 +2,27 @@
 
 This is an independent renderer and timing experiment. [BX3D](https://www.bxfoundry.com/bx3d/) describes a shared 8×8 library across precomputed angles. [Breathing Earth](https://www.bxfoundry.com/breathing-earth-nes/) also prepares walking views and applies ordered dithering. [nes3d](https://github.com/vidstige/nes3d) discusses pattern clustering with flips. These are research references. No code, textures or pictures from the demos are required.
 
+## Host-assisted Hangar replay
+
+[Complete replay](../../build/tile-lab/hangar/Hangar-shared-tiles.mp4) · [Six paired screens](../../build/tile-lab/hangar/compare.png) · [Recorder](hangar.py)
+
+The left column shows the complete v89 cartridge. The right column uses the same 240 patterns, five palettes and projection as the earlier shared-tile gameplay experiment. Each row compares the same refresh from the same joypad sequence. The computer supplies the background maps to PyBoy. The cartridge still runs movement, collisions, attacks, pickups, depth tests, foreground composition, HUD and sound effects. The ROM on disk is unchanged.
+
+1. Replay the existing v89 controller sequence from boot. Read camera position, heading, sector, interpolated eye height and every floor and ceiling at each of 1,734 draws.
+2. Project the views on the host. Reuse the existing tile library and stabilize the sequence with clamped endpoints. The camera and moving sector heights together identify each view.
+3. Replay the same inputs with the new pattern data in the emulator. Supply the prepared maps before masked surfaces and actors, preserving the live switch. Foreground timing shifted some requests, so the host projected 145 additional states as they occurred. All 1,732 background draws in this pass used the shared library.
+4. Verify the actor deaths, inventory, exit and tally. Both runs ended with 6/6 enemies, 3/3 secrets, 29% items and a game clock of 2:14. The exported video has 8,765 refreshes including the results. Its playback cadence cannot establish cartridge throughput because projection, map lookup and transfer are external.
+
+The first trial wrote patterns directly into VRAM. After a crowded fight, 39 patterns had changed because the compositor restored borrowed tiles from its usual backing data. The replay now supplies the new source patterns during initialization and restoration, moves tile 5 to bank 1 slot 116, and keeps the fifth palette consistent across lighting changes. Checks every 200 draws found no changed resident patterns.
+
+For the opening view, compare raw RGB values at every pixel in rows 0–111 of each capture's zero-based frame 160 with frame 0 of the original tile-lab walk. Exact agreement rose from 54.22% to 95.49%. This checks a single shared camera against the earlier experiment. It says nothing about similarity to the PC game. The sequence used to stabilize edges differs between the two tests. The green corridors remain dark.
+
+To reproduce from Cartridge, prepare the usual tile-lab inputs including `rails-live.npz` and the pinned v89 cartridge. Use the PyBoy 2.7.0 interpreter with NumPy, Pillow, clang++ and FFmpeg installed. Allow about 1.3 GiB for both raw captures.
+
+```sh
+PYTHONPATH=tests:tools python3 experiments/tile-lab/hangar.py
+```
+
 ## First trial
 
 The column experiment could move one split inside a tile. Here a pinhole camera traces both axes at twice the output resolution from the local geometry fixture. The renderer walks intersections in depth order for each ray. Portal floors and ceilings clip what is visible beyond them. All 20 material patterns are generated locally from math, including plating, slats, a ridge skyline, instrument lights and separate liquid and step surfaces. An early projection showed solid walls between sectors open to the sky. A shared-sky ceiling now keeps the sky visible above the lower roof. The projector uses only geometry, names identifying surface classes and camera coordinates. The PC framebuffer is kept out of projection and compression.
