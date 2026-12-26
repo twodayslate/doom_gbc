@@ -4,7 +4,9 @@ A Game Boy Color project for the nine maps of Episode One. The [Phobos engine](C
 
 The [v90 notes](Cartridge/README.md#shared-tiles-v90) cover the cartridge renderer and its performance. The [interactive desktop player](Cartridge/experiments/tile-lab/README.md#play-the-hangar-projection-interactively) uses the full background projector from the latest Hangar video. The two share the same 240 patterns and five base palettes. The ROM computes the view with its own coarser geometry.
 
-Shared Tiles now keeps the green hazard floor distinct from dark walls. The [paired cache experiment](Cartridge/experiments/tile-lab/sections/README.md) measures 773 precomputed views, including a separate full-route coverage test. The standard build includes the liquid fix and retains live geometry. The [latest live renderer tests](Cartridge/experiments/tile-lab/lanes/README.md) cover wall shading, direct tile writes, movement, combat and the full first-level camera replay.
+Shared Tiles now keeps the green hazard floor distinct from dark walls. The [paired cache experiment](Cartridge/experiments/tile-lab/sections/README.md) measures 773 precomputed views, including a separate full-route coverage test. The standard build includes the liquid fix and retains live geometry. The [live renderer tests](Cartridge/experiments/tile-lab/lanes/README.md) cover wall shading, direct tile writes, movement, combat and the full first-level camera replay.
+
+[Surface detail and comparisons](Cartridge/experiments/tile-lab/finish/README.md) show the new default against the earlier cartridge, desktop renderer and PC reference. It reuses the existing 240 slots for clearer doors, stairs and equipment.
 
 ## Build from source
 

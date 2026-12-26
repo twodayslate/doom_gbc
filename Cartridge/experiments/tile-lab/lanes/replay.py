@@ -8,7 +8,7 @@ from shade import OUT, save
 from verify_motion import Reference, Scene
 
 
-def run():
+def camera_history(folder_root=OUT):
     scenes = []
 
     def setup(gb):
@@ -19,10 +19,15 @@ def run():
 
     source = Path("build/graphics-v89/textured-play-v89.gbc")
     # capture verifies the exact historical ROM, route and successful exit.
-    with TemporaryDirectory(dir=OUT) as folder:
+    with TemporaryDirectory(dir=folder_root) as folder:
         record_hangar.capture(source, Path(folder), setup=setup)
     print("captured", len(scenes), flush=True)
     assert len(scenes) == 1734
+    return scenes
+
+
+def run():
+    scenes = camera_history()
     baseline = Reference(OUT / "shade_steps.gbc")
     rom = OUT / "lanes.gbc"
     candidate = Reference(rom, rom)

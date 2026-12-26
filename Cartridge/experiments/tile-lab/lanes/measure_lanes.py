@@ -49,7 +49,7 @@ def direct():
     path("direct").write_bytes(old)
 
 
-def travel(tag, name, series):
+def travel(tag, name, series, path=path):
     # The long walks can spend their last two seconds pressing against a
     # wall. Count a second, uninstrumented run and retain every refresh
     # from the input through the last coordinate change, including pauses.
