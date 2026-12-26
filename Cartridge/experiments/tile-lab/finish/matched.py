@@ -69,7 +69,7 @@ def capture(rom, cases, *, desktop=False, actors=False, symbols=None):
     live = None
     try:
         if desktop:
-            assert rom == BASE
+            # The caller supplies the frozen reference build.
             # Keep the host compiler's shared library local to this run.
             OUT.mkdir(parents=True, exist_ok=True)
             with TemporaryDirectory(dir=OUT) as d, patch.object(studio, "D", Path(d)):

@@ -117,6 +117,8 @@ def install(buf, compact=False):
 
 
 def verify_base(buf):
+    if not __debug__:
+        raise RuntimeError("Run the ROM linker with Python assertions enabled")
     # GB Studio's project identifier and the resulting global checksum
     # differ between otherwise identical native and browser export paths.
     # Compare every other byte, including all hook sites and free space.

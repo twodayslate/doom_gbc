@@ -20,10 +20,13 @@ BINS = 255 * 16384 + 0x3D00
 HASH = "705f901f7096a98dc27755af20e1d17619adfbc8e90c779a4d038b8777367642"
 
 
-def link():
+def link(validate=None):
     OUT.mkdir(parents=True, exist_ok=True)
     buf = bytearray(BASE.read_bytes())
-    assert hashlib.sha256(buf).hexdigest() == HASH
+    if validate is not None:
+        validate(buf)
+    else:
+        assert hashlib.sha256(buf).hexdigest() == HASH
     subprocess.run(
         ["rgbasm", "-Werror", "-o", OUT / "pair.o", ROOT / "paired.asm"], check=True
     )

@@ -1,5 +1,6 @@
 from pathlib import Path
 import hashlib
+import os
 import numpy as np
 from test_episode_consistency import Camera, Mission, Wad, position
 from command_history import symbols_for
@@ -8,7 +9,7 @@ from score import pair, surfaces
 from play import LiveHangar, VIEW_SHARED
 
 ROM = Path("build/shared-v90/native.gbc")
-WAD = Path("build/optimization-lab/round4/geometry-fixture.wad")
+WAD = Path(os.environ.get("GBC_GEOMETRY_WAD", "build/optimization-lab/round4/geometry-fixture.wad"))
 OUT = ROM.parent / "mapping"
 
 
