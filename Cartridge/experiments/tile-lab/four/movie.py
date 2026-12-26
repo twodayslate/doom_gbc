@@ -8,14 +8,15 @@ from benchmark_combat import REFRESH_HZ
 from matrix import OUT, VIEW_SHARED, shots, camera
 
 
-def record(tag, route, keys, frames):
-    run = camera((OUT / (tag + ".gbc")).read_bytes())
+def record(tag, route, keys, frames, *, rom=None):
+    run = camera((rom or OUT / (tag + ".gbc")).read_bytes())
     try:
         x, y, yaw = 1856, 1616, 192
         if route == "offset":
             y -= 32
-        if route == "fight":
-            shot = [s for s in shots()[0] if s.background][6]
+        if route in ("fight", "zigzag", "climb"):
+            idx = {"fight": 6, "zigzag": 3, "climb": 1}[route]
+            shot = [s for s in shots()[0] if s.background][idx]
             x, y, yaw = shot.camera[:3]
             x, y = x - run.m.ox, run.m.oy - y
         gb = run.view(x, y, yaw, VIEW_SHARED)

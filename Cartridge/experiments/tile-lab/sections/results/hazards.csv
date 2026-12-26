@@ -1,0 +1,4 @@
+group,views,with_hazard,with_green,hazard_pixels,green_pixels,intersection,union
+pool,1264,273,272,649475,639438,633542,655371
+walkway,256,256,256,631165,621492,615849,636808
+dry,991,0,0,0,0,0,0

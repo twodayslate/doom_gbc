@@ -1,0 +1,11 @@
+trial,draw,angles,green_visible,reference_mask,green_in_mask,recall,precision
+P,all,256,1,567869,1,0.0,1.587
+P,cached,5,1,3030,1,0.033,1.587
+P,uncached,251,0,564839,0,0.0,
+expanded,all,256,256,567869,503016,88.58,96.496
+expanded,cached,21,21,15415,14256,92.481,71.212
+expanded,uncached,235,235,552454,488760,88.471,97.506
+stock,all,256,0,567869,0,0.0,
+stock,uncached,256,0,567869,0,0.0,
+live,all,256,256,567869,499542,87.968,97.362
+live,uncached,256,256,567869,499542,87.968,97.362

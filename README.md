@@ -4,6 +4,8 @@ A Game Boy Color project for the nine maps of Episode One. The [Phobos engine](C
 
 The [v90 notes](Cartridge/README.md#shared-tiles-v90) cover the cartridge renderer and its performance. The [interactive desktop player](Cartridge/experiments/tile-lab/README.md#play-the-hangar-projection-interactively) uses the full background projector from the latest Hangar video. The two share the same 240 patterns and five base palettes. The ROM computes the view with its own coarser geometry.
 
+Shared Tiles now keeps the green hazard floor distinct from dark walls. The [paired cache experiment](Cartridge/experiments/tile-lab/sections/README.md) measures 773 precomputed views, including a separate full-route coverage test. The standard build includes the liquid fix and retains live geometry.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.

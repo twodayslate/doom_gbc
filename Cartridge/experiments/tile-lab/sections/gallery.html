@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hangar · 123 matched cameras</title>
+<style>
+:root{color-scheme:dark;font:16px/1.45 system-ui;background:#101519;color:#e6edf0}
+body{max-width:1600px;margin:auto;padding:3vw}h1{font-size:clamp(23px,3vw,39px);letter-spacing:-.035em;margin:.25em 0}
+p,small{color:#b9c6cd}small{letter-spacing:.11em;font-weight:600}main{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5vw}
+figure{margin:0}figure:nth-child(2){color:#84e7cd}figure:last-child{color:#eac78b}
+figcaption{display:flex;justify-content:space-between;gap:6px;padding:.55rem 0;border-bottom:2px solid;margin-bottom:8px;font-weight:600;font-size:clamp(13px,1.25vw,22px)}
+nav{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1.6rem 0 1rem}
+button,select{color:inherit;background:#263038;font:inherit;padding:.45em .8em;border:1px solid #46545b;border-radius:6px}
+button{cursor:pointer}button:hover{background:#3e5058}input{width:100%;accent-color:#84e7cd}
+img{display:block;width:100%;aspect-ratio:160/112;image-rendering:pixelated}
+#cam{font-variant-numeric:tabular-nums}section{margin-top:1.5rem;max-width:78ch}
+@media(max-width:810px){main{grid-template-columns:1fr}figure{margin:auto;width:min(100%,480px)}nav{gap:.35rem}select{max-width:66vw}button{padding:.45rem}}
+</style>
+<small>CARTRIDGE TESTS &nbsp; / &nbsp; HANGAR</small>
+<h1>123 matched cameras</h1>
+<p><!--RESULT--></p>
+<nav><button id="prev" aria-label="Previous view">←</button><select id="jump" aria-label="Camera"></select>
+<button id="next" aria-label="Next view">→</button><button id="better">Largest gain</button><button id="worse">Largest drop</button></nav>
+<input id="range" aria-label="Camera index" type="range" min="0" max="122"><p id="cam"></p>
+<main><figure><figcaption>Before · 324<span></span></figcaption><img alt="Previous cartridge"></figure>
+<figure><figcaption>After · 773<span></span></figcaption><img alt="Expanded cartridge"></figure>
+<figure><figcaption>PC reference · 4 × 4</figcaption><img alt="Downsampled PC"></figure></main>
+<section><p>Each score counts pixels within two steps in every 5-bit color channel. The PC captures were averaged in 4 × 4 blocks and resized to the 160 × 112 playfield. The audit excludes actors, weapon and HUD.</p>
+<p>The expanded cache contains all 123 inspection cameras. Just 15 of 1,734 draws from a separate recorded playthrough matched its keys. Use the arrow keys to step between views.</p></section>
+<script>
+const data=/*DATA*/, $=id=>document.getElementById(id), n=data.names.length;
+data.names.forEach((s,i)=>$('jump').add(new Option((i+1)+' / '+s,i)));
+let current;
+function show(i){
+ current=(i+n)%n;
+ $('jump').value=$('range').value=current;
+ $('cam').textContent='View '+(current+1)+' of '+n+'   ·   x, y, angle   '+data.poses[current].join(', ');
+ document.querySelectorAll('img').forEach((e,j)=>e.src=data.panels[j][current]);
+ document.querySelectorAll('span').forEach((e,j)=>e.textContent=data.scores[j][current]);
+}
+const diff=data.scores[1].map((v,i)=>parseFloat(v)-parseFloat(data.scores[0][i]));
+$('next').onclick=()=>show(current+1);$('prev').onclick=()=>show(current-1);
+$('better').onclick=()=>show(diff.indexOf(Math.max(...diff)));
+$('worse').onclick=()=>show(diff.indexOf(Math.min(...diff)));
+$('jump').onchange=$('range').oninput=e=>show(+e.target.value);
+document.onkeydown=e=>{if(e.target.matches('select,input'))return;if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};
+show(3);
+</script></html>
