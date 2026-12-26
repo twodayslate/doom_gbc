@@ -10,6 +10,18 @@ See the [source checkout instructions](../README.md) for the first build. This d
 
 Press **B** once at the title for **Textured Play**, then **Start**. Wall panels now use a shared library of 64 tiles selected by direction, distance, surface and hit position. This adapts the tile-sharing idea from the [BX3D demonstration](https://www.bxfoundry.com/bx3d/) in Phobos. Across 16 poses, average color error fell 1.4%. Across 45 routes, visible updates fell from 13.73 to 12.86 per second. Fast Play remains the default.
 
+### Complete Hangar replay
+
+[Full video with chapter markers](build/hangar-full/Hangar.mp4) · [Controller sequence and recorder](tests/record_hangar.py)
+
+The v89 Textured Play run starts at the first visible level frame and ends with the completed tally. It includes the armor staircase in both directions, two computer-room soldiers, the corridor and walkway fights, the courtyard, the shotgun, the timed lift and the last enemy near the exit. The game reports **100% kills (6/6), 29% items, 100% secrets (3/3)** and a time of 2:14. The 2:27 recording retains all 8,765 LCD refreshes through the results screen. Each frame is enlarged sixfold. The mixer routes only the effects channel to the recording.
+
+Reproduce from this directory with the pinned local v89 ROM, PyBoy 2.7.0, NumPy and FFmpeg. The script boots from memory, supplies controller input and checks the six deaths, armor pickup, shotgun and final tally. It never reads a save or changes any actor placements. The separate tile-lab experiment only supports selected views and is excluded from this run.
+
+```sh
+python3 tests/record_hangar.py build/graphics-v89/textured-play-v89.gbc build/hangar-full/Hangar.mp4
+```
+
 ## Projected textures, v88
 
 [8 MiB cartridge](build/graphics-v88/textured-play-v88.gbc) · [Gameplay](build/graphics-v88/final/Textured-Play-v88.mp4) · [Walkway comparison](build/graphics-v88/final/walkway.mp4) · [16 scenes](build/graphics-v88/final/compare.html) · [Tests and results](experiments/projected-v88.md)
