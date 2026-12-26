@@ -13,6 +13,32 @@ __asm
     ld h,#0xd6
     ld a,(#0xc197)
     add (hl)
+#if REPROJECT
+    ; D6DA selects a corrected bearing table in bank 306.
+    ld l,a
+    di
+    ld a,#1
+    ld (#0x3000),a
+    ld a,(#0xd6da)
+    or a
+    jr z,02107$
+#if !CENTERED
+    srl a
+    rr l
+#endif
+    ld h,a
+    ld a,#50
+    ld (#0x2000),a
+    ld c,(hl)
+    jr 02108$
+02107$:
+    ld a,l
+    and #252
+    rrca
+    rrca
+    ld c,a
+02108$:
+#else
     and #252
     rrca
     rrca
@@ -20,6 +46,7 @@ __asm
     di
     ld a,#1
     ld (#0x3000),a
+#endif
     ld a,(#0xd6d4)
     ld (#0x2000),a
     ld a,(#0xd6e0)

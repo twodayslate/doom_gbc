@@ -12,6 +12,8 @@ HERE = Path(__file__).parent
 
 class World:
     base = 0x56C0
+    fetch_flags = ""
+    view_pointer = "ld a,(#0xd6d6)\n    ld h,a"
 
     def __init__(self, radius=84):
         self.radius = radius
@@ -103,6 +105,7 @@ class World:
         text = (HERE / "route.c").read_text()
         for key, value in dict(
             GUARDS=checks,
+            VIEW_POINTER=self.view_pointer,
             MULTIPLE="\n".join(other),
             PREPARE=jump("_prepare_view", "call"),
             KERNEL=size,
@@ -123,6 +126,7 @@ class World:
             obj = cart.link.work / src
             obj.write_text(
                 "#define DENSE 1\n#define FACETS 1\n"
+                + (self.fetch_flags if src == "fetch.c" else "")
                 + ((cart.HERE if src == "draw.c" else HERE) / src).read_text()
             )
             return cart.link.compile_code(obj, addr)

@@ -95,8 +95,7 @@ __asm
     ld b,a
     ld a,(#0xd6d5)
     ld l,a
-    ld a,(#0xd6d6)
-    ld h,a
+    VIEW_POINTER
     bit 7,b
     jr z,02442$
     ; Choose one of four subcells. Stride includes door metadata.

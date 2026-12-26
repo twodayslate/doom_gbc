@@ -11,12 +11,17 @@ from grid import DOORS, pos_grid
 from test_ledge_crossing import run
 
 
-def check(name):
+def check(name, project=None):
     src = dict(np.load(OUT / (name + ".npz")))
     a = np.load(OUT / "world-rays.npz")
     poses, groups = pos_grid(int(a["trim"]))
     data = src["records"][src["index"]]
     decode = decoder(src, data, True)
+    assert ("remap" in src) == bool(project), (
+        "Supply the ray projection for a reprojected cartridge"
+    )
+    if project:
+        project.setup(src, a, poses, groups)
     variants = {
         (i, f, h): j + len(poses) for j, (i, f, _, h) in enumerate(a["changes"])
     }
@@ -64,6 +69,8 @@ def check(name):
         if poses[i, 2] not in DOORS:
             for yaw in range(256):
                 cases.append((*map(int, poses[i]), i, 0, 0, yaw))
+    if project:
+        cases.extend(project.samples())
     print(
         len(basecells),
         "cells",
@@ -150,13 +157,14 @@ def check(name):
             }[addr]
             j += 1
             return
-        _, _, _, i, flag, h, yaw = cases[j]
-        expected = data[i, ((yaw + RAYS + 2) % 256) // 4]
+        x, y, _, i, flag, h, yaw = cases[j]
+        bearings = project(x, y, i, yaw) if project else ((yaw + RAYS + 2) % 256) // 4
+        expected = data[i, bearings]
         actual = bytes(r[0xD700:0xD750])
         if actual != expected.tobytes():
             errors.append((j, cases[j], expected.tobytes().hex(), actual.hex()))
         result = output(r)
-        target = decode(r, i, yaw)
+        target = decode(r, i, yaw, bearings)
         if result != target:
             errors.append(
                 (

@@ -1,0 +1,9 @@
+name,test,active_ticks,input_rate,max_ms,poses_in_max,moving_gap_ms,moving_gap_start,moving_gap_end,poses
+Relief,attack,110,21.72,184,5,184,3,14,5
+Relief,replay,611,25.51,3131,1,268,782,798,6
+Center272,attack,110,21.72,184,5,184,3,14,5
+Center272,replay,611,25.71,3131,1,234,782,796,6
+EdgesOnly,attack,110,21.72,184,5,184,3,14,5
+EdgesOnly,replay,611,25.81,3131,1,268,782,798,6
+Glide,attack,110,21.72,184,5,184,3,14,5
+Glide,replay,611,25.61,3131,1,268,782,798,6

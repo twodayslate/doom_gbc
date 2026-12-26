@@ -82,7 +82,7 @@ def blocks(a, radius):
         yield payload, reloc, locations, flag
 
 
-def install(a, put, radius):
+def install(a, put, radius, *, prefix=None, descriptor=None):
     put(305, 0x4000, a["records"].tobytes())
     pools = {}
     # The original layout required 512-byte slots in large empty tails.
@@ -101,6 +101,8 @@ def install(a, put, radius):
             )
         if lo < 0x8000:
             pools[bank] = lo
+    if prefix:
+        prefix(put, pools)
     available = sum(0x8000 - i for i in pools.values())
     directory = bytearray(37 * 23 * 2)
     tiles = {}
@@ -141,6 +143,8 @@ def install(a, put, radius):
             payload[site : site + 2] = word(addr + dest)
         put(best, addr, payload)
         desc = bytes([best - 256]) + word(addr) + bytes([flag])
+        if descriptor:
+            desc = descriptor(desc, locations)
         for y, x in locations:
             tile = tiles[y // 8, x // 8][2]
             offset = (y % 8 * 8 + x % 8) * 4

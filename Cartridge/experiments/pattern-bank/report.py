@@ -187,10 +187,11 @@ def movie(
     labels=("Before", "All four changes", "More positions, old tiles"),
     filename="patterns.mp4",
     data="patterns-times.csv",
+    runs=None,
 ):
     speeds = rates(data)
-    size = (1504, 554)
-    runs = [
+    size = (16 + 496 * len(names), 554)
+    runs = runs or [
         *SEQUENCE[:3],
         ("corridor", "Corridor", "Forward"),
         ("bend", "Door approach", "Turn"),
@@ -236,7 +237,7 @@ def movie(
             text(d, 16, 12, f"{n + 1:02}    {title}", 28)
             text(
                 d,
-                1488,
+                size[0] - 16,
                 18,
                 action + "    /    Real time    /    Scene FPS",
                 21,
@@ -280,7 +281,7 @@ def movie(
                             (16 + 496 * i, 102),
                         )
                     d.line(
-                        (16, 542, 16 + (tick + 1) * 1472 // len(keys), 542),
+                        (16, 542, 16 + (tick + 1) * (size[0] - 32) // len(keys), 542),
                         fill=TEAL,
                         width=3,
                     )

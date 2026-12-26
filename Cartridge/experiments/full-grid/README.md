@@ -2,6 +2,8 @@
 
 The **Relief** test cartridge gives every mapped first-level cell a valid camera lookup. It fits the original 8 MiB MBC5 budget. The 1,209-refresh replay went from 267 hits in 374 draws to 400 in 400. It still showed 14.92 different scene frames per second. Some walks became choppier. This remains an isolated Fast Play experiment using the [Packed control](../pattern-bank/README.md) and the pinned v84 gameplay harness. The regular project and its web preview are unchanged.
 
+The [Glide follow-up](../continuous/README.md) tests smoother movement across the coarse grid and more precise tile edges.
+
 ## Scope of the 100% result
 
 All 17,276 initially open cells and 36 door cells were exercised on the emulated CPU. Doorway cells use the corresponding door open. Coverage counts entries in the sector grid. Some mapped positions may be physically inaccessible to a player of nonzero radius. Actors, weapon and game logic run live.

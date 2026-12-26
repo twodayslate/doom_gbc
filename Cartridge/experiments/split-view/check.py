@@ -18,9 +18,11 @@ def decoder(ref, records, dense, refine=None):
         np.argmin(np.abs(np.cos(RAYS[:, None] * np.pi / 128) - scale), axis=1)
     ]
 
-    def expected(r, i, yaw):
+    def expected(r, i, yaw, bearings=None):
         unit = 4 if dense else 2
-        record = records[i, ((yaw + RAYS + unit // 2) % 256) // unit]
+        if bearings is None:
+            bearings = ((yaw + RAYS + unit // 2) % 256) // unit
+        record = records[i, bearings]
         cols = np.repeat(record[:, : len(heights)], heights, axis=1)
         cell = ref["book"][np.arange(14), cols]
         if "planes" in ref:
