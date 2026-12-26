@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel comparison · Cartridge tests</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#10151f;--ink:#f5f8ff;--tone:#aabbd1;--border:#303d51;--good:#60e1ca;--miss:#ffc15a}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:28px 3vw}
+header,.top,.controls,.stats,.legend,.group{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.top{justify-content:space-between}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(25px,3vw,38px);letter-spacing:-1.3px;font-weight:650}
+h2{font-size:22px;letter-spacing:-.6px}
+.kicker{font-size:12px;font-weight:650;letter-spacing:2px;color:var(--good);text-transform:uppercase}
+label,small,footer,.legend,p,figcaption{color:var(--tone);font-size:14px}
+select,button{padding:9px 13px;min-height:40px;background:#1d2736;border:1px solid #415069;border-radius:7px;color:var(--ink);font:inherit;cursor:pointer;max-width:100%}
+select{display:block;margin-top:4px}
+button:hover,select:hover{border-color:var(--good)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--good)}
+.controls{margin:20px 0 14px;align-items:end}
+.group{gap:6px}
+#total{margin:0 0 24px;font-size:15px}
+#total b{color:var(--ink)}
+section{border-top:1px solid var(--border);padding-top:20px;margin-top:20px}
+.top{align-items:end}
+#pose,#hover,.value{font-variant-numeric:tabular-nums}
+#pose{white-space:pre-wrap}
+.stats{margin:16px 0 24px;gap:10px}
+.stats div{flex:1 1 140px;padding:0 14px;border-left:2px solid var(--border)}
+.stats div:first-child{border-color:var(--good)}
+.value{font-size:26px;font-weight:600;letter-spacing:-.6px;display:block}
+#panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figcaption{margin-bottom:7px;font-weight:550;display:flex;justify-content:space-between}
+canvas{display:block;width:100%;aspect-ratio:10/7;image-rendering:pixelated;cursor:crosshair}
+.legend{gap:10px 20px;margin-top:18px}
+i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px;vertical-align:-1px}
+#hover{font:14px/1.5 ui-monospace,monospace;margin-top:12px;color:var(--ink);min-height:24px}
+footer{margin-top:24px;border-top:1px solid var(--border);padding:16px 0;max-width:96ch}
+footer p+p{margin-top:8px}
+@media(max-width:760px){
+main{padding:19px 16px}
+#panels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+figure:last-child{grid-column:1 / -1;width:calc(50% - 5px)}
+.controls label{flex:1 0 43%;min-width:0}
+.group{flex-wrap:nowrap;width:100%;min-width:0}
+#views{min-width:0;flex:1}
+header{gap:2px}
+#total{margin-bottom:0}
+#total b{white-space:nowrap}
+section{margin-top:13px;padding-top:13px}
+.controls{margin:12px 0;gap:8px}
+select{width:100%;padding:7px}
+.stats div{flex-basis:44%;padding-left:10px}
+.stats{margin:14px 0}
+.value{font-size:20px}
+figcaption,.legend{font-size:12px}
+.legend{gap:6px 12px}
+}
+</style>
+<main>
+<header>
+<div><div class="kicker">Game Boy Color &nbsp; / &nbsp; Renderer tests</div><h1>Pixel comparison</h1></div>
+<small>135 camera views &nbsp; · &nbsp; 3 builds</small>
+</header>
+<div class="controls">
+<label>Build<select id="build"><option value="1">Glide</option><option value="0">Relief, previous</option><option value="2">v89, textured</option></select></label>
+<label>Sampling<select id="grid"><option value="1">PC 4 × 4</option><option value="0">Native 160 × 112</option><option value="2">PC 8 × 8</option><option value="3">Both 40 × 28</option></select></label>
+<label>Test set<select id="pool"><option value="scenery">Level 1 scenery</option><option value="rooms">Seven landmarks</option><option value="actors">Level 1 with actors</option><option value="starts">All level starts</option></select></label>
+<label>Sort by<select id="order"><option value="poses">Camera list</option><option value="low">Lowest match first</option><option value="high">Highest match first</option></select></label>
+</div>
+<p id="total"></p>
+<section>
+<div class="top">
+<div><h2 id="name"></h2><small id="pose"></small></div>
+<div class="group"><button id="prev" aria-label="Previous view">←</button><select id="views" aria-label="Camera" style="margin:0"></select><button id="next" aria-label="Next view">→</button></div>
+</div>
+<div class="stats">
+<div><small>Within two levels</small><span class="value" id="match"></span></div>
+<div><small>Exact RGB555</small><span class="value" id="exact"></span></div>
+<div><small>Mirrored control</small><span class="value" id="mirror"></span></div>
+<div><small>Mean RGB error</small><span class="value" id="mae"></span></div>
+</div>
+<div id="panels">
+<figure><figcaption>PC reference</figcaption><canvas id="pc" aria-label="PC reference"></canvas></figure>
+<figure><figcaption id="actual"></figcaption><canvas id="gb" aria-label="GBC capture"></canvas></figure>
+<figure><figcaption>Pixel difference</figcaption><canvas id="diff" aria-label="Largest RGB555 channel difference"></canvas></figure>
+</div>
+<div class="legend" id="legend"></div>
+<p id="hover">Point at any panel to inspect the two RGB555 values.</p>
+</section>
+<footer>
+<p>Each sample compares the same screen coordinate. A match allows two steps on each 0–31 color channel. The mirrored control flips the cartridge image horizontally. A similar score after flipping means colors alone tell us little about geometry. Mean RGB error uses the original 0–255 channels.</p>
+<p>PC blocks average the 320 × 168 source before alignment. Native uses a box resize. The 40 × 28 option averages both aligned views in 4 × 4 blocks. Scenery hides foreground sprites on both sides and emphasizes difficult portals and stairs. The other sets keep actors and weapons visible. The HUD is excluded.</p>
+<p>Use the left and right arrow keys to move between views when a menu is closed and unfocused.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id);
+const colors=data.colors.map(c=>c.slice(1).match(/../g).map(x=>parseInt(x,16)));
+const pct=v=>v.toFixed(2)+'%';
+const lookup=v=>v.stats[4*Number(el('build').value)+Number(el('grid').value)];
+const labels=['Exact','1–2 levels','3–5 levels','6+ levels'];
+for(const [i,c] of data.colors.entries()){
+  const item=document.createElement('span');
+  const swatch=document.createElement('i');
+  swatch.style.backgroundColor=c;
+  item.append(swatch,labels[i]);
+  el('legend').append(item);
+}
+const groups={
+  scenery:v=>v.group!=='climb' && v.group!=='start',
+  rooms:v=>v.group==='rooms',
+  actors:v=>v.group==='climb'||v.key==='E1M1',
+  starts:v=>v.group==='start'
+};
+let visible=[], serial=0, pixels;
+function filter(reset){
+  const old=el('views').value;
+  visible=data.views.filter(groups[el('pool').value]);
+  const order=el('order').value;
+  if(order!=='poses')visible.sort((a,b)=>(order==='low'?1:-1)*(lookup(a)[0]-lookup(b)[0]));
+  const scores=visible.map(v=>lookup(v)[0]);
+  const mean=scores.reduce((a,b)=>a+b)/scores.length;
+  el('total').innerHTML='<b>'+pct(mean)+'</b> average match &nbsp; · &nbsp; <b>'+scores.filter(x=>x>=50).length+' of '+scores.length+'</b> reached 50%';
+  el('views').replaceChildren(...visible.map((v,i)=>new Option((i+1)+' · '+v.title,v.key)));
+  if(!reset && visible.some(v=>v.key===old))el('views').value=old;
+  draw();
+}
+async function load(s){
+  const im=new Image();
+  im.src='data:image/png;base64,'+s;
+  await im.decode();
+  return im;
+}
+function rgb(p,i){return [p[i]>>3,p[i+1]>>3,p[i+2]>>3]}
+function error(a,b,i){return Math.max(...rgb(a,i).map((x,j)=>Math.abs(x-(b[i+j]>>3))))}
+function render(id,im){
+  const c=el(id);
+  c.width=im.width;c.height=im.height;
+  const ctx=c.getContext('2d');
+  ctx.drawImage(im,0,0);
+  return ctx.getImageData(0,0,im.width,im.height).data;
+}
+async function draw(){
+  const ticket=++serial;
+  const v=visible[el('views').selectedIndex];
+  const g=+el('grid').value, b=+el('build').value;
+  const [pc,gb]=await Promise.all([load(v.images[g]),load(v.images[4+2*b+(g===3?1:0)])]);
+  if(ticket!==serial)return;
+  const a=render('pc',pc), z=render('gb',gb);
+  const c=el('diff');c.width=pc.width;c.height=pc.height;
+  const ctx=c.getContext('2d'),out=ctx.createImageData(pc.width,pc.height);
+  let matched=0;
+  for(let i=0;i<a.length;i+=4){
+    const d=error(a,z,i);
+    if(d<=2)matched++;
+    out.data.set(colors[d===0?0:d<=2?1:d<=5?2:3],i);
+    out.data[i+3]=255;
+  }
+  ctx.putImageData(out,0,0);
+  pixels={a,z,w:pc.width,h:pc.height};
+  const [rate,exact,mirrored,mae]=lookup(v);
+  if(Math.abs(400*matched/a.length-rate)>.00001)throw new Error('Display differs from benchmark');
+  el('name').textContent=v.title;
+  el('pose').textContent=v.pose;
+  el('match').textContent=pct(rate);
+  el('match').style.color=rate>=50?data.colors[0]:data.colors[2];
+  el('exact').textContent=pct(exact);
+  el('mirror').textContent=pct(mirrored);
+  el('mae').textContent=mae.toFixed(2)+' / 255';
+  el('actual').textContent=data.builds[b]+'  ·  '+pc.width+' × '+pc.height;
+  el('hover').textContent=matched.toLocaleString()+' of '+(a.length/4).toLocaleString()+' samples matched. Point to inspect any pixel.';
+  document.body.dataset.rendered=ticket;
+}
+function inspect(event){
+  if(!pixels)return;
+  const {a,z,w,h}=pixels,r=event.currentTarget.getBoundingClientRect();
+  const x=Math.max(0,Math.min(w-1,Math.floor(w*(event.clientX-r.left)/r.width)));
+  const y=Math.max(0,Math.min(h-1,Math.floor(h*(event.clientY-r.top)/r.height)));
+  const i=4*(y*w+x);
+  el('hover').textContent='('+x+', '+y+')   PC ['+rgb(a,i).join(', ')+']   GBC ['+rgb(z,i).join(', ')+']   Max difference '+error(a,z,i);
+}
+function step(n){
+  const m=el('views');
+  m.selectedIndex=(m.selectedIndex+n+visible.length)%visible.length;
+  draw();
+}
+for(const c of document.querySelectorAll('canvas'))c.onpointermove=c.onpointerdown=inspect;
+for(const id of ['build','grid','pool','order'])el(id).onchange=()=>filter(id==='order'||id==='pool');
+el('views').onchange=draw;
+el('prev').onclick=()=>step(-1);
+el('next').onclick=()=>step(1);
+document.onkeydown=e=>{
+  if(e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')step(e.key==='ArrowLeft'?-1:1);
+};
+filter(true);
+</script>
+</html>

@@ -38,3 +38,20 @@ The [previous comparison](../continuous/README.md) included the weapon on the GB
 [Individual scores](frames.csv) · [Grouped statistics](summary.csv) · [Input checksums](SHA256SUMS)
 
 Run `./experiments/pixel-audit/run.sh` from Cartridge with the local ROMs, geometry fixture, PC archives and PNG checks listed in [frames.py](frames.py). The default interpreter is the ModRetro PyBoy environment. Override with `PYTHON`. Results go to `build/pixel-audit`, including per-view surface counts. The script reports failed views without stopping the audit. Unit tests check agreement with the existing benchmark, unsigned arithmetic, exact colors, threshold inclusivity, grid dimensions, mirroring and surface masks. Generated captures stay local.
+
+## Inspect individual pixels
+
+Open `build/pixel-audit/inspect.html` locally. The viewer is self-contained and works offline. Select a build, sampling method and test set, then choose a camera or sort by match. Point to the same location in any panel for the RGB555 values and maximum channel difference. Exact matches are turquoise, differences of one or two levels are dark teal, three to five are amber and larger misses are red. `examples.png` shows four examples. `before-after.png` compares the PC image and both experimental ROMs at 12 poses, with the heat map for Glide.
+
+| Selected 4 × 4 views | Relief | Glide | Glide mirrored |
+|---|---:|---:|---:|
+| Entrance lights | 33.14% | 34.51% | 34.11% |
+| Stairs from below | 63.02% | 66.58% | 66.74% |
+| Mid-climb with actors | 34.72% | 38.14% | 28.62% |
+| Upper landing | 56.84% | 52.78% | 55.04% |
+| Toxic walkway | 80.31% | 82.87% | 78.64% |
+| Closed door | 33.97% | 42.49% | 43.45% |
+| Open door | 49.68% | 49.22% | 48.36% |
+| Computer room | 38.10% | 37.97% | 27.25% |
+
+Glide improved 93 scenery views and regressed in 30. Mirroring Glide actually improved the score in 25 views. The close wall at (1596, −2533) scored 8.15%, the lowest of the 123. The largest concentration of errors is wall interiors, with 733,604 misses. At boundaries the hit rate barely moved, from 23.70% to 23.72%. The dark front wall helps the walkway score well even as its floor edges deviate. The mid-climb view shows a broad brown panel across the center and a missing stretch of treads. The entrance lacks the large bright flanking lights. These tradeoffs are visible in the local sheets.

@@ -2,6 +2,8 @@
 
 **Glide** is an 8 MiB MBC5 test cartridge based on [Relief](../full-grid/README.md). Six walks across the coarse grid averaged **18.91 visible scene changes per second**, up from 7.84. The longest unchanged view in those walks fell from 318 to 184 ms. The full replay was almost unchanged. These measurements apply to the pinned Fast Play harness. The regular project and web preview are unchanged.
 
+See the [pixel audit](../pixel-audit/README.md) for 123 scenery views with consistent PC sampling and matched foreground visibility.
+
 ## What changed
 
 The old lookup could return the same 20 columns for several consecutive camera positions even with a perfect cache hit rate. Glide uses the player's displacement within a shared rectangle to adjust the bearing of each column. A build-time table gives the direction of a point 272 units down the player's ray as seen from the stored camera. The cartridge looks up one of 64 bearings and uses the corresponding record for both the image and sprite occlusion. All 256 headings at the center retain the original bearing selection.
