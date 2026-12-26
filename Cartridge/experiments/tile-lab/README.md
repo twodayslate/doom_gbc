@@ -2,6 +2,18 @@
 
 This is an independent renderer and timing experiment. [BX3D](https://www.bxfoundry.com/bx3d/) describes a shared 8×8 library across precomputed angles. [Breathing Earth](https://www.bxfoundry.com/breathing-earth-nes/) also prepares walking views and applies ordered dithering. [nes3d](https://github.com/vidstige/nes3d) discusses pattern clustering with flips. These are research references. No code, textures or pictures from the demos are required.
 
+## Play the Hangar projection interactively
+
+On a desktop with Python, PyBoy 2.7.0, NumPy, Pillow and a C++17 compiler named `clang++`, build the current cartridge with debug symbols. Run the [interactive player](play.py) from `Cartridge/` with the same IWAD you used to build the ROM.
+
+```sh
+python experiments/tile-lab/play.py --rom build/doom.gbc --wad "$WAD"
+```
+
+The player looks for `build/doom.gbc.debug/symbols.noi`. Supply `--symbols path/to/symbols.noi` for a different location. Press **Enter** to start, use the **arrow keys** to move and turn, **A** to shoot, **S** to interact and **Backspace** to cycle weapons.
+
+This desktop option uses the replay’s projector and the patterns and colors stored in the current cartridge. It projects each new camera view using live floor and ceiling heights, including moving doors. You can leave the recorded path. The replay’s smoothing pass uses future frames, so individual tile choices can differ during free play. The game still handles controls, collision, actors, weapon, HUD and sound. The extra projection runs only in the default shared-tile mode in E1M1. Other modes and levels run entirely on the emulated cartridge.
+
 ## Host-assisted Hangar replay
 
 [Complete replay](../../build/tile-lab/hangar/Hangar-shared-tiles.mp4) · [Six paired screens](../../build/tile-lab/hangar/compare.png) · [Recorder](hangar.py)

@@ -4,11 +4,48 @@ A native Game Boy Color adaptation of **Knee-Deep in the Dead**. The cartridge c
 
 See the [source checkout instructions](../README.md) for the first build. This development log also links to local build outputs, reference captures and older experiments. Those files stay on the machine that produced them.
 
+## Shared Tiles, v90
+
+Press **Start** for Shared Tiles on a fresh boot. **B** at the title or **A** on the map cycles through Shared Tiles, Textured Play, Textured, Dithered, Dithered + Color, Geometry Only and Fast Play. The ROM works without a host, controller recording or precomputed route.
+
+The [native mode](plugins/phobos/engine/src/states/shared_cells.c) projects 20 columns, then matches the resulting walls, floors, steps and ceilings to the 240 patterns and five base palettes from the [Hangar video](experiments/tile-lab/README.md#host-assisted-hangar-replay). It preserves tile flips, sector lighting and the live panel and foreground passes. The [desktop player](experiments/tile-lab/README.md#play-the-hangar-projection-interactively) computes the video’s finer projection for interactive E1M1. It uses the current camera and moving sectors. Only the recorded video can use future frames for smoothing.
+
+### Cartridge layout
+
+The atlas and base palettes occupy 3,880 bytes in MBC5 bank 498. The E1M6 surface directory moved to bank 499. Both banks are reserved from PCM overflow. The 6,144-byte material table is in a lower bank. The [generator](experiments/tile-lab/native.py) matches projected patterns to the shared library in advance. All three generated includes are tracked. Normal builds need no tile training or replay files.
+
+The world and HUD share physical palette assignments. Steel uses slot 2, blue uses 3 and the neutral ramp uses 5. The keycard can use the blue ramp's fourth ink because the native material table leaves that ink free. A dark panel inset moved from tile 87 to 226 in VRAM bank 1. The foreground compositor restores borrowed bank-zero tiles from the same backing data used at startup.
+
+### Results
+
+The final 8 MiB CGB build passed 45 PyBoy movement and combat trials, five routes per mission with 300 LCD refreshes each. [Measured routes](experiments/shared-v90/routes.csv) and [matched view errors](experiments/shared-v90/views.csv) include the v89 Textured Play baseline. The tests used the same nearby encounter on each map with emulator audio output disabled. These figures measure the native ROM. No physical cartridge was timed.
+
+| Metric | Textured Play v89 | Shared Tiles v90 |
+| --- | ---: | ---: |
+| Visible updates per second | 12.86 | 11.46 |
+| World redraws per second | 11.16 | 9.82 |
+| Slowest route, visible updates per second | 8.96 | 8.16 |
+| Routes below 10 visible updates per second | 1 | 9 |
+| Mean absolute RGB error across 16 PC comparisons, lower is better | 21.99 | 22.28 |
+
+The extra material pass costs time. Nine routes missed the 10 FPS target. The largest color regression was the E1M4 start. Eight of the 16 views improved, including the entrance and foot of the stairs. The first trial tinted empty key sockets and made the blue card green. Restoring the palette assignments and room lighting fixed the inventory checks and brought mean RGB error down from 24.29.
+
+The [atlas test](tests/test_shared_tiles.py) verified 252 complete maps and 60,240 resident patterns over 251 page swaps. It also deliberately lent all 171 eligible bank-zero tiles to the foreground and verified their restoration. Other tests covered title and map switching on all nine missions, key inventories, turns, firing, panel activation, ledge visibility and projection. The [interactive test](tests/test_shared_play.py) verified free movement, firing, 29 new views and restoration of native lighting when returning to Textured Play.
+
+From this directory, with a matching debug build and a local IWAD, run the following checks.
+
+```sh
+python tests/test_shared_tiles.py --rom build/doom.gbc
+python tests/test_shared_play.py --rom build/doom.gbc --wad "$WAD"
+python tests/test_cartridge.py --rom build/doom.gbc
+python tests/test_geometry_quality.py --rom build/doom.gbc
+```
+
 ## Shared wall tiles, v89
 
 [8 MiB cartridge](build/graphics-v89/textured-play-v89.gbc) · [Gameplay](build/graphics-v89/final/Textured-Play-v89.mp4) · [16 views](build/graphics-v89/final/compare.html) · [Five trials and results](experiments/wall-views-v89.md)
 
-Press **B** once at the title for **Textured Play**, then **Start**. Wall panels now use a shared library of 64 tiles selected by direction, distance, surface and hit position. This adapts the tile-sharing idea from the [BX3D demonstration](https://www.bxfoundry.com/bx3d/) in Phobos. Across 16 poses, average color error fell 1.4%. Across 45 routes, visible updates fell from 13.73 to 12.86 per second. Fast Play remains the default.
+Press **B** once at the title for **Textured Play**, then **Start**. Wall panels now use a shared library of 64 tiles selected by direction, distance, surface and hit position. This adapts the tile-sharing idea from the [BX3D demonstration](https://www.bxfoundry.com/bx3d/) in Phobos. Across 16 poses, average color error fell 1.4%. Across 45 routes, visible updates fell from 13.73 to 12.86 per second. Fast Play was the default in v89.
 
 ### Complete Hangar replay
 

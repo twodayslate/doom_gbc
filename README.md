@@ -1,6 +1,8 @@
 # DOOM GBC
 
-A Game Boy Color project for the nine maps of Episode One. The [Phobos engine](Cartridge/plugins/phobos/engine) uses GBDK C and SM83 assembly inside a GB Studio project. Fast Play is the default renderer.
+A Game Boy Color project for the nine maps of Episode One. The [Phobos engine](Cartridge/plugins/phobos/engine) uses GBDK C and SM83 assembly inside a GB Studio project. Press **Start** at the title to play with **Shared Tiles**, the default on all nine maps. Press **B** once before starting for Textured Play. During play, press **Start** to open the map and **A** to cycle quality.
+
+The [v90 notes](Cartridge/README.md#shared-tiles-v90) cover the cartridge renderer and its performance. The [interactive desktop player](Cartridge/experiments/tile-lab/README.md#play-the-hangar-projection-interactively) uses the full background projector from the latest Hangar video. The two share the same 240 patterns and five base palettes. The ROM computes the view with its own coarser geometry.
 
 ## Build from source
 
@@ -32,8 +34,8 @@ The target is an 8 MiB Game Boy Color cartridge with an MBC5 mapper. The IWAD, g
 | Button | Action |
 | --- | --- |
 | D-pad | Move forward and backward, turn left and right |
-| A | Fire |
-| B | Interact with doors and switches |
+| A | Fire, or change quality on the map |
+| B | Interact with doors and switches, or change quality at the title |
 | Select | Cycle weapons |
 | Start | Start the game or toggle the map during play |
 
@@ -48,7 +50,7 @@ python tests/test_ledge_visibility.py --rom build/doom.gbc --wad "$WAD" --symbol
 
 The [v89 wall report](Cartridge/experiments/wall-views-v89.md) covers a BX3D-inspired shared tile library for Textured Play. Press **B** once at the title, then **Start**. Across 16 views the mean RGB error fell from 22.30 to 21.99. Visible updates averaged 12.86 per second across 45 routes.
 
-The [v88 projection report](Cartridge/experiments/projected-v88.md) compares shared floor and ceiling textures on the two renderers. Press **B** once at the title for Textured Play or twice for the detailed Textured view. Fast Play remains the default. In game, use **A** on the map to change quality.
+The [v88 projection report](Cartridge/experiments/projected-v88.md) compares shared floor and ceiling textures on the two renderers. Press **B** once at the title for Textured Play or twice for the detailed Textured view. Fast Play was the default in v88.
 
 The [v87 floor and walkway report](Cartridge/experiments/relief-v87.md) covers six trials with sloped path edges and moving floor seams. Mean color error fell 2.4% across 16 views, with five regressions including the walkway. The 8 MiB cartridge averaged 14.65 visible updates and 12.90 world redraws per second across 45 emulator routes.
 
