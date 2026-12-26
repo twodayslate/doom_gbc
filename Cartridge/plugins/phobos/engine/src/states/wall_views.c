@@ -101,25 +101,131 @@ static const uint8_t shared_materials[]={
     0,0,0,0,0,  0,96,96,0,0,  96,96,96,0,0,  64,64,48
 };
 
-void draw_wall_views(void) BANKED {
-    const uint8_t *profiles=view_mode==VIEW_SHARED ? shared_materials : materials;
-    for (uint8_t x=0;x<SOURCE_BSP_COLUMNS;++x) {
-        uint8_t face=((uint8_t *)SOURCE_BSP_FACE_ADDR)[x];
-        if (!face) continue;
-        uint8_t z=face&127;
-        uint8_t scale=z<34 ? 0 : z<64 ? 1 : 2;
-        uint8_t base=profiles[((uint8_t *)SOURCE_BSP_MATERIAL_ADDR)[x]+scale];
-        if (!base) continue;
-        uint8_t angle=G.yaw+rays[x]+4u;
-        if (face&128) angle+=64;
-        uint8_t u=((uint8_t *)SOURCE_BSP_TANGENT_ADDR)[x];
-        if (base==80) {
-            if (face&128) strip(x,80+((u>>1)&12));
-            continue;
-        }
-        uint8_t index=(angle&248u)|((u>>3)&7);
-        const uint8_t *page=wall_angles+((uint16_t)scale<<8);
-        strip(x,base+page[index]);
-    }
-    SWITCH_RAM(0);
+/* C is the screen column. B is the face (axis and distance), D the
+   distance band and E the selected strip base. Keep the scan in registers
+   so material selection does not spill to the stack for each column.
+   GameAssemblyOffsets and RapidOffsets check the WRAM layout. */
+void draw_wall_views(void) BANKED NAKED {
+    __asm
+        ld c,#0
+53100$:
+        ; A zero face is an opening or a mixed column.
+        ld h,#0xd4
+        ld a,c
+        add #0xe0
+        ld l,a
+        ld a,(hl)
+        or a
+        jp z,53190$
+        ld b,a
+        and #127
+        ld d,#0
+        cp #34
+        jr c,53110$
+        inc d
+        cp #64
+        jr c,53110$
+        inc d
+53110$:
+        ld a,c
+        add #0xa8
+        ld l,a
+        ld a,(hl)
+        add d
+        ld e,a
+        ; The incoming material already has stride 5.
+        ld a,(_view_mode)
+        cp #9
+        ld hl,#_materials
+        jr nz,53120$
+        ld hl,#_shared_materials
+53120$:
+        ld a,l
+        add e
+        ld l,a
+        jr nc,53121$
+        inc h
+53121$:
+        ld a,(hl)
+        or a
+        jp z,53190$
+        ld e,a
+        ; Preserve the emitting face. The unlit face uses wall U.
+        cp #80
+        jr nz,53140$
+        bit 7,b
+        jr z,53190$
+        ld h,#0xd4
+        ld a,c
+        add #0xc0
+        ld l,a
+        ld a,(hl)
+        rrca
+        and #12
+        add #80
+        jr 53180$
+53140$:
+        ld hl,#_rays
+        ld a,l
+        add c
+        ld l,a
+        jr nc,53141$
+        inc h
+53141$:
+        ; Use actual ray direction before rounding to an angle bucket.
+        ; A monitor back keeps its neutral panels when viewed from
+        ; the opposite side. Skip those strips at every distance.
+        ld a,(#0xc197)
+        add (hl)
+        bit 7,b
+        jr z,53142$
+        bit 7,a
+        jr nz,53142$
+        ld b,a
+        ld a,e
+        cp #16
+        jr z,53190$
+        ld a,b
+        ld b,#128
+53142$:
+        add #4
+        bit 7,b
+        jr z,53150$
+        add #64
+53150$:
+        and #248
+        ld b,a
+        ld a,c
+        add #0xc0
+        ld l,a
+        ld h,#0xd4
+        ld a,(hl)
+        swap a
+        rlca
+        and #7
+        or b
+        ; wall_angles[scale*256 + ((angle & 248) | ((u>>3)&7))].
+        ld hl,#_wall_angles
+        add l
+        ld l,a
+        ld a,h
+        adc d
+        ld h,a
+        ld a,(hl)
+        add e
+53180$:
+        ld e,a
+        push bc
+        ld a,c
+        call _strip
+        pop bc
+53190$:
+        inc c
+        ld a,c
+        cp #20
+        jp nz,53100$
+        xor a
+        ld (#0x4000),a
+        ret
+    __endasm;
 }

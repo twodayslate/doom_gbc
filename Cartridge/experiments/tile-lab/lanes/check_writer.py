@@ -95,6 +95,10 @@ def mission(data, wad, number, hooks, lookup):
         gb.tick(300, True)
         gb.button_press("up")
         gb.tick(60, True)
+        # The last LCD refresh can end between the writer hooks. Allow
+        # one refresh to verify its return, still failing on re-entry.
+        if pending:
+            gb.tick(1, True)
         if failures:
             raise failures[0]
         assert draws and not pending, (number, draws, len(pending))
@@ -109,7 +113,7 @@ def mission(data, wad, number, hooks, lookup):
     )
 
 
-def check(rom):
+def check(rom, save=save):
     data = rom.read_bytes()
     hooks = writer_hooks(rom, data)
     lookup = read("shared_cells.inc", "shared_cells").reshape(2, 12, 256)
