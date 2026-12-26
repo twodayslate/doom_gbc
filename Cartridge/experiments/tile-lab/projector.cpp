@@ -12,19 +12,25 @@ struct Camera {int x,y,angle,sec,eye;};
 struct Hit {double z,u,length; int near, far; bool axial;};
 struct RGB {unsigned char r,g,b;};
 
-extern "C" void render(const Sector* sectors,const Side* side,const Wall* wall,int nw,
+extern "C" void render_columns(const Sector* sectors,const Side* side,const Wall* wall,int nw,
                        const RGB* art,const Camera* view,int count,int ss,RGB* image,
-                       double aspect, int cylindrical) {
+                       double aspect, int cylindrical, int width) {
     constexpr double Pi = 3.141592653589793;
+    // The desktop baseline supersamples each physical pixel in both axes.
+    // The width experiments trace one center ray per strip and keep exactly
+    // the same vertical sampling. No full-resolution color pass precedes it.
+    if (width != 0 && width != 20 && width != 40 && width != 80 && width != 160) return;
+    const int pitch = width ? 160 / width : 1;
+    const int xsamples = width ? 1 : ss;
     std::vector<Hit> hits;
     std::vector<double> accum(112*3);
     for (int frame=0;frame<count;frame++) {
         auto cam=view[frame];
         double ang=cam.angle*Pi/128.0, c=cos(ang),s=sin(ang);
-        for(int x=0;x<160;x++){
+        for(int x=0;x<160;x+=pitch){
             std::fill(accum.begin(),accum.end(),0.);
-            for(int fx=0;fx<ss;fx++){
-                double offset=(x+(fx+.5)/ss-80)/80.;
+            for(int fx=0;fx<xsamples;fx++){
+                double offset=(x+(fx+.5)*pitch/xsamples-80)/80.;
                 double theta=ang+atan(offset);
                 double rx=c-offset*s, ry=s+offset*c;
                 if (cylindrical) {
@@ -107,8 +113,15 @@ extern "C" void render(const Sector* sectors,const Side* side,const Wall* wall,i
             }
             for(int y=0;y<112;y++){
                 auto rgb=reinterpret_cast<unsigned char*>(image+(frame*112+y)*160+x);
-                for(int k=0;k<3;k++)rgb[k]=std::lround(accum[3*y+k]/(ss*ss));
+                for(int k=0;k<3;k++)rgb[k]=std::lround(accum[3*y+k]/(ss*xsamples));
+                for(int j=1;j<pitch;j++)std::copy_n(rgb,3,rgb+3*j);
             }
         }
     }
+}
+
+extern "C" void render(const Sector* sectors,const Side* side,const Wall* wall,int nw,
+                       const RGB* art,const Camera* view,int count,int ss,RGB* image,
+                       double aspect, int cylindrical) {
+    render_columns(sectors,side,wall,nw,art,view,count,ss,image,aspect,cylindrical,0);
 }

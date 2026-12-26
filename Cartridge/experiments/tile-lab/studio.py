@@ -247,7 +247,17 @@ def geometry(m=None, wad=None):
     return sect, sides, walls, stock()
 
 
-def render(group, ss, lib, cylindrical=False, *, replay=None, world=None):
+def ray_width(width):
+    if width is None:
+        return 0
+    if not isinstance(width, (int, np.integer)) or width not in (20, 40, 80, 160):
+        raise ValueError("width must be 20, 40, 80, 160 or None")
+    return int(width)
+
+
+def render(group, ss, lib, cylindrical=False, *, replay=None, world=None, width=None):
+    """Use ss × ss desktop sampling, or width center rays with ss vertical samples."""
+    rays = ray_width(width)
     if replay is None:
         labels, poses = zip(*cameras(group))
     else:
@@ -260,7 +270,7 @@ def render(group, ss, lib, cylindrical=False, *, replay=None, world=None):
     sect = sect.copy()
     params = np.array(poses, dtype="i4")
     out = np.empty((len(poses), 112, 160, 3), dtype="u1")
-    draw = lib.render
+    draw = lib.render_columns if rays else lib.render
     draw.argtypes = [ct.c_void_p] * 3 + [
         ct.c_int,
         ct.c_void_p,
@@ -271,6 +281,8 @@ def render(group, ss, lib, cylindrical=False, *, replay=None, world=None):
         ct.c_double,
         ct.c_int,
     ]
+    if rays:
+        draw.argtypes = [*draw.argtypes, ct.c_int]
     draw.restype = None
 
     def batch(i, j):
@@ -286,6 +298,7 @@ def render(group, ss, lib, cylindrical=False, *, replay=None, world=None):
             out[i:].ctypes.data,
             118.0 if cylindrical else 160 * 112 / 168,
             int(cylindrical),
+            *((rays,) if rays else ()),
         )
 
     if replay is not None:
@@ -305,7 +318,8 @@ def render(group, ss, lib, cylindrical=False, *, replay=None, world=None):
         i = labels.index("door-open")
         sect[4, 1] = 88
         batch(i, i + 1)
-    if cylindrical:
+    # Explicit-width trials must leave the desktop training inputs intact.
+    if cylindrical or rays:
         return out
     np.savez(D / f"{group}-source.npz", rgb=out, groups=labels, poses=params)
     print(group, len(poses), flush=True)

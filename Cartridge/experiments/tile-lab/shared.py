@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from motion import choose, dictionary, edge_cost, stabilize
+from motion import choose, dictionary, edge_cost, stabilize as stabilize_walk
 
 # Signed tile slots after reserving the solid colors, sky, HUD and actors.
 # Tile 5 in bank zero is reclaimed after a billboard retires.
@@ -44,7 +44,8 @@ class Projector:
         self.maps = {}
         self.extra = 0
 
-    def prepare(self, views):
+    def prepare(self, views, *, width=None, stabilize=True):
+        """Prepare one width at a time. Disable temporal fitting for unrelated cameras."""
         from studio import render
 
         poses, levels = zip(*views)
@@ -54,11 +55,13 @@ class Projector:
             .astype("i4")
             * 8
         )
-        images = render("hangar", 2, self.lib, replay=(poses, state), world=self.world)
+        images = render(
+            "hangar", 2, self.lib, replay=(poses, state), world=self.world, width=width
+        )
         index = choose(images, self.cache, True, pen=self.pen)
-        if len(poses) > 1:
+        if stabilize and len(poses) > 1:
             # This route is not cyclic. Clamp both ends as on the walk test.
-            index = stabilize(images, index, "walk", self.cache[0])
+            index = stabilize_walk(images, index, "walk", self.cache[0])
         banks, ids = np.array(SLOTS, dtype="u1").T
         tile = index % len(ids)
         attr = (

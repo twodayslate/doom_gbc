@@ -11,7 +11,7 @@ import numpy as np
 
 from capture90 import Mission, ROM, WAD, Wad
 from native import hazard_sources, hazard_tiles, read
-from studio import geometry, level_chunks
+from studio import geometry, level_chunks, ray_width
 
 OUT = Path("build/shared-v90/sections/liquid")
 PAGE = 16384
@@ -21,9 +21,9 @@ RAMP = ((3, 3, 2), (8, 6, 4), (1, 5, 1), (2, 8, 1))
 
 
 @cache
-def _projection():
+def _projection(rom=ROM):
     wad = Wad(WAD)
-    world = Mission(ROM.read_bytes(), wad, 1)
+    world = Mission(rom.read_bytes(), wad, 1)
     sectors, sides, walls, _ = geometry(world, wad)
     sectors = sectors.copy()
     sides = sides.copy()
@@ -47,21 +47,22 @@ def _projection():
         )
         draw = ct.CDLL(str(lib.resolve())).coverage
         p, n = ct.c_void_p, ct.c_int
-        draw.argtypes = [p, p, p, n, p, p, n, n, p]
+        draw.argtypes = [p, p, p, n, p, p, n, n, p, n]
         draw.restype = None
     return draw, sectors, sides, walls
 
 
-def coverage(poses):
+def coverage(poses, *, width=None, rom=ROM):
     """Subpixel liquid floor, dry surface, lower and upper riser coverage, each in quarters of an LCD pixel."""
-    draw, sectors, sides, walls = _projection()
+    rays = ray_width(width)
+    draw, sectors, sides, walls = _projection(rom)
     views, states = zip(*poses)
     cameras = np.array(views, "i4")
     assert (cameras[:, 3] >= 0).all() and (cameras[:, 3] < len(sectors)).all()
     cameras[:, 4] = 41 + 8 * ((cameras[:, 4] + 128) % 256 - 128)
     heights = np.frombuffer(b"".join(states), "i1").reshape(len(views), len(sectors), 2)
     heights = heights.astype("i4") * 8
-    tags = np.zeros((len(views), 112, 160, 4), "u1")
+    tags = np.zeros((len(views), 112, rays or 160, 4), "u1")
     draw(
         sectors.ctypes.data,
         sides.ctypes.data,
@@ -72,20 +73,21 @@ def coverage(poses):
         len(sectors),
         len(views),
         tags.ctypes.data,
+        rays,
     )
-    return tags
+    return tags.repeat(160 // rays, axis=2) if 0 < rays < 160 else tags
 
 
 def _atlas():
     return read("shared_atlas.inc", "shared_atlas")[:3840]
 
 
-def apply(maps, poses):
+def apply(maps, poses, *, width=None, rom=ROM):
     """Reassign only visible wet cells. Poses contain the raw v90 eye byte."""
     assert maps.shape == (len(poses), 2, 14, 20) and maps.dtype == np.uint8
     out = maps.copy()
     if len(poses):
-        tags = coverage(poses)
+        tags = coverage(poses, width=width, rom=rom)
         tags = (
             tags.reshape(-1, 14, 8, 20, 8, 4)
             .transpose(0, 1, 3, 2, 4, 5)

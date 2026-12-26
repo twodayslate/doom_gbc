@@ -13,15 +13,18 @@ struct Hit { double distance; int near, far; bool band; };
 
 extern "C" void coverage(const Sector *sectors, const Side *sides, const Line *lines,
                          int nlines, const Camera *views, const int *heights,
-                         int nsectors, int count, uint8_t *pixels) {
+                         int nsectors, int count, uint8_t *pixels, int width) {
     constexpr double pi = 3.141592653589793;
+    const int columns = width ? width : 320;
+    const int stride = width ? width : 160;
+    const int weight = width ? 2 : 1;
     std::vector<Hit> hits;
     for (int frame = 0; frame < count; ++frame) {
         const auto cam = views[frame];
         const auto *level = heights + frame * nsectors * 2;
         const double angle = cam.yaw * pi / 128, cs = cos(angle), sn = sin(angle);
-        for (int x = 0; x < 320; ++x) {
-            const double offset = (x + .5 - 160) / 160, rx = cs - offset * sn, ry = sn + offset * cs;
+        for (int x = 0; x < columns; ++x) {
+            const double offset = (x + .5 - columns / 2) / (columns / 2), rx = cs - offset * sn, ry = sn + offset * cs;
             hits.clear();
             for (int i = 0; i < nlines; ++i) {
                 auto line = lines[i];
@@ -44,13 +47,15 @@ extern "C" void coverage(const Sector *sectors, const Side *sides, const Line *l
             for (int y = 112; y < 224; ++y) {
                 const double slope = (y + .5 - 112) / (2 * 160.0 * 112 / 168);
                 int id = cam.sector;
-                auto sample = pixels + ((frame * 112 + y / 2) * 160 + x / 2) * 4;
+                // An explicit width contributes one ray per strip, so each
+                // vertical subsample covers half a pixel instead of a quarter.
+                auto sample = pixels + ((frame * 112 + y / 2) * stride + (width ? x : x / 2)) * 4;
                 for (auto hit : hits) {
                     if (hit.near != id) continue;
                     const double height = cam.eye - hit.distance * slope;
                     if (height <= level[2 * id]) {
                         const int kind = sectors[id].ground;
-                        if (kind) sample[kind - 1]++;
+                        if (kind) sample[kind - 1] += weight;
                         break;
                     }
                     if (hit.far < 0 || height >= level[2 * hit.far + 1]) break;
@@ -60,7 +65,7 @@ extern "C" void coverage(const Sector *sectors, const Side *sides, const Line *l
                         // band. Keep it distinct from actual liquid floor.
                         if (hit.band && sectors[id].ground == 1 &&
                             level[2 * hit.far] > level[2 * id]) {
-                            sample[height < level[2 * id] + 8 ? 2 : 3]++;
+                            sample[height < level[2 * id] + 8 ? 2 : 3] += weight;
                         }
                         break;
                     }
