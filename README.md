@@ -22,6 +22,8 @@ The [surface tile trials](Cartridge/experiments/tile-lab/relay/surfaces/README.m
 
 The [lower wall and stair trials](Cartridge/experiments/tile-lab/relay/edges/README.md) use map materials and finer step edges on the first-level grid. Lower-wall match rose from 15.70% to 41.64% across 123 PC comparisons. The combined build averaged 17.75 FPS over six routes and 12.74 FPS on the climb.
 
+The [multi-height column tests](Cartridge/experiments/tile-lab/relay/posts/README.md) cut raster time by 10.51% for columns with several floor changes. The climb improved from 12.74 to 13.54 FPS and the computer room fight from 14.34 to 15.33 FPS. All 394 fixed images and 1,734 replay tile maps matched the previous build.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
