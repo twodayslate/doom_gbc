@@ -279,7 +279,9 @@ static void upload_details(uint8_t count, uint8_t buffer, uint8_t hblank) {
         }
     }
 }
-static void present_palette(void) {
+static void present_palette(uint8_t buffer) {
+    if (view_mode==VIEW_SHARED) present_shared_light(buffer);
+    else present_plane_palette(buffer);
     if(G.palette_live==G.palette_next && G.sprite_back_live==G.sprite_back_next) return;
     BCPS_REG=0xb0u;
     for(uint8_t i=0;i<8;++i) {
@@ -320,8 +322,7 @@ void video_present(void) BANKED {
         else VBK_REG = 0;
         _shadow_OAM_base = 0xc0;
         __critical { refresh_OAM(); }
-        present_plane_palette(buffer);
-        present_palette();
+        present_palette(buffer);
         LCDC_REG = G.pg ? 0x8f : 0x87;
         G.front_buffer=buffer;
         if(G.bg_pending) retire_billboard_tiles();
@@ -337,8 +338,7 @@ void video_present(void) BANKED {
     VBK_REG = 0;
     poll_controls();
     video_commit_objects();
-    present_plane_palette(buffer);
-    present_palette();
+    present_palette(buffer);
     LCDC_REG = G.pg ? 0x8f : 0x87;
     G.front_buffer=buffer;
     if(G.bg_pending) retire_billboard_tiles();
