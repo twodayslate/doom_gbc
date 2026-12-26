@@ -4,6 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 import subprocess
 import numpy as np
+from capture90 import original_cells
 from native import read, pixels
 from general import index_from_lut, table
 
@@ -99,8 +100,7 @@ def boundaries(ids):
 
 
 def install(buf, slopes=False, edges=False):
-    orig = read("shared_cells.inc", "shared_cells").reshape(2, -1)
-    assert buf[BASE : BASE + 6144] == orig.tobytes()
+    orig = original_cells(buf)
     ids = index_from_lut(orig)
     if edges:
         boundaries(ids)

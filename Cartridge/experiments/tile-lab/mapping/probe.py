@@ -17,6 +17,7 @@ from capture90 import (
     Wad,
     VIEW_SHARED,
 )
+from capture90 import original_cells
 from native import read
 
 
@@ -87,7 +88,7 @@ def build():
     offset = 249 * 16384
     # The unused bank-zero palette-4 pages are reclaimed only in this local probe.
     assert data[offset : offset + 3] == bytes.fromhex("2100d0")
-    assert data.index(read("shared_cells.inc", "shared_cells").tobytes()) == offset + 59
+    original_cells(data)  # Validate the historical lookup address and contents.
     tables = read("fast_color_data.inc", "fast_pairs")[176:].reshape(-1, 5, 256)
     assert not np.any(tables[:, [1, 3], :] & 15 == 4)
     buf, directory = bake()

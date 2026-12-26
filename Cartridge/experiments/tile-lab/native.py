@@ -16,7 +16,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from deck import DECK_IDS, project_deck
 from motion import choose, dictionary
-from encode import picture
+from encode import picture, variants
 from shared import SLOTS, NATIVE_COLORS
 
 HEAD = Path("plugins/phobos/engine/include")
@@ -62,6 +62,66 @@ def projected():
     return pixels(banks).reshape(2, 256, 8, 8)
 
 
+def hazard_tiles(tiles, wet, dry):
+    """Select existing flipped 2bpp shapes by material, independent of light."""
+    pat = variants(pixels(tiles))
+    # A misplaced wet pixel matters more than the contact shadow's shade.
+    liquid = (pat >= 2).astype("f")
+    bank = (pat == 1).astype("f")
+    # The two bright inks in this existing tile form a small broken ripple.
+    ripple = 191
+    if set(pat[ripple]) != {2, 3}:
+        # A retrained library can move or replace the ripple tile.
+        ripple = (liquid.sum(1) * 2 - np.abs((pat == 3).sum(1) - 16)).argmax()
+    chosen = np.full(len(wet), ripple, "i4")
+    mixed = np.flatnonzero(wet.sum(1) < 62)
+    for start in range(0, len(mixed), 512):
+        ix = mixed[start : start + 512]
+        cost = (1 - 2 * wet[ix]) @ liquid.T + 0.35 * (1 - 2 * dry[ix]) @ bank.T
+        cost[:, liquid.sum(1) == 0] = np.inf
+        chosen[ix] = cost.argmin(1)
+    banks, ids = np.asarray(SLOTS, "u1").T
+    slot = chosen % len(SLOTS)
+    attrs = banks[slot] | 6 | (chosen // len(SLOTS) * 32)
+    return np.array([ids[slot], attrs], "u1")
+
+
+def hazard_sources(atlas):
+    # relief_pass resolves the native 4-pixel posts to whole-liquid and
+    # split bank shapes after height and wall clipping. Tiles 151 and 152
+    # are the two dry end caps. Bank one also has mixed wall/wet faces.
+    coast = set(map(int, read("fast_detail.inc", "relief_edges"))) - {144, 151, 152}
+    assert coast == {147, *range(207, 233)}
+    ids = np.array([145, 146, *sorted(coast)])
+    src = pixels(read("fast_detail.inc", "relief_patterns"))[ids - 128]
+    wet = (src >= 2).astype("f")
+    dry = (src == 1).astype("f")
+    wet[:3] = np.repeat([[0, 1], [1, 0], [1, 1]], 32, axis=1)
+    dry[:3] = 1 - wet[:3]
+
+    # A mixed tile may also denote a wall with no floor. Require every
+    # use across all eight material profiles to have the same wet half.
+    pairs = read("fast_color_data.inc", "fast_pairs")[176:].reshape(8, 5, 256)
+    uses = {}
+    for i, j in [(0, 1), (2, 1), (2, 3), (4, 3)]:
+        for tiles, attrs in zip(pairs[:, i], pairs[:, j], strict=True):
+            for code, (tile, attr) in enumerate(zip(tiles, attrs, strict=True)):
+                if attr == 8:
+                    uses.setdefault(int(tile), set()).add(
+                        (code >> 4 == 10, code & 15 == 10)
+                    )
+    panels = {
+        k: next(iter(v))
+        for k, v in uses.items()
+        if len(v) == 1 and (False, False) not in v
+    }
+    half = np.repeat(list(panels.values()), 32, axis=1).astype("f")
+    idx = np.r_[ids, 6 * 256 + np.array(list(panels))]
+    return idx, hazard_tiles(
+        atlas, np.vstack([wet, half]), np.vstack([dry, np.zeros_like(half)])
+    )
+
+
 def remap(tiles, pal):
     # Bias the original material ramps toward the contrast of the new
     # projection. Preserve the silhouette when filtering isolated stipple.
@@ -94,7 +154,10 @@ def remap(tiles, pal):
     # A collected blue key takes the fourth ink of hardware ramp 3.
     # Native surface matches must leave it free.
     assert not np.any(pixels(tiles)[i[(attr & 7) == 3]] == 3)
-    return np.array([ids[i], attr], "u1").reshape(2, 12, 256)
+    lut = np.array([ids[i], attr], "u1")
+    keys, values = hazard_sources(tiles)
+    lut[:, keys] = values
+    return lut.reshape(2, 12, 256)
 
 
 def compile_tables(pack):

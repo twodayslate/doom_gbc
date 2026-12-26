@@ -3,6 +3,11 @@
 #include "shared_tiles.h"
 #include "shared_slots.inc"
 
+/* Shared Tiles uses hardware actors. Keep a distinct ramp for the
+   liquid and the brown bank so a dark room cannot erase the boundary. */
+static const uint16_t hazard[4]={
+    RGB(3,3,2), RGB(8,6,4), RGB(1,5,1), RGB(2,8,1)
+};
 static const Rom atlas={498-256,(const uint8_t *)0xc000u};
 
 /* video_game loads the signed BG tiles with the LCD off. Limit atomic
@@ -35,6 +40,7 @@ void load_shared_tiles(void) BANKED {
     set_bkg_palette(1,1,colors+8);
     set_bkg_palette(0,1,colors+12);
     set_bkg_palette(3,1,colors+16);
+    set_bkg_palette(6,1,hazard);
 }
 
 /* The foreground compositor can borrow any bank-zero slot. Its read

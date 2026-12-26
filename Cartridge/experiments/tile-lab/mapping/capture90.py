@@ -1,4 +1,5 @@
 from pathlib import Path
+import hashlib
 import numpy as np
 from test_episode_consistency import Camera, Mission, Wad, position
 from command_history import symbols_for
@@ -9,6 +10,17 @@ from play import LiveHangar, VIEW_SHARED
 ROM = Path("build/shared-v90/native.gbc")
 WAD = Path("build/optimization-lab/round4/geometry-fixture.wad")
 OUT = ROM.parent / "mapping"
+
+
+def original_cells(data):
+    # Later builds specialize hazard tiles. These controls compare against
+    # the pinned v90 ROM, independently of the current generated C tables.
+    raw = np.frombuffer(data, "u1", 6144, 249 * 16384 + 59)
+    assert (
+        hashlib.sha256(raw).hexdigest()
+        == "e0c3a248a35d17c5440781c5246e3c292e52000811443fe88d30546cd559efd6"
+    )
+    return raw.reshape(2, -1)
 
 
 def capture(show=False, data=None):

@@ -4,6 +4,7 @@ The 123 PC test images never enter the table generator."""
 import numpy as np
 from capture90 import ROM, WAD, OUT, Mission, Wad, capture
 from score import difference
+from capture90 import original_cells
 from native import read, pixels
 from shared import SLOTS, NATIVE_COLORS
 from encode import picture, variants
@@ -141,7 +142,7 @@ if __name__ == "__main__":
     n, h = [np.load(OUT / (x + ".npz")) for x in ("native", "live")]
     data = ROM.read_bytes()
     level = Mission(data, Wad(WAD), 1)
-    lut = read("shared_cells.inc", "shared_cells").reshape(2, -1)
+    lut = original_cells(data)
     orig = index_from_lut(lut)
     tt = read("shared_atlas.inc", "shared_atlas")
     palettes = tt[3840:].view("<u2").reshape(5, 4)
