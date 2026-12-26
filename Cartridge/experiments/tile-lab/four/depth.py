@@ -92,16 +92,23 @@ def insert(buf, bank, addr, payload):
     buf[base : base + len(payload)] = payload
 
 
-def patch(buf, paired=False):
+def patch(buf, paired=False, *, source=None, output=OUT, search=(498, 0x7300)):
     """Mutate one v90 ROM copy. The caller recomputes the checksum."""
     stock = ROM.read_bytes()
     assert len(buf) == 512 * PAGE and hashlib.sha256(stock).hexdigest() == BASE
-    OUT.mkdir(exist_ok=True, parents=True)
+    output.mkdir(exist_ok=True, parents=True)
     prefix = "paired." if paired else "depth."
     flags = ["-DPAIRED=1"] if paired else []
-    obj, binary, sym = [OUT / (prefix + name) for name in ("o", "bin", "sym")]
+    obj, binary, sym = [output / (prefix + name) for name in ("o", "bin", "sym")]
     subprocess.run(
-        ["rgbasm", "-Werror", *flags, "-o", obj, Path(__file__).with_suffix(".asm")],
+        [
+            "rgbasm",
+            "-Werror",
+            *flags,
+            "-o",
+            obj,
+            source or Path(__file__).with_suffix(".asm"),
+        ],
         check=True,
     )
     subprocess.run(["rgblink", "-o", binary, "-n", sym, obj], check=True)
@@ -129,9 +136,9 @@ def patch(buf, paired=False):
                 2 * PAGE + 0x7200 : 2 * PAGE + 0x7200 + labels["TransferEnd"] - 0xDF00
             ],
         )
-        insert(
-            buf, 498, 0x7300, code[2 * PAGE + 0x7300 : 2 * PAGE + labels["SearchEnd"]]
-        )
+        bank, addr = search
+        assert labels["Search"] == addr and labels["TransferEnd"] <= 0xE000
+        insert(buf, bank, addr, code[2 * PAGE + addr : 2 * PAGE + labels["SearchEnd"]])
         buf[248 * PAGE + 0x443B : 248 * PAGE + labels["PairedEnd"]] = code[
             3 * PAGE + 0x443B : 3 * PAGE + labels["PairedEnd"]
         ]
