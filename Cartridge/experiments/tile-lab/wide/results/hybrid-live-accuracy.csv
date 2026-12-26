@@ -1,0 +1,7 @@
+target,build,views,agreement,exact,boundary,mae,pass50
+desktop,before,123,45.7323,20.6303,44.0766,24.3719,29
+pc4,before,123,34.901,1.6119,36.2214,31.8498,19
+pc,before,123,33.7043,1.5551,33.0574,32.6296,17
+desktop,hybrid-force-miss,123,45.5589,20.6692,44.0543,24.4124,30
+pc4,hybrid-force-miss,123,34.9519,1.6139,36.0002,31.9254,20
+pc,hybrid-force-miss,123,33.7502,1.5457,32.8993,32.7043,17

@@ -16,6 +16,10 @@ The atlas and base palettes occupy 3,880 bytes in MBC5 bank 498. The E1M6 surfac
 
 The world and HUD share physical palette assignments. Steel uses slot 2, blue uses 3 and the neutral ramp uses 5. The keycard can use the blue ramp's fourth ink because the native material table leaves that ink free. A dark panel inset moved from tile 87 to 226 in VRAM bank 1. The foreground compositor restores borrowed bank-zero tiles from the same backing data used at startup.
 
+### Wider projection
+
+The [column experiments](experiments/tile-lab/wide/README.md) compare the live renderer with 20, 40, 80 and 160 precomputed columns. The additional build step produces two 8 MiB cartridges with the existing Shared Tiles controls. The 160-column projection with a 20-ray fallback averaged 20.57 FPS over a continuous opening test. Using a 40-ray fallback averaged 16.44 FPS and dropped to 7.17 FPS during an uncached walk. The standard GB Studio export keeps the live renderer.
+
 ### Surface detail
 
 The [surface tests](experiments/tile-lab/finish/README.md) compare the default renderer with the previous live cartridge and two separate reference images per camera. The new material lookup uses 92 repurposed pattern slots for door runners, stair edges, equipment and wall panels. The largest improvements in motion are on the staircase and walkway. The renderer still projects 20 columns.

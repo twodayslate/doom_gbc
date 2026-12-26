@@ -48,19 +48,35 @@ def create(name, stack):
     return g, events
 
 
-def run():
+def run(compare=False):
+    builds = (
+        [
+            BUILDS[0],
+            ("dense40", "40 columns", "#a5c7fc"),
+            ("dense80", "80 columns", "#c7adff"),
+            ("dense160", "160 columns", "#8fdfbf"),
+        ]
+        if compare
+        else BUILDS
+    )
+    name = "widths" if compare else "controls"
+    columns = 2 if compare else 3
+    width, height = (1032, 1136) if compare else (1536, 604)
     rows = []
-    with ExitStack() as stack, encode("controls.mp4", "1536x604", OUT) as writer:
-        consoles = [create(name, stack) for name, _, _ in BUILDS]
+    with (
+        ExitStack() as stack,
+        encode(name + ".mp4", f"{width}x{height}", OUT) as writer,
+    ):
+        consoles = [create(name, stack) for name, _, _ in builds]
         held = set()
         for step, (keys, n) in enumerate(ROUTE):
-            frame = Image.new("RGB", (1536, 604), "#0c1219")
+            frame = Image.new("RGB", (width, height), "#0c1219")
             d = ImageDraw.Draw(frame)
             d.text(
                 (24, 15), "Continuous play from Start", font=font(29), fill="#f1f4fc"
             )
             d.text(
-                (1512, 18),
+                (width - 24, 18),
                 " + ".join(keys).upper(),
                 font=font(24),
                 fill="#afc2dc",
@@ -68,7 +84,7 @@ def run():
             )
             screens = []
             for j, ((tag, title, color), (g, calls)) in enumerate(
-                zip(BUILDS, consoles, strict=True)
+                zip(builds, consoles, strict=True)
             ):
                 for b in sorted(held - set(keys)):
                     g.button_release(b)
@@ -100,18 +116,19 @@ def run():
                     )
                 )
                 screens.append(pictures)
-                x = 24 + j * 504
-                d.rectangle((x, 93, x + 479, 95), fill=color)
-                d.text((x, 60), title, font=font(23), fill=color)
+                x = 24 + (j % columns) * 504
+                y = 534 * (j // columns)
+                d.rectangle((x, y + 93, x + 479, y + 95), fill=color)
+                d.text((x, y + 60), title, font=font(23), fill=color)
                 d.text(
-                    (x + 480, 60),
+                    (x + 480, y + 60),
                     f"{fps:.2f} FPS",
                     font=font(23),
                     fill=color,
                     anchor="ra",
                 )
                 d.text(
-                    (x, 552),
+                    (x, y + 552),
                     f"{hits} cached    /    {len(calls) - hits} live draws",
                     font=font(21),
                     fill="#bbcee0",
@@ -121,14 +138,16 @@ def run():
                 for j, im in enumerate(group):
                     frame.paste(
                         im.resize((480, 432), Image.Resampling.NEAREST),
-                        (24 + j * 504, 104),
+                        (24 + (j % columns) * 504, 104 + 534 * (j // columns)),
                     )
                 if i == n // 2:
-                    frame.save(OUT / f"controls-{step + 1}.png")
+                    frame.save(OUT / f"{name}-{step + 1}.png")
                 writer.write(frame.tobytes())
-            print(rows[-3:], flush=True)
-    save("controls", rows)
+            print(rows[-len(builds) :], flush=True)
+    save(name, rows)
 
 
 if __name__ == "__main__":
     run()
+    if path("dense40").exists() and path("dense80").exists():
+        run(compare=True)
