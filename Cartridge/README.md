@@ -12,13 +12,17 @@ The [native mode](plugins/phobos/engine/src/states/shared_cells.c) projects 20 c
 
 ### Cartridge layout
 
-The atlas and base palettes occupy 3,880 bytes in MBC5 bank 498. The E1M6 surface directory moved to bank 499. Both banks are reserved from PCM overflow. The 6,144-byte material table is in a lower bank. The [generator](experiments/tile-lab/native.py) matches projected patterns to the shared library in advance. All three generated includes are tracked. Normal builds need no tile training or replay files.
+The atlas and base palettes occupy 3,880 bytes in MBC5 bank 498. The E1M6 surface directory moved to bank 499. Both banks are reserved from PCM overflow. Bank 249 holds a 4,352-byte lookup of final tile and attribute pairs. A separate 6,144-byte table serves as the offline test reference. The [generator](experiments/tile-lab/native.py) matches projected patterns to the shared library in advance. All four generated includes are tracked. Normal builds need no tile training or replay files.
 
 The world and HUD share physical palette assignments. Steel uses slot 2, blue uses 3 and the neutral ramp uses 5. The keycard can use the blue ramp's fourth ink because the native material table leaves that ink free. A dark panel inset moved from tile 87 to 226 in VRAM bank 1. The foreground compositor restores borrowed bank-zero tiles from the same backing data used at startup.
 
-### Results
+### Live renderer update
 
-The final 8 MiB CGB build passed 45 PyBoy movement and combat trials, five routes per mission with 300 LCD refreshes each. [Measured routes](experiments/shared-v90/routes.csv) and [matched view errors](experiments/shared-v90/views.csv) include the v89 Textured Play baseline. The tests used the same nearby encounter on each map with emulator audio output disabled. These figures measure the native ROM. No physical cartridge was timed.
+The [movement and shading measurements](experiments/tile-lab/lanes/README.md) compare the current default with the previous live build. Turning improved from 22.90 to 24.69 world FPS in PyBoy. Walking and climbing averaged 13.94 and 12.34 over the first 150 refreshes. Five-second averages of 8.36 and 7.57 include over two seconds stationary against a wall. The updated tile writer also passed checks across all nine maps. The earlier v90 results below describe the initial release.
+
+### Original v90 results
+
+The original 8 MiB CGB build passed 45 PyBoy movement and combat trials, five routes per mission with 300 LCD refreshes each. [Measured routes](experiments/shared-v90/routes.csv) and [matched view errors](experiments/shared-v90/views.csv) include the v89 Textured Play baseline. The tests used the same nearby encounter on each map with emulator audio output disabled. These figures measure the native ROM. No physical cartridge was timed.
 
 | Metric | Textured Play v89 | Shared Tiles v90 |
 | --- | ---: | ---: |

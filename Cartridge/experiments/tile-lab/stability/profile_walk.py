@@ -6,8 +6,8 @@ from measure90 import camera, measure, shots, VIEW_SHARED
 from trial import route
 
 
-def profile():
-    path = rom("fixed")
+def profile(path=None):
+    path = path or rom("fixed")
     data = path.read_bytes()
     for name, idx, keys in [
         ("early", None, ["up"]),

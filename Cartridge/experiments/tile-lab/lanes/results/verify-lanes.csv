@@ -1,0 +1,6 @@
+route,draws,origins,eyes,door_heights,clips,eligible,errors
+walk,71,3,3,1,1199,0,0
+stairs,62,4,13,1,2221,0,0
+door,21,1,1,9,0,0,0
+zigzag,49,1,1,1,1659,42,0
+fight,49,1,1,1,635,36,0

@@ -30,7 +30,7 @@ def save(name, rows):
         w.writerows(rows)
 
 
-def motion(tag):
+def motion(tag, path=rom):
     # Every refresh matters. A palette flash can happen without a page flip.
     for name, keys in CONTROLS + [
         ("climb", ["up"]),
@@ -41,12 +41,12 @@ def motion(tag):
     ]:
         n = 120 if name in ("early", "climb", "still") else 300
         images, fps = record(
-            tag, "climb" if name == "stairs" else name, keys, n, rom=rom(tag)
+            tag, "climb" if name == "stairs" else name, keys, n, rom=path(tag)
         )
         levels = np.asarray(images)[:, :80, :, :].mean(axis=(1, 2, 3))
         step = np.abs(np.diff(levels))
         if name != "still":
-            bench, _ = route(rom(tag).read_bytes(), name, keys, False)
+            bench, _ = route(path(tag).read_bytes(), name, keys, False)
             assert fps == bench["world_fps"] and not bench["overflow"]
         yield dict(
             build=tag,
@@ -87,8 +87,8 @@ def compare(tag):
     )
 
 
-def missions(tag):
-    data = rom(tag).read_bytes()
+def missions(tag, path=rom):
+    data = path(tag).read_bytes()
     for n in range(1, 10):
         level = Mission(data, Wad(WAD), n)
         i, _, x, y, _ = encounter(level)
