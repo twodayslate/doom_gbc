@@ -4,6 +4,7 @@ DEF Strip EQU $d460
 DEF Shade EQU $d47c
 DEF Limit EQU $d47d
 
+IF !DEF(LOCAL_STRIPS)
 SECTION "Shared mode only", ROMX[$73fc], BANK[1]
 Choose:
     ld a,[$c2ff]
@@ -49,9 +50,11 @@ Thunk:
     ret
 ThunkEnd:
     ASSERT ThunkEnd-Thunk <= 32
+ENDC
 
 SECTION "Shared tile writer", ROMX[$4000], BANK[2]
 Writer:
+IF !DEF(LOCAL_STRIPS)
     ld hl,Thunk
     ld de,Page
     ld b,ThunkEnd-Thunk
@@ -61,11 +64,18 @@ Writer:
     inc e
     dec b
     jr nz,.copy
+ENDC
     ld e,0
 .next
+IF DEF(LOCAL_STRIPS)
+    ; The grid build locates Pick and the transposed strips in the
+    ; writer's bank. E survives the call, L indexes the strip pages.
+    call Pick
+ELSE
     push de
     call Page
     pop de
+ENDC
     ld d,$d0
     ld a,[Limit]
     ld h,a
@@ -89,17 +99,34 @@ Writer:
         jr c,.static{d:y}
         cp 121
         jr nc,.other{d:y}
+IF DEF(LOCAL_STRIPS)
+        ld c,l
+        ld b,$64+2*y
+        ld a,[bc]
+ELSE
         ld a,[Strip+2*y]
+ENDC
         ld [de],a
         set 1,d
+IF DEF(LOCAL_STRIPS)
+        inc b
+        ld a,[bc]
+ELSE
         ld a,[Strip+2*y+1]
+ENDC
         ld [de],a
         res 1,d
         jr .advance{d:y}
 .other{d:y}
         IF y < 4 || y >=10
+            IF DEF(LOCAL_STRIPS)
+                push hl
+            ENDC
             ld l,($60+20*(y-6*(y>=10))-32*y) & 255
             call .outer
+            IF DEF(LOCAL_STRIPS)
+                pop hl
+            ENDC
         ELIF y>=8
             call .mirror
         ELSE
@@ -191,10 +218,16 @@ Writer:
     dec b
 .warm
     and 32
+IF DEF(LOCAL_STRIPS)
+    push hl
+ENDC
     ld l,a
     inc c
     ld a,[bc]
     xor l
+IF DEF(LOCAL_STRIPS)
+    pop hl
+ENDC
     ld [de],a
     res 1,d
     dec c
@@ -253,6 +286,7 @@ Writer:
     ld b,$51
     jr .store
 
+IF !DEF(LOCAL_STRIPS)
 ; Replace pack_fast_aligned in Shared Tiles only. Store the surface
 ; code and keep the original water states for the contour code.
 Pack:
@@ -316,9 +350,14 @@ Pack:
     xor a
     ld [$4000],a
     ret
+ENDC
 WriterEnd:
     ASSERT @ <= $4400
+IF DEF(LOCAL_STRIPS)
+SECTION "Choose local post",ROMX[$4800],BANK[2]
+ELSE
 SECTION "Choose preprojected post",ROMX[$4800],BANK[3]
+ENDC
 Pick:
     ld h,$d4
     ld a,e
@@ -360,7 +399,11 @@ Pick:
     ld c,a
     ld a,b
     and $fe
+IF DEF(LOCAL_STRIPS)
+    cp $58
+ELSE
     cp $54
+ENDC
     ld a,c
     jr nz,.shade
     add $40
@@ -377,6 +420,9 @@ Pick:
     or d
     ld c,a
     ld a,[bc]
+IF DEF(LOCAL_STRIPS)
+    ld l,a
+ELSE
     ; 256 records aligned to 32 bytes, at 6000..7fff
     rrca
     rrca
@@ -394,6 +440,7 @@ Pick:
         ld [de],a
         inc e
     ENDR
+ENDC
     ret
 PickEnd:
     ASSERT @ <= $4900
