@@ -1,0 +1,9 @@
+name,test,active_ticks,input_rate,max_ms,poses_in_max,moving_gap_ms,moving_gap_start,moving_gap_end,poses
+v89,attack,110,9.77,151,3,151,11,20,3
+v89,replay,611,18.08,3097,1,151,788,797,4
+v84,attack,110,10.86,151,4,151,9,18,4
+v84,replay,611,20.33,3097,1,251,298,313,9
+view80,attack,110,15.2,285,9,285,3,20,9
+view80,replay,611,21.41,3081,1,201,186,198,7
+dense80,attack,110,23.89,218,6,218,3,16,6
+dense80,replay,611,24.05,3097,1,151,186,195,5
