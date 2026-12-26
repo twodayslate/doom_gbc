@@ -132,10 +132,11 @@ __endasm;
     return "\n".join(seq) + "\n"
 
 
-def build(n):
+def build(n, variant=None):
     link.work = OUT / "obj"
     link.work.mkdir(exist_ok=True, parents=True)
-    a = np.load(OUT / f"{PREFIX}{n}.npz")
+    stem = variant or f"{PREFIX}{n}"
+    a = np.load(OUT / f"{stem}.npz")
     img = bytearray(raw)
     fine_grid.lock(img)
 
@@ -165,6 +166,12 @@ def build(n):
         count += 1
     assert count == len(a["data"])
     put(255, DIRECTORY, directory)
+    if variant:
+        assert DENSE and a["planes"].shape == (2, 256)
+        assert a["ink"].nbytes == 40
+        img[0x3AEA00:0x3AEA28] = a["ink"].tobytes()
+        for page, table in zip((0x5A00, 0x6300), a["planes"]):
+            put(255, page, table.tobytes())
     put(255, 0x6800, a["book"].tobytes())
     put(255, 0x7F00, a["nums"].tobytes())
     put(255, 0x7E00, a["attrs"].tobytes())
@@ -186,7 +193,10 @@ def build(n):
 
     def assembly(name, addr):
         target = link.work / name
-        target.write_text(f"#define DENSE {int(DENSE)}\n" + (HERE / name).read_text())
+        target.write_text(
+            f"#define DENSE {int(DENSE)}\n#define FACETS {int(bool(variant))}\n"
+            + (HERE / name).read_text()
+        )
         return link.compile_code(target, addr)
 
     fetch = assembly("fetch.c", 0x4000)
@@ -210,7 +220,7 @@ def build(n):
     img[334:336] = bytes(2)
     img[334:336] = (sum(img) & 65535).to_bytes(2, "big")
     assert img[:334] == raw[:334] and len(img) == 8388608
-    (OUT / f"{PREFIX}{n}.gbc").write_bytes(img)
+    (OUT / f"{stem}.gbc").write_bytes(img)
     print(
         n,
         count,

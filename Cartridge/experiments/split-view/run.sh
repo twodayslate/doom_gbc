@@ -22,4 +22,4 @@ unset DENSE
 "$P" "$Q/inspect_views.py"
 "$P" "$Q/record.py"
 ffmpeg -v error -xerror -i "$O/comparison.mp4" -f null -
-(cd "$O" && shasum -a 256 view*.gbc dense*.gbc > SHA256SUMS)
+(cd "$O" && shasum -a 256 view[248]0.gbc dense[248]0.gbc > SHA256SUMS)

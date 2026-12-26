@@ -27,6 +27,15 @@ def sample(name):
         record = records[i, ((yaw + RAYS + unit // 2) % 256) // unit]
         cols = np.repeat(record[:, : len(heights)], heights, axis=1)
         cell = ref["book"][np.arange(14), cols]
+        if "planes" in ref:
+            x = np.arange(20)[:, None]
+            y = np.arange(14)
+            plane = ref["planes"][y // 8, x + 32 * (y % 8)]
+            cell = np.where(
+                cell == 255,
+                plane,
+                np.where(cell >= 128, cell + ((x + yaw // 4) % 4), cell),
+            )
         geo = ref["packed"].T[record[:, 3]] if dense else record[:, 4:]
         dist = (np.rint(geo[:, :2] * factor[:, None]).clip(1, 255) * 4).astype("<u2")
         clip = geo[:, 2]

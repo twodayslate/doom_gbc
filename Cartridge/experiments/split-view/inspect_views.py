@@ -46,6 +46,10 @@ def comparison(names, scale=1, file="contact"):
     for n in (20, 40, 80):
         labels[f"view{n}"] = f"16-unit grid  /  {n}"
         labels[f"dense{n}"] = f"8-unit grid  /  {n}"
+    if "densePaint" in names:
+        labels.update(
+            dense80="Before   /   dense80", densePaint="After   /   material pass"
+        )
     ref = references(Path("build/source-bsp/pc-reference"))
     frames = [capture(name) for name in names]
     h, w = 112 * scale, 160 * scale
@@ -78,7 +82,10 @@ def comparison(names, scale=1, file="contact"):
     im.save(OUT / (file + ".png"))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:] == ["--surfaces"]:
+    comparison(["v89", "dense80", "densePaint"], 1, "materials-small")
+    comparison(["dense80", "densePaint"], 2, "materials")
+elif __name__ == "__main__":
     comparison(
         sys.argv[1:]
         or ["v89", "view20", "view40", "view80", "dense20", "dense40", "dense80"]

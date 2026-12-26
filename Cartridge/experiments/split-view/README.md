@@ -2,6 +2,8 @@
 
 This tests the [renderer headroom proposal](../panorama/HEADROOM.md) on six independent 8 MiB MBC5 cartridges. **Keep the playable v89 build as it is.** The experiment speeds up motion and combat inside the sampled regions. Textured Play still gives a closer image in seven of the eight reference views. The largest remaining speed limit on the mixed route is coverage.
 
+A [follow-up material experiment](SURFACES.md) adds distance shading and surface detail while keeping the dense depth records.
+
 ## Which change mattered?
 
 At 80 samples, moving the camera between 8-unit grid points almost doubled the visible walking rate relative to the 16-unit grid. The two variants published 33.35 background pages/s in the entry hall. With 16-unit spacing, a lot of those pages showed exactly the same scene. Raising horizontal detail alone barely changed the update rate or the reference error.

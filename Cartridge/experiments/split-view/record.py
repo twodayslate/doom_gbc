@@ -1,5 +1,6 @@
 """Side-by-side emulator captures, one video frame per LCD refresh, sound emulation on."""
 
+import argparse
 import csv
 import subprocess
 from unittest.mock import patch
@@ -75,6 +76,14 @@ def frames():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--surfaces", action="store_true", help="compare two dense renderers"
+    )
+    test = parser.parse_args().surfaces
+    if test:
+        NAMES = ["dense80", "densePaint"]
+        LABELS = ["Before   /   8-unit grid", "After   /   material pass"]
     cmd = [
         "ffmpeg",
         "-v",
@@ -101,7 +110,7 @@ if __name__ == "__main__":
         "yuv420p",
         "-movflags",
         "+faststart",
-        str(OUT / "comparison.mp4"),
+        str(OUT / ("materials.mp4" if test else "comparison.mp4")),
     ]
     with patch.dict(measure.trials, {**EXTRA, "open": (2288, 496, 0, "", 135)}):
         with subprocess.Popen(cmd, stdin=subprocess.PIPE) as enc:

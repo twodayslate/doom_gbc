@@ -16,9 +16,37 @@ __asm
         ld l,a
         ld h,#page
     .endm
-    .macro emit_tile
+#if FACETS
+    ; 0..127 fixed, 128..252 four-cell strips, 255 perspective plane.
+    ; E holds (row & 7) * 32 + screen column. The perspective table
+    ; only touches complete cells. Edge tiles keep the original outline.
+    .macro emit_tile plane,?fixed,?resolved
+        ld a,(hl)
+        inc h
+        cp #128
+        jr c,fixed
+        cp #255
+        jr nz,resolved
+        ld c,e
+        ld b,#plane
+        ld a,(bc)
+        ld b,#0x7e
+        jr fixed
+resolved:
+        ld c,a
+        ld a,(#0xc197)
+        rrca
+        rrca
+        add e
+        and #3
+        or c
+fixed:
+        ld c,a
+#else
+    .macro emit_tile plane
         ld c,(hl)
         inc h
+#endif
         inc b
         ld a,(bc)
         dec b
@@ -34,30 +62,30 @@ __asm
 #if DENSE
     open_span 0x68
     .rept 5
-        emit_tile
+        emit_tile 0x5a
     .endm
     pop hl
     open_span 0x6d
     .rept 3
-        emit_tile
+        emit_tile 0x5a
     .endm
     inc d
-    emit_tile
+    emit_tile 0x63
     pop hl
     open_span 0x71
     .rept 5
-        emit_tile
+        emit_tile 0x63
     .endm
     pop hl
 #else
     open_span 0x68
     .rept 4
-        emit_tile
+        emit_tile 0x5a
     .endm
     pop hl
     open_span 0x6c
     .rept 3
-        emit_tile
+        emit_tile 0x5a
     .endm
     pop hl
     open_span 0x6f
@@ -68,7 +96,7 @@ __asm
     pop hl
     open_span 0x72
     .rept 4
-        emit_tile
+        emit_tile 0x5a
     .endm
     pop hl
 #endif
