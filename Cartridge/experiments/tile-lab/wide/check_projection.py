@@ -78,6 +78,7 @@ def check_rgb():
 
 def check_liquid():
     from precompute import BASE
+
     _, sectors, _, _ = liquid._projection(BASE)
     levels = (sectors[:, :2] // 8).astype("i1").tobytes()
     # The v90 walkway camera uses sector 60 and the raw floor byte in
