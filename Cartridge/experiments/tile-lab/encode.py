@@ -147,8 +147,9 @@ def encode(rgb, groups, palette, dither, lib, extra, labels, shapes):
     attr = labels + ((index // len(lib)) * 32)
     pack = {}
     if extra:
-        assert len(lib) == 480
-        # All 32 replacements are shared by the frame. Spend slots on the
+        assert len(lib) in (456, 480)
+        slots_free = 512 - len(lib)
+        # The replacements are shared by the frame. Spend slots on the
         # largest losses, measured in color space before and after mapping.
         c = cells(rgb).astype("f")
         exact = np.rint(shapes).astype("u1")
@@ -158,11 +159,11 @@ def encode(rgb, groups, palette, dither, lib, extra, labels, shapes):
             return (e * e).sum((1, 2))
 
         improvement = (loss(level) - loss(exact)).reshape(-1, 280)
-        spots = np.argsort(-improvement, axis=1)[:, :32]
+        spots = np.argsort(-improvement, axis=1)[:, :slots_free]
         slots = spots + 280 * np.arange(len(spots))[:, None]
         good = improvement[np.arange(len(spots))[:, None], spots] > 0
         ix = slots[good]
-        ids[ix] = 480 + np.where(good)[1]
+        ids[ix] = len(lib) + np.where(good)[1]
         attr[ix] = labels[ix]
         level[ix] = exact[ix]
         pack["extra"] = encode2bpp(exact[slots])

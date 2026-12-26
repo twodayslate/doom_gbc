@@ -25,7 +25,8 @@ def load(p):
         n = len(maps)
         extra = data["extra"] if "extra" in data else np.zeros((n, 0, 16), "u1")
     assert maps.shape == (n, 2, 14, 20) and n > 0
-    assert extra.shape in [(n, 0, 16), (n, 32, 16)]
+    assert extra.ndim == 3 and extra.shape[0] == n and extra.shape[2] == 16
+    assert 0 <= extra.shape[1] <= 56, "At most 56 replacements fit the tested budget"
     assert tiles.shape == (len(tiles), 16) and 0 < len(tiles) <= 512
     assert all(a.dtype == np.uint8 for a in (maps, tiles, extra))
     assert palette.shape == (8, 4) and palette.dtype == np.dtype("<u2")
@@ -36,7 +37,7 @@ def load(p):
     return maps, np.pad(tiles, ((0, 512 - len(tiles)), (0, 0))), palette, extra
 
 
-def build(out, maps, tiles, palette, extra):
+def build(out, maps, tiles, palette, extra, *, emulate_stall=False):
     n, scratch = len(maps), extra.shape[1]
     stride = 896 + 16 * scratch
     per_bank = BANK // stride
@@ -59,6 +60,7 @@ def build(out, maps, tiles, palette, extra):
     run(
         "rgbasm",
         "-Werror",
+        *(["-D", "EMULATE_STALL=1"] if emulate_stall else []),
         "-D",
         f"FRAMES={n}",
         "-D",
@@ -94,7 +96,7 @@ def decode(maps, tiles, palette, extra):
     patterns = tiles.copy()
     for frame, (ids, attrs) in enumerate(maps):
         if extra.shape[1]:
-            patterns[-32:] = extra[frame]
+            patterns[-extra.shape[1] :] = extra[frame]
         indices = ids.astype(int) + (attrs.astype(int) & 8) * 32
         bits = np.unpackbits(patterns[indices].reshape(14, 20, 8, 2, 1), axis=-1)
         pixels = bits[:, :, :, 0] + (bits[:, :, :, 1] << 1)
@@ -165,10 +167,10 @@ def verify(out, path, maps, tiles, palette, extra):
     return rows
 
 
-def run(inputs, out):
+def run(inputs, out, *, emulate_stall=False):
     out.mkdir(parents=True, exist_ok=True)
     data = load(inputs)
-    path, stride, banks = build(out, *data)
+    path, stride, banks = build(out, *data, emulate_stall=emulate_stall)
     rows = verify(out, path, *data)
     elapsed = sum(r["hold_refreshes"] for r in rows)
     changes = sum(r["changed_pixels"] > 0 for r in rows)
@@ -188,6 +190,8 @@ def run(inputs, out):
         bytes=path.stat().st_size,
         sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
     )
+    if emulate_stall:
+        summary["pyboy_added_t_cycles"] = (stride + 12) * 4
     print(json.dumps(summary, indent=2))
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 

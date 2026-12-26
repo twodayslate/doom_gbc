@@ -14,7 +14,7 @@ struct RGB {unsigned char r,g,b;};
 
 extern "C" void render(const Sector* sectors,const Side* side,const Wall* wall,int nw,
                        const RGB* art,const Camera* view,int count,int ss,RGB* image,
-                       double aspect, double outside) {
+                       double aspect, int cylindrical) {
     constexpr double Pi = 3.141592653589793;
     std::vector<Hit> hits;
     std::vector<double> accum(112*3);
@@ -25,7 +25,14 @@ extern "C" void render(const Sector* sectors,const Side* side,const Wall* wall,i
             std::fill(accum.begin(),accum.end(),0.);
             for(int fx=0;fx<ss;fx++){
                 double offset=(x+(fx+.5)/ss-80)/80.;
+                double theta=ang+atan(offset);
                 double rx=c-offset*s, ry=s+offset*c;
+                if (cylindrical) {
+                    // Four quarter-turn strips. Pixel centers advance uniformly.
+                    theta=ang+offset*Pi/4.;
+                    rx=cos(theta);
+                    ry=sin(theta);
+                }
                 hits.clear();
                 for (int w=0;w<nw;w++) {
                     auto line=wall[w];
@@ -86,10 +93,10 @@ extern "C" void render(const Sector* sectors,const Side* side,const Wall* wall,i
                         id=next;
                         prev=dist;
                     }
-                    if(kind==15) {u=(ang+atan(offset))*(512./(2.*Pi));v=iy*1./ss;}
+                    if(kind==15) {u=theta*(512./(2.*Pi));v=iy*1./ss;}
                     RGB pixel=art[(kind*128+(int(floor(v))&127))*128+(int(floor(u))&127)];
                     double light=std::clamp((sectors[id].light-128.)/127.,0.,1.);
-                    double lum=(.58+.52*light)*gain*(.14+.86/(1+dist*.0038))*outside;
+                    double lum=(.58+.52*light)*gain*(.14+.86/(1+dist*.0038));
                     if(kind==15 || kind==13 || kind==14) lum=1.;
                     if(kind==11 || kind==12) lum=.22+lum*.54;
                     if(kind==8 && pixel.b>134) lum=.21+lum*.64;

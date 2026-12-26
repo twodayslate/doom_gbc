@@ -7,14 +7,20 @@ import numpy as np
 from bench import run
 
 
-def test(count, scratch, repeated=False):
-    work = Path("build/tile-lab/transport") / f"test-{count}-{scratch}"
+def test(count, scratch, repeated=False, stall=False):
+    suffix = "-pyboy-stall" if stall else ""
+    work = Path("build/tile-lab/transport") / f"test-{count}-{scratch}{suffix}"
     work.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(1208 + count)
     maps = rng.integers(0, 256, (count, 2, 14, 20), "u1")
     maps[:, 1] &= 0x6F
     if repeated:
         maps[1::2] = maps[::2]
+    if scratch == 56:
+        # Deliberately reference every scratch slot on every frame and
+        # keep resident slot 455 adjacent as an overwrite sentinel.
+        maps[:, 0, :3, :].reshape(count, 60)[:, :57] = np.arange(199, 256)
+        maps[:, 1, :3, :] |= 8
     if count > 256:
         # Keep the long test small on disk. The two bytes of the frame
         # number still address distinct tiles across bank boundaries.
@@ -29,10 +35,10 @@ def test(count, scratch, repeated=False):
         tiles=rng.integers(0, 256, (512 - scratch, 16), "u1"),
     )
     if scratch:
-        data["extra"] = rng.integers(0, 256, (count, 32, 16), "u1")
+        data["extra"] = rng.integers(0, 256, (count, scratch, 16), "u1")
     path = work / "sample.npz"
     np.savez_compressed(path, **data)
-    run(path, work)
+    run(path, work, emulate_stall=stall)
     result = json.loads((work / "summary.json").read_text())
     assert result["frames"] == result["refreshes"] == count
     assert result["changes"] == (count // 2 if repeated else count if count > 1 else 0)
@@ -43,5 +49,7 @@ if __name__ == "__main__":
     test(1, 0)
     test(127, 0)
     test(127, 32)
+    test(127, 56)
+    test(127, 56, stall=True)
     test(256, 0, repeated=True)
     test(2818, 32)

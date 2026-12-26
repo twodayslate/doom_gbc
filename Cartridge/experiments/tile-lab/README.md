@@ -11,3 +11,71 @@ The encoder chooses one four-color RGB555 palette per tile, projects samples ont
 * [CGB transfer](transport/README.md) verifies complete 160 × 112 framebuffer images and the display-only upper bound. This is a standalone diagnostic.
 * [Live timing](live/README.md) exercises a five-palette, 240-tile version on the existing v84 timing fixture. One camera group fits at a time. All [1,264 map and depth records and 28 sampled screens](results/mixed-checks.csv) passed verification. [Measurements](results/mixed-timing.csv) include intentionally out-of-range walks. Exclude the longer forward and attack runs because the fallback expects the original artwork.
 * The normal project, preview and cartridge remain unchanged. Results are emulated. There is no complete movement cache, live door system or new game release here.
+
+## Second trial and decision
+
+**Use the shared straight-edge library as the next geometry baseline.** The strongest gain was on the reference surface boundaries, where agreement rose from 23.72% to 42.11%. The largest remaining concern is storage and camera transitions. Even the new best overall result left 108 of 123 scenes below 50%. The normal build stays unchanged.
+
+[Accuracy](results/accuracy.csv) · [Individual scenes](results/scenes.csv) · [Matched motion](results/stability.csv) · [Live timings](results/timing.csv) · [Transfer timing](results/transfer.csv) · [Hardware scrolling](results/scroll.csv)
+
+### Static comparison
+
+The [previous audit](../pixel-audit/README.md) defines the scores. PC color is averaged in 4 × 4 blocks, then aligned with the 160 × 112 viewport. The match test allows two RGB555 steps in every channel. Boundary match uses only the 134,702 pixels in the PC surface transition mask. It measures color near edges. The mean absolute error uses the full 0–255 channel range. All 123 views use identical camera coordinates, eye and heading, with the same open-shutter setting. Actors and HUD are excluded. Each trial's RGB comparisons use the captured CGB framebuffer after a separate pixel-exact check against the submitted maps.
+
+| Run | Change from the initial method | Match | Boundaries | Mean error | ≥50% |
+|---|---|---:|---:|---:|---:|
+| Glide | Existing 20-column control | 31.17% | 23.72% | 40.84 | 13 |
+| plain | Project first, no dither | 36.00% | 41.68% | 31.46 | 15 |
+| mixed | Fixed ordered dither at 0.34 levels | 35.90% | 41.76% | 31.47 | 15 |
+| bold | Stronger dither at 0.91 levels | 35.53% | 40.83% | 31.67 | 12 |
+| fine | 480 resident patterns, 32 updates, eight palettes | 35.85% | 40.05% | 31.50 | 12 |
+| joint | Choose palette, pattern and flips together | 36.15% | 41.99% | 31.38 | 14 |
+| calm | Joint plus neighbor consistency on motion sequences | 36.15% | 41.99% | 31.38 | 14 |
+| lit | Lift shadows and retune five palettes | 25.12% | 34.74% | **30.90** | 4 |
+| contrast | Raise contrast and darken grooves | 28.73% | 34.23% | 31.89 | 7 |
+| stream | High contrast, eight palettes, 456 patterns and 56 updates | 26.45% | 30.35% | 32.48 | 6 |
+| trim | Sharpen edges with limited exposure changes | 35.15% | 41.24% | 31.84 | 12 |
+| rails | Joint with 44 additional slots reserved for linear details | **36.24%** | **42.11%** | 31.35 | 15 |
+| detail | Limited exposure, 456 patterns and 56 updates | 34.19% | 37.74% | 32.00 | 12 |
+
+The 123 views include 108 portal views. On the seven landmarks alone the mean fell from 52.35% to 47.91%. The stairs from below went from 66.58% to 70.08%, and the walkway from 82.87% to 87.16%. The closed door went from 42.49% to 21.42%, and the computer room from 37.97% to 28.55%. Both have newly designed details and different color distributions. Exact RGB555 matches across all scenery fell from 5.19% to 3.66%. The tolerance-based improvement does not imply an exact match.
+
+### Motion
+
+Joint search evaluates 240 patterns × four flips × five palettes, with a penalty for a mismatched tile mean. The motion pass optimizes the choice of the current or either adjacent view's pattern at the same screen position. It penalizes changes in the quantization error and switching tile IDs. The resulting map is deterministic for a given pose, independent of movement direction. Single frames use the spatial score only. The straight-edge variant reserves 44 of the 240 patterns for thin seams and adds a variance penalty on projected areas that are flat along one axis. This is applied without room IDs.
+
+The matched comparison runs 48 poses per segment, across one walk and four turns. For each pixel where the new unsimplified projection changes by at most four 8-bit steps in every channel, count a jump when the output changes by at least 24 in any channel. The source for this mask is our own projection, so this is primarily a compression diagnostic. The pooled jump rate fell from 3.29% for joint to 2.25% for calm. Rails had 2.40% and Glide had 3.55%. The walk alone regressed from 3.26% for Glide to 3.96% for rails. Strong contrast with 56 dynamic tiles reached 12.62% pooled. The [live tests](live/README.md) separately count quick returns to a previous color index. More of those occur in the detailed images, including during the short walk. Inspection in motion still matters.
+
+### Emulated gameplay cost
+
+| Test | Previous Glide | Rails |
+|---|---:|---:|
+| Turning at entry | 34.64 | 35.04 |
+| Turning and firing near two enemies | 30.36 | 31.36 |
+| Computer room with fire | 23.39 | 26.63 |
+| Walkway with fire | 21.65 | 25.38 |
+| Turning on stairs | 30.36 | 34.59 |
+| Short walk | 21.72 | 33.94 |
+| Short walk while firing | 14.93 | 20.36 |
+
+These are changes to the indexed background per emulated second with simulation and sound enabled. Timed runs use no CPU hooks. Actor positions are controlled for the entry combat tests. The walks last only 44 refreshes, about 0.74 seconds. The largest unchanged interval on that firing walk fell from 184 to 100 ms. In the longer test only 24 of 34 firing draws used the prepared data. The longer trials leave the sampled region and can show invalid fallback graphics. They are excluded from these claims. The temporary images use the earlier depth records, so unchanged clipping data does not guarantee exact alignment of sprites with new surfaces.
+
+### Why the other performance numbers differ
+
+The [transfer test](transport/README.md) can publish 59.73 prepared screens/s with 56 pattern uploads per frame. It consumes all eight background palettes and both banks. No actors, gameplay, audio or scene selection run in this test. PyBoy skips the GDMA stall. A separate padded control models the cost. The highest-detail path uses approximately 8,368 of 9,120 double-speed VBlank cycles including margin. This makes it a visual upper bound with very little time for other VBlank work.
+
+The [hardware pan](pan/README.md) uses the Game Boy scroll register. A 640 × 112 cylindrical strip provides a full turn. A new 28-byte column arrives once per four refreshes, averaging seven bytes per refresh. Each of four cameras used both a common 240-pattern library and a separately optimized 512-pattern library. All eight tests returned 59.73 visible changes/s with zero errors in 641 checked frames per test. The scroll itself makes no DMA calls. The camera stays fixed. Straight horizontal edges visibly bow at the sides, and crossing to a new position remains untested.
+
+### Storage
+
+One uncompressed 20 × 14 map with attributes takes 560 bytes before depth. Storing all 256 headings at each of the previous grid's 7,594 cameras would require 1,088,675,840 bytes for maps alone. The strips use 2,240 bytes per camera, or 17,010,560 bytes overall before any tile library, depth, doors or game logic. The four per-camera 512-pattern tests additionally need 8,192 bytes of art each. The 240-pattern version shares 3,840 bytes of art across the four positions. A practical follow-up would encode repeated strips and differences between neighboring positions, then measure a real camera handoff with the correct depth and a safe fallback.
+
+## Reproduce
+
+Run `./experiments/tile-lab/run.sh` from Cartridge after preparing the [pinned scene inputs](../scene-tiles/README.md) and [column benchmark captures](../column-width/README.md). The script uses the installed Chromatic PyBoy interpreter or `PYTHON`, NumPy, Pillow, GBDK, clang++, RGBDS and FFmpeg. Outputs go to `build/tile-lab`. No network data is used.
+
+* `quick.png`, `comparison.png` and `more.png` show enlarged unchanged LCD pixels. The full comparison includes the averaged PC reference. The shared result is rails. The 56-update result is stream.
+* `motion.mp4` plays the same 240 pose sequence for each renderer at 20 poses per second. It deliberately removes differences in playback speed. `scroll.mp4` shows the four local-library turns in parallel at emulated speed. Both are silent background diagnostics.
+* The committed CSVs record the named experiments. Binary ROMs, saved reference art, derived visual comparisons and local inputs stay out of source control.
+
+The final rails rerun reproduced the entire timing and validation CSVs byte for byte. The independent decoder and emulator also agreed on all static and motion frames. The ModRetro ROM inspector validated the rails and stream transfer diagnostics, the stream sweep and the local entry panorama. No diagnostic was flashed.

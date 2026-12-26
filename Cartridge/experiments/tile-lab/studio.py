@@ -216,8 +216,11 @@ def cameras(group):
             )
 
 
-def render(group, ss, lib):
+def render(group, ss, lib, cylindrical=False):
     labels, poses = zip(*cameras(group))
+    if cylindrical:
+        labels = labels[:4]
+        poses = [(*poses[0][:2], a, *poses[0][3:]) for a in (32, 96, 160, 224)]
     sect = np.array(
         [(a, b, mat(c), mat(d), e) for a, b, c, d, e, *_ in m.sectors], dtype="i4"
     )
@@ -249,7 +252,7 @@ def render(group, ss, lib):
         ct.c_int,
         ct.c_void_p,
         ct.c_double,
-        ct.c_double,
+        ct.c_int,
     ]
     draw.restype = None
 
@@ -264,8 +267,8 @@ def render(group, ss, lib):
             j - i,
             ss,
             out[i:].ctypes.data,
-            160 * 112 / 168,
-            1.0,
+            118.0 if cylindrical else 160 * 112 / 168,
+            int(cylindrical),
         )
 
     batch(0, len(poses))
@@ -274,11 +277,13 @@ def render(group, ss, lib):
         i = labels.index("door-open")
         sect[4, 1] = 88
         batch(i, i + 1)
+    if cylindrical:
+        return out
     np.savez(D / f"{group}-source.npz", rgb=out, groups=labels, poses=params)
     print(group, len(poses), flush=True)
 
 
-if __name__ == "__main__":
+def compile_projection():
     path = D / "projector.dylib"
     subprocess.run(
         [
@@ -293,6 +298,10 @@ if __name__ == "__main__":
         ],
         check=True,
     )
-    library = ct.CDLL(str(path.resolve()))
+    return ct.CDLL(str(path.resolve()))
+
+
+if __name__ == "__main__":
+    library = compile_projection()
     for g in sys.argv[1:] or ["audit", "entry", "computer", "zigzag", "stairs", "walk"]:
         render(g, 2, library)

@@ -1,6 +1,7 @@
 ; Display-only benchmark. Input frames are padded to 32 tiles per row so
 ; both maps can be copied contiguously into the hidden background page.
-; RGBDS defines FRAMES, EXTRA (0 or 32) and FILL_PALETTE on the command line.
+; RGBDS defines FRAMES, EXTRA (0..56) and FILL_PALETTE on the command line.
+ASSERT EXTRA >= 0 && EXTRA <= 56
 DEF MAPSIZE EQU 14 * 32
 DEF STRIDE EQU MAPSIZE * 2 + EXTRA * 16
 DEF PER_BANK EQU $4000 / STRIDE
@@ -10,7 +11,7 @@ DEF OVERRUN EQU $c003
 DEF PAGE EQU $c004           ; high byte of the destination address
 DEF LEFT EQU $c005           ; frames remaining in current bank
 
-; HL = source, loads specified length at $xx00, advances HL.
+; HL = source, loads specified length at $xx00 plus optional offset, advances HL.
 ; The CGB ignores bits 5-7 of HDMA3. No VRAM reads during transfer.
 MACRO TRANSFER
     ld a, h
@@ -19,7 +20,11 @@ MACRO TRANSFER
     ldh [$ff52], a
     ld a, \1
     ldh [$ff53], a
+IF _NARG == 3
+    ld a, \3
+ELSE
     xor a
+ENDC
     ldh [$ff54], a
     ld a, \2 / 16 - 1
     ldh [$ff55], a
@@ -132,8 +137,20 @@ Next:
     ldh [$ff4f], a
     TRANSFER d, MAPSIZE
 IF EXTRA
-    ; Bank 1 IDs $e0-$ff. Overwrite only during VBlank.
-    TRANSFER $8e, EXTRA * 16
+    ; Topmost IDs in bank 1. At 56 this spans $8c80-$8fff.
+    DEF PATTERN_BASE EQU $9000 - EXTRA * 16
+    IF LOW(PATTERN_BASE)
+        TRANSFER HIGH(PATTERN_BASE), EXTRA * 16, LOW(PATTERN_BASE)
+    ELSE
+        TRANSFER HIGH(PATTERN_BASE), EXTRA * 16
+    ENDC
+ENDC
+IF DEF(EMULATE_STALL)
+    ; Self-test only for PyBoy builds without GDMA stalls. Never flash
+    ; the padded binary on hardware, which already charges the stall.
+    REPT STRIDE + 12
+        nop
+    ENDR
 ENDC
     ld a, d
     xor 4
@@ -144,9 +161,17 @@ ENDC
     or $91
     ldh [$ff40], a
     pop de
+IF EXTRA > 32
+    ; STAT mode 1 stays valid even when LY reads zero during line 153.
+    ldh a, [$ff41]
+    and 3
+    cp 1
+    jr z, .visible
+ELSE
     ldh a, [$ff44]
     cp 144
     jr nc, .visible
+ENDC
     ld a, 1
     ld [OVERRUN], a
 .visible:
