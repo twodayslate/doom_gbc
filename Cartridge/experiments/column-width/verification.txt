@@ -1,0 +1,33 @@
+Width40
+17312 cells 18686 base checks 3279 open variants 29623 total
+29628 cached draws matched, including 5 returns from live rendering
+verified samples 1185120 split cells 239835 replaced tiles 398569 mean bearings 16.75145132982314
+0 first visible 0 frames below 8 pixels 0 fireball frames 17 health 100
+1 first visible 0 frames below 8 pixels 0 fireball frames 23 health 100
+2 first visible 0 frames below 8 pixels 0 fireball frames 19 health 100
+3 first visible 0 frames below 8 pixels 0 fireball frames 20 health 100
+4 first visible 0 frames below 8 pixels 0 fireball frames 17 health 100
+5 first visible 0 frames below 8 pixels 0 fireball frames 20 health 100
+6 first visible 0 frames below 8 pixels 0 fireball frames 122 health 82
+Width80
+17312 cells 18686 base checks 3279 open variants 29623 total
+29628 cached draws matched, including 5 returns from live rendering
+verified samples 2370240 split cells 355446 replaced tiles 449662 mean bearings 16.842480086404752
+0 first visible 0 frames below 8 pixels 0 fireball frames 16 health 100
+1 first visible 0 frames below 8 pixels 0 fireball frames 22 health 100
+2 first visible 0 frames below 8 pixels 0 fireball frames 19 health 100
+3 first visible 0 frames below 8 pixels 0 fireball frames 22 health 100
+4 first visible 0 frames below 8 pixels 0 fireball frames 18 health 100
+5 first visible 0 frames below 8 pixels 0 fireball frames 20 health 100
+6 first visible 0 frames below 8 pixels 0 fireball frames 121 health 82
+Width160
+17312 cells 18686 base checks 3279 open variants 29623 total
+29628 cached draws matched, including 5 returns from live rendering
+verified samples 4740480 split cells 399494 replaced tiles 459308 mean bearings 16.88038342108816
+0 first visible 0 frames below 8 pixels 0 fireball frames 17 health 100
+1 first visible 0 frames below 8 pixels 0 fireball frames 23 health 100
+2 first visible 0 frames below 8 pixels 0 fireball frames 20 health 100
+3 first visible 0 frames below 8 pixels 0 fireball frames 21 health 100
+4 first visible 0 frames below 8 pixels 0 fireball frames 18 health 100
+5 first visible 0 frames below 8 pixels 0 fireball frames 20 health 100
+6 first visible 0 frames below 8 pixels 0 fireball frames 121 health 82

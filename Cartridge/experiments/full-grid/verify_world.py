@@ -16,7 +16,7 @@ def check(name, project=None):
     a = np.load(OUT / "world-rays.npz")
     poses, groups = pos_grid(int(a["trim"]))
     data = src["records"][src["index"]]
-    decode = decoder(src, data, True)
+    decode = decoder(src, data, True, refine=getattr(project, "refine", None))
     assert ("remap" in src) == bool(project), (
         "Supply the ray projection for a reprojected cartridge"
     )

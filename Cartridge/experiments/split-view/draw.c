@@ -216,6 +216,9 @@ fixed:
 #if defined(PATTERN_PASS)
     call PATTERN_PASS
 #endif
+#if defined(POST_COLUMNS)
+    call POST_COLUMNS
+#endif
     xor a
     ret
 __endasm;
