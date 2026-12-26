@@ -1,0 +1,13 @@
+name,test,active_ticks,input_rate,max_ms,poses_in_max,moving_gap_ms,moving_gap_start,moving_gap_end,poses
+densePaint,attack,110,23.35,218,7,218,3,16,7
+densePaint,replay,611,23.85,3097,1,251,298,313,9
+Library,attack,110,21.72,184,5,184,3,14,5
+Library,replay,611,23.27,3064,1,184,786,797,4
+Reuse,attack,110,21.72,184,5,184,3,14,5
+Reuse,replay,611,23.27,3064,1,184,786,797,4
+Edges,attack,110,21.18,184,5,184,3,14,5
+Edges,replay,611,23.27,3064,1,184,186,197,5
+Coverage,attack,110,21.18,184,5,184,3,14,5
+Coverage,replay,611,24.54,3064,1,184,786,797,4
+Packed,attack,110,23.35,184,5,184,3,14,5
+Packed,replay,611,25.12,3097,1,184,787,798,3

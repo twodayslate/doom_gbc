@@ -10,11 +10,16 @@ from transition_test import output
 from test_ledge_crossing import run
 
 
-def sample(name):
-    dense = name.startswith("dense")
+def sample(name, refine=None, regions=REGIONS):
+    dense = name.startswith("dense") or refine is not None
     ref = dict(np.load(OUT / (name + ".npz")))
-    poses = np.load(OUT / ("dense.npz" if dense else "rays.npz"))["poses"]
-    records = ref["data"].reshape(len(poses), 64 if dense else 128, -1)
+    poses = (
+        ref["poses"]
+        if refine
+        else np.load(OUT / ("dense.npz" if dense else "rays.npz"))["poses"]
+    )
+    data = ref["records"][ref["index"]] if refine else ref["data"]
+    records = data.reshape(len(poses), 64 if dense else 128, -1)
     heights = [5, 4, 5] if dense else [4, 3, 3, 4]
     angles = np.array([4, 16, 24, 30] if dense else range(0, 36, 6))
     scale = np.cos(angles * np.pi / 128)
@@ -22,7 +27,7 @@ def sample(name):
         np.argmin(np.abs(np.cos(RAYS[:, None] * np.pi / 128) - scale), axis=1)
     ]
 
-    def expected(i, yaw):
+    def expected(r, i, yaw):
         unit = 4 if dense else 2
         record = records[i, ((yaw + RAYS + unit // 2) % 256) // unit]
         cols = np.repeat(record[:, : len(heights)], heights, axis=1)
@@ -51,15 +56,17 @@ def sample(name):
                 result.extend(
                     [bytes([127 + (int(t) >> 7)]), bytes([geo[k, 3], t & 127])]
                 )
+        if refine:
+            refine(r, record, ref, result)
         return result
 
     cases = [(*map(int, p), i, i * 43 % 256) for i, p in enumerate(poses)]
-    for _, x, y, w, h in REGIONS:
+    for _, x, y, w, h in regions:
         i = np.argmin(((poses[:, :2] - [x + w * 8, y + h * 8]) ** 2).sum(1))
         cases.extend((*map(int, poses[i]), i, j) for j in range(256))
 
     def validate(r, i, yaw):
-        a, b = output(r), expected(i, yaw)
+        a, b = output(r), expected(r, i, yaw)
         if a != b:
             k = next(k for k, (f, g) in enumerate(zip(a, b)) if f != g)
             raise ValueError((k, a[k].hex(), b[k].hex()))
@@ -68,7 +75,7 @@ def sample(name):
     print(
         name,
         len(poses),
-        "poses, 256 headings at each of five points,",
+        f"poses, 256 headings at each of {len(regions)} points,",
         len(cases),
         "native draws matched",
         flush=True,

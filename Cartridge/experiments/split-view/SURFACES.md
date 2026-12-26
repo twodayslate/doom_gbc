@@ -2,6 +2,8 @@
 
 This is a separate 8 MiB diagnostic cartridge built on [dense80](README.md). It leaves the playable project and all six original experimental ROMs unchanged. The starting point was five areas where the stored geometry still distinguished adjacent surfaces but flat fills made them run together.
 
+The [shared pattern tests](../pattern-bank/README.md) use this build as their baseline and isolate the effects of streaming tiles and extending camera coverage.
+
 ## What changed
 
 - Full ceiling and floor cells now select perspective seams with one shared vanishing point. Two 256-byte tables index the visible position. Mixed cells still draw their edges. The plane pattern is screen-relative and can slide when turning.

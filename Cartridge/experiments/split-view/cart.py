@@ -16,7 +16,7 @@ FETCH = 0x5B00
 DRAW = 0x6400
 
 
-def router(size):
+def router(size, layout=None):
     seq = ["#pragma bank 255", "void route(void) __naked {", "__asm"]
 
     def emit(code):
@@ -37,7 +37,10 @@ def router(size):
     ):
         emit(f"ld a,(#{addr})\ncp #{val}\njp nz,02499$")
     offset = DIRECTORY
-    for i, (_, x, y, w, h) in enumerate(REGIONS):
+    regions = layout.regions if layout else REGIONS
+    stride = 1 if layout else 2
+    skip_op = "jr" if layout else "jp"
+    for i, (_, x, y, w, h) in enumerate(regions):
         skip = f"{2300 + i:05}$"
         for addr, origin, limit in ((0xC182, x, w), (0xC184, y, h)):
             emit(f"""ld a,(#{addr})
@@ -46,7 +49,7 @@ def router(size):
    ld a,(#{addr + 1})
    sbc #{origin >> 8}
    cp #4
-   jp nc,{skip}
+   {skip_op} nc,{skip}
    swap a
    ld h,a
    ld a,l
@@ -54,7 +57,7 @@ def router(size):
    and #15
    or h
    cp #{limit}
-   jp nc,{skip}""")
+   {skip_op} nc,{skip}""")
             if addr == 0xC182:
                 emit("ld c,a")
         emit("ld l,a\nld h,#0\nld e,l\nld d,h")
@@ -64,12 +67,12 @@ def router(size):
                 emit("add hl,de")
         emit(f"""ld b,#0
   add hl,bc
-  add hl,hl
+  {"add hl,hl" if not layout else ""}
   ld de,#{offset}
   add hl,de
   jp 02480$
 {skip}:""")
-        offset += w * h * 2
+        offset += w * h * stride
     assert offset <= DRAW
 
     def call(fn, how):
@@ -92,13 +95,25 @@ def router(size):
         if DENSE
         else ""
     )
-    emit(f"""jp 02499$
-02480$:
-  ld a,(hl+)
+    select = """ld a,(hl+)
   or a
   jp z,02499$
   ld b,a
-  ld c,(hl)
+  ld c,(hl)"""
+    if layout:
+        select, extra = layout.select, ""
+    copy = (
+        """  .rept 20
+   ld a,(hl+)
+   ld (de),a
+   inc e
+  .endm"""
+        if not layout
+        else layout.copy
+    )
+    emit(f"""jp 02499$
+02480$:
+  {select}
   {extra}
   push bc
   ld a,(#0xd525)
@@ -106,6 +121,7 @@ def router(size):
   jr nz,02481$
   {call("_prepare_view", "call")}
 02481$:
+  {layout.guard if layout else ""}
   ld hl,#{FETCH}
   ld de,#0xd600
   ld b,#{size}
@@ -117,11 +133,7 @@ def router(size):
   jr nz,02482$
   ld hl,#0x67c0
   ld e,#0xc0
-  .rept 20
-   ld a,(hl+)
-   ld (de),a
-   inc e
-  .endm
+{copy}
   pop bc
   call 0xd600
   jp {hex(DRAW)}
@@ -132,7 +144,7 @@ __endasm;
     return "\n".join(seq) + "\n"
 
 
-def build(n, variant=None):
+def build(n, variant=None, layout=None):
     link.work = OUT / "obj"
     link.work.mkdir(exist_ok=True, parents=True)
     stem = variant or f"{PREFIX}{n}"
@@ -146,26 +158,31 @@ def build(n, variant=None):
         assert img[i : i + len(data)] == b"\xff" * len(data), (b, addr, len(data))
         img[i : i + len(data)] = data
 
-    slots = set(fine_grid.locations())
-    places = sorted((b, h) for b, h in slots if h % 1024 == 0 and (b, h + 512) in slots)
-    rows = iter(a["data"])
-    directory = bytearray()
-    count = 0
-    poses = iter(points())
-    for p in poses:
-        if p is None:
-            directory += bytes(2)
-            continue
-        if DENSE:
-            for _ in range(3):
-                q = next(poses)
-                assert (p[0] // 16, p[1] // 16) == (q[0] // 16, q[1] // 16)
-        b, h = places[count]
-        put(b, h, next(rows).tobytes())
-        directory += bytes([b - 256, h >> 8])
-        count += 1
-    assert count == len(a["data"])
-    put(255, DIRECTORY, directory)
+    if layout:
+        count, places = layout.install(put, a)
+    else:
+        slots = set(fine_grid.locations())
+        places = sorted(
+            (b, h) for b, h in slots if h % 1024 == 0 and (b, h + 512) in slots
+        )
+        rows = iter(a["data"])
+        directory = bytearray()
+        count = 0
+        poses = iter(points())
+        for p in poses:
+            if p is None:
+                directory += bytes(2)
+                continue
+            if DENSE:
+                for _ in range(3):
+                    q = next(poses)
+                    assert (p[0] // 16, p[1] // 16) == (q[0] // 16, q[1] // 16)
+            b, h = places[count]
+            put(b, h, next(rows).tobytes())
+            directory += bytes([b - 256, h >> 8])
+            count += 1
+        assert count == len(a["data"])
+        put(255, DIRECTORY, directory)
     if variant:
         assert DENSE and a["planes"].shape == (2, 256)
         assert a["ink"].nbytes == 40
@@ -192,6 +209,8 @@ def build(n, variant=None):
     put(255, 0x67C0, bytes((RAYS + (2 if DENSE else 1)).astype("u1")))
 
     def assembly(name, addr):
+        if layout:
+            return layout.assembly(name, addr)
         target = link.work / name
         target.write_text(
             f"#define DENSE {int(DENSE)}\n#define FACETS {int(bool(variant))}\n"
@@ -202,10 +221,15 @@ def build(n, variant=None):
     fetch = assembly("fetch.c", 0x4000)
     draw = assembly("draw.c", DRAW)
     f = link.work / "route.c"
-    f.write_text(router(len(fetch)))
-    code = link.compile_code(f, BASE)
-    assert len(code) <= FETCH - BASE and len(fetch) < 192 and len(draw) <= 896
-    put(255, BASE, code)
+    base = layout.base if layout else BASE
+    f.write_text(router(len(fetch), layout))
+    code = link.compile_code(f, base)
+    assert len(code) <= 0x5A00 - base and len(fetch) <= 192 and len(draw) <= 896, (
+        len(code),
+        len(fetch),
+        len(draw),
+    )
+    put(255, base, code)
     put(255, FETCH, fetch)
     put(255, DRAW, draw)
     slot = v84_spare_tiles(img)
@@ -215,7 +239,7 @@ def build(n, variant=None):
     # sprite passes. The router tail-calls the stock renderer on a miss.
     site = 0x3AFA9C
     assert img[site : site + 11] == bytes.fromhex("1e e9 21 05 7e cd a7 3e b7 28 4d")
-    img[site : site + 5] = bytes([30, 255, 33]) + link.word(BASE)
+    img[site : site + 5] = bytes([30, 255, 33]) + link.word(base)
     img[site + 10] = 24
     img[334:336] = bytes(2)
     img[334:336] = (sum(img) & 65535).to_bytes(2, "big")

@@ -201,12 +201,21 @@ fixed:
     ldh (#0x70),a
 02205$:
     pop hl
+#if defined(PATTERN_PASS)
+    ; Four more bytes hold a detail candidate for the second pass.
+    .rept 4
+        inc l
+    .endm
+#endif
     inc c
     ld a,c
     cp #20
     jp nz,02200$
     ld a,#1
     ld (#0xd1bc),a
+#if defined(PATTERN_PASS)
+    call PATTERN_PASS
+#endif
     xor a
     ret
 __endasm;
