@@ -100,7 +100,8 @@ static void project_deck(void) {
     uint8_t phase=(x&7) | ((y&3)<<3) | ((angle&2)<<4);
     const Rom *view=(const Rom *)0xde00+((angle&127)>>2);
     copy_rom(view,128u+160u*phase,(void *)0xde60u,160);
-    tile_projected_deck();
+    /* Shared Tiles consumes the 160 codes in its final writer. */
+    if (view_mode!=VIEW_SHARED) tile_projected_deck();
 }
 
 /* The normal renderer loads flats and deck extensions here. Fast Play

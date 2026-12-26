@@ -15,6 +15,7 @@ from view_modes import SHARED
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "experiments/tile-lab"))
+from native import hazard_sources, packed_lookup  # noqa: E402
 from shared import NATIVE_COLORS, SLOTS, verify_tiles  # noqa: E402
 
 
@@ -31,14 +32,25 @@ def check(rom):
     assert len(atlas) == 3880 and data[498 * 16384 : 498 * 16384 + 3880] == atlas
     patterns = np.frombuffer(atlas[:3840], "u1").reshape(240, 16)
     table = blob("shared_cells")
-    assert table in data
+    compact = blob("shared_pairs")
+    packed = compact in data
+    if packed:
+        assert len(compact) == 17 * 256 and data.index(compact) % 256 == 0
+    else:
+        assert table in data
     lookup = np.frombuffer(table, "u1").reshape(2, 12, 256)
+    assert packed_lookup(lookup).tobytes() == compact
     banks, ids = np.array(SLOTS).T
     slots = np.full((2, 256), -1)
     slots[banks >> 3, ids] = np.arange(240)
     assert len(set(SLOTS)) == 240 and (0, 5) not in SLOTS
     assert np.all(slots[(lookup[1] & 8) >> 3, lookup[0]] >= 0)
-    assert np.isin(lookup[1] & 7, NATIVE_COLORS).all()
+    keys, expected = hazard_sources(patterns)
+    np.testing.assert_array_equal(lookup.reshape(2, -1)[:, keys], expected)
+    np.testing.assert_array_equal(
+        np.flatnonzero((lookup[1].ravel() & 7) == 6), np.sort(keys)
+    )
+    assert np.isin(lookup[1] & 7, [*NATIVE_COLORS, 6]).all()
 
     gb = PyBoy(io.BytesIO(data), window="null", sound_emulated=True, cgb=True)
     gb.set_emulation_speed(0)
@@ -81,6 +93,19 @@ def check(rom):
                 if not verified:
                     verify_tiles(r, patterns)
                 a, b = frame
+                if packed:
+                    # Reconstruct the previous separate deck pass, then
+                    # apply the complete, uncompressed reference lookup.
+                    # Protect water, contour cells and the six middle rows.
+                    deck = np.zeros_like(a)
+                    outer = [0, 1, 2, 3, 10, 11, 12, 13]
+                    deck[outer] = np.array(r[0xDE60:0xDF00]).reshape(8, 20)
+                    fill = (a == 148) | ((a >= 153) & (a <= 206)) | (a >= 233)
+                    fill[4:10] = False
+                    assert set((b[fill] & 7).tolist()) <= {1, 5}
+                    assert np.all((deck[fill] & 31) < 29)
+                    a[fill] = 227 + (deck[fill] & 31)
+                    b[fill] = (b[fill] & 7) | 8 | (deck[fill] & 96)
                 pages = b & 15
                 assert (pages % 8 <= 5).all()
                 result = lookup[:, pages - 2 * (pages >= 8), a]
