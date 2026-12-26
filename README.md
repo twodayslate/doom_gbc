@@ -20,6 +20,8 @@ The [cached projection width trials](Cartridge/experiments/tile-lab/relay/column
 
 The [surface tile trials](Cartridge/experiments/tile-lab/relay/surfaces/README.md) add vertical door grooves and computer cabinets, join floor seams and protect display transfers during input sampling. The recommended experimental cartridge is `both.gbc`. Grid agreement with downsampled PC views rose from 33.51% to 35.43% at 17.79 FPS across six movement and combat routes. The report also covers the small regression against the desktop replay and the cost of streaming additional tiles.
 
+The [lower wall and stair trials](Cartridge/experiments/tile-lab/relay/edges/README.md) use map materials and finer step edges on the first-level grid. Lower-wall match rose from 15.70% to 41.64% across 123 PC comparisons. The combined build averaged 17.75 FPS over six routes and 12.74 FPS on the climb.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.

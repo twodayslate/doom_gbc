@@ -1,0 +1,17 @@
+build,route,intervals,changes,visible_fps,longest_hold_ms
+before,offset,299,123,24.57,84
+risers,offset,299,124,24.77,84
+contours,offset,299,123,24.57,84
+both,offset,299,123,24.57,84
+before,climb-offset,149,33,13.228,167
+risers,climb-offset,149,31,12.427,151
+contours,climb-offset,149,31,12.427,151
+both,climb-offset,149,31,12.427,151
+before,walkway-offset,299,60,11.985,117
+risers,walkway-offset,299,60,11.985,117
+contours,walkway-offset,299,60,11.985,117
+both,walkway-offset,299,60,11.985,117
+before,combat-offset,299,73,14.582,184
+risers,combat-offset,299,73,14.582,201
+contours,combat-offset,299,72,14.383,201
+both,combat-offset,299,72,14.383,201
