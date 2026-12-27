@@ -1,0 +1,6 @@
+route,matched,stationary_ray_cache_enabled,door_heights,active_door_draws,active_upper_calls,sha256
+walk,99,0,1,0,0,f49f296df4d7fa9feb320caab1dd7276066af90c1bac74dc7adf30087a680138
+stairs,96,0,1,0,0,f49f296df4d7fa9feb320caab1dd7276066af90c1bac74dc7adf30087a680138
+door,22,0,9,15,825,f49f296df4d7fa9feb320caab1dd7276066af90c1bac74dc7adf30087a680138
+zigzag,84,71,1,0,0,f49f296df4d7fa9feb320caab1dd7276066af90c1bac74dc7adf30087a680138
+fight,68,50,1,0,0,f49f296df4d7fa9feb320caab1dd7276066af90c1bac74dc7adf30087a680138

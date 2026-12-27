@@ -56,6 +56,8 @@ The [shoreline and tile writer tests](Cartridge/experiments/tile-lab/relay/shore
 
 The [projectile and monster tests](Cartridge/experiments/tile-lab/relay/flight/README.md) cut the average projectile update cost by 35.4%. The primary walkway rose from 30.46 to 31.06 FPS and the grid walkway from 17.92 to 18.12 FPS. Primary combat lost one frame over 300 refreshes. Continuous play held at 25.00 FPS and all 394 matched views stayed identical.
 
+The [height projection and timing trials](Cartridge/experiments/tile-lab/relay/slopes/README.md) raised the grid walkway from 18.12 to 18.52 FPS and the six-route grid mean from 23.03 to 23.19 FPS. Continuous play stayed at 25.00 FPS. All 14,820 isolated height transitions and 394 fixed views matched the previous build.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
