@@ -155,7 +155,7 @@ COLORS = {
 }
 
 
-def chart(path, tags, stats, frames, views):
+def chart(path, tags, stats, frames, views, *, heading="Hangar   /   Steps and edges"):
     """Scale only by integer multiples from unaltered 160 × 112 backgrounds."""
     width = 336 * len(tags) + 24
     height = 268 + len(NAMES) * 274 + 70
@@ -165,7 +165,7 @@ def chart(path, tags, stats, frames, views):
     def text(x, y, title, size, ink="#e7effa", anchor="la"):
         d.text((x, y), title, font=font(size), fill=ink, anchor=anchor)
 
-    text(28, 16, "Hangar   /   Steps and edges", 32)
+    text(28, 16, heading, 32)
     text(width - 28, 25, "123 grid views     •     160 × 112", 21, "#afc3d5", "ra")
     labels = {"pc": "PC   /   4 × 4", **LABELS}
     if len(tags) == 3:
