@@ -34,7 +34,7 @@ def capture(rom, route):
     return inputs
 
 
-def replay(name, rom, panels):
+def replay(name, rom, panels, *, solid_sites=None):
     # Use the existing v92 call harness. Time the entry up to the first
     # instruction after CALL, so the return cost is included on every path.
     data = bytearray(rom)
@@ -67,7 +67,10 @@ def replay(name, rom, panels):
         gb.hook_register(0, end, stamp, "exit")
         for addr, label in [(0x602F, "entry"), (0x60BF, "active"), (0x61FC, "mixed")]:
             gb.hook_register(236, addr, stamp, label)
-        if name in ("before", "scan"):
+        if solid_sites is not None:
+            for pc in solid_sites:
+                gb.hook_register(236, pc, stamp, "solid")
+        elif name in ("before", "scan"):
             gb.hook_register(236, 0x61D6, stamp, "solid")
         else:
             labels = native()[1]
