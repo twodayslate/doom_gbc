@@ -1,0 +1,5 @@
+group,posts,before,after,saved_pct
+no_change,1120,3598.7,3598.37,0.009
+one_change,1546,5321.4,5321.72,-0.006
+multiple_changes,2254,8726.6,8715.54,0.127
+multiple_rises,308,11757.39,11732.18,0.214
