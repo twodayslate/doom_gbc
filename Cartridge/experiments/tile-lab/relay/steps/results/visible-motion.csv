@@ -1,0 +1,11 @@
+build,route,intervals,changes,visible_fps,longest_hold_ms
+before,curved,299,119,23.771,84
+after,curved,299,122,24.37,67
+before,offset,299,137,27.367,67
+after,offset,299,137,27.367,67
+before,climb-offset,149,43,17.237,117
+after,climb-offset,149,43,17.237,117
+before,walkway-offset,299,83,16.58,84
+after,walkway-offset,299,84,16.78,84
+before,combat-offset,299,96,19.177,134
+after,combat-offset,299,96,19.177,134

@@ -46,6 +46,8 @@ The [height projection and ray tests](Cartridge/experiments/tile-lab/relay/proje
 
 The [wall drawing and projectile tests](Cartridge/experiments/tile-lab/relay/facets/README.md) raised the six-route mean from 21.77 to 21.97 FPS. Stairs reached 17.92 FPS, the green walkway 16.53 and combat 19.11. Two turning routes lost one flip each. All 394 fixed views matched the previous cartridge.
 
+The [movement and sector lookup tests](Cartridge/experiments/tile-lab/relay/steps/README.md) cut walking CPU time by 17.4% over 1,718 commands. The six-route mean rose from 21.97 to 22.20 FPS. Walking while turning reached 24.49 FPS and seven stair angles averaged 18.03. The primary walkway lost 0.40 FPS and more queued pages missed one refresh. All 394 matched views stayed identical.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
