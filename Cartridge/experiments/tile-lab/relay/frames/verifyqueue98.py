@@ -46,6 +46,7 @@ def check(
     view_limit=0,
     defer_redraw=False,
     poll_line=0,
+    overlap=None,
 ):
     c = camera(rom)
     pose, buttons, n = ROUTES[route]
@@ -113,7 +114,16 @@ def check(
                 assert bool(regs.F & 16) == (regs.A < view_limit)
                 expect_hold = regs.A < view_limit
             elif tag == "projected":
-                # Music begins only after any queued page has been sent.
+                # v111 may overlap the next draw, up to the HUD boundary.
+                if overlap:
+                    count["music_pending"] += int(queued is not None)
+                else:
+                    assert queued is None and not m[0xC28A]
+            elif tag == "render":
+                if queued is not None:
+                    assert m[0xC28A] == queued[0] and m[0xC289] != queued[0]
+                    count["render_pending"] += 1
+            elif tag == "hud_ready":
                 assert queued is None and not m[0xC28A]
             elif tag == "test":
                 assert expect_hold == "test" and (regs.B or regs.C)
@@ -208,6 +218,9 @@ def check(
             gb.hook_register(0, 0x00FD, hook, "polled")
         if view_limit:
             steps.update({0x7FE8: "projection", 0x761F: "projected"})
+        if overlap:
+            steps.update({0x774E: "hud_ready", 0x77CD: "hud_ready"})
+            gb.hook_register(234, 0x7B44, hook, "render")
         for pc, tag in steps.items():
             gb.hook_register(238, pc, hook, tag)
         result = measure(gb, buttons, n)
@@ -251,6 +264,14 @@ def check(
             **(
                 {"polls": count["polls"], "poll_uploads": count["poll_uploads"]}
                 if poll_line
+                else {}
+            ),
+            **(
+                {
+                    "music_pending": count["music_pending"],
+                    "render_pending": count["render_pending"],
+                }
+                if overlap is not None
                 else {}
             ),
             min_ly=min(lines),

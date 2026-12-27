@@ -49,6 +49,7 @@ def pages(events):
             ready = t
             stamp = (t - phase) % FRAME
             start_line = stamp // LINE
+            active["ready_line"] = start_line
             active["ready_blank"] = int(start_line >= 144)
             active["lead_cycles"] = max(0, 144 * LINE - stamp)
             stage = None
