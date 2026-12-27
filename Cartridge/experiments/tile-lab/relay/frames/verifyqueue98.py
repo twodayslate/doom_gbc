@@ -35,7 +35,18 @@ def snapshot(m, p):
     )
 
 
-def check(rom, route, new, deadline=DEADLINE, extra=EXTRA, *, weapon_window=0):
+def check(
+    rom,
+    route,
+    new,
+    deadline=DEADLINE,
+    extra=EXTRA,
+    *,
+    weapon_window=0,
+    view_limit=0,
+    defer_redraw=False,
+    poll_line=0,
+):
     c = camera(rom)
     pose, buttons, n = ROUTES[route]
     queued = upload = None
@@ -64,9 +75,10 @@ def check(rom, route, new, deadline=DEADLINE, extra=EXTRA, *, weapon_window=0):
                     assert (
                         queued is None
                         and not m[0xC28A]
-                        and not m[0xC1A6]
+                        and (not m[0xC1A6] or (defer_redraw and m[0xC1A6] == 2))
                         and m[0xC2FF] >= 5
                     )
+                    count["redraw_pages"] += int(m[0xC1A6] == 2)
                     queued = snapshot(m, m[0xC289])
                     assert pending_time is None
                     pending_time = gb._cycles(), m[0xFF44]
@@ -79,8 +91,30 @@ def check(rom, route, new, deadline=DEADLINE, extra=EXTRA, *, weapon_window=0):
             elif tag == "budget":
                 assert queued is not None and m[0xC28A] == queued[0]
                 assert expect_hold is None
-                expect_hold = False if not new or not (regs.B or regs.C) else "test"
+                if new and (regs.B or regs.C):
+                    expect_hold = "test"
+                elif view_limit and m[0xC1A4] == 1:
+                    expect_hold = "view"
+                else:
+                    expect_hold = False
                 count["budgets"] += 1
+            elif tag == "poll":
+                # A is the unsigned difference between sampled LY and
+                # poll_line. An in-range call must drain any pending page.
+                due = regs.A < 144 - poll_line
+                assert bool(regs.F & 16) == due
+                count["polls"] += 1
+                count["poll_uploads"] += int(due and bool(m[0xC28A]))
+            elif tag == "polled":
+                assert regs.A == m[0xC1A4]
+                assert count["poll_uploads"] == count["poll_sent"]
+            elif tag == "projection":
+                assert expect_hold == "view" and not (regs.B or regs.C)
+                assert bool(regs.F & 16) == (regs.A < view_limit)
+                expect_hold = regs.A < view_limit
+            elif tag == "projected":
+                # Music begins only after any queued page has been sent.
+                assert queued is None and not m[0xC28A]
             elif tag == "test":
                 assert expect_hold == "test" and (regs.B or regs.C)
                 assert bool(regs.F & 16) == (regs.A < extra)
@@ -88,10 +122,13 @@ def check(rom, route, new, deadline=DEADLINE, extra=EXTRA, *, weapon_window=0):
             elif tag == "ret":
                 assert isinstance(expect_hold, bool) and bool(m[0xC28A]) == expect_hold
                 if expect_hold:
-                    count["extra_ticks"] += 1
+                    count["extra_ticks" if regs.B or regs.C else "view_holds"] += 1
                 expect_hold = None
             elif tag == "present":
                 assert upload is None
+                if poll_line and count["poll_uploads"] > count["poll_sent"]:
+                    assert queued is not None
+                    count["poll_sent"] += 1
                 upload = snapshot(m, m[0xC28A] or m[0xC289])
                 if queued is not None:
                     assert m[0xC28A] == queued[0]
@@ -166,6 +203,11 @@ def check(rom, route, new, deadline=DEADLINE, extra=EXTRA, *, weapon_window=0):
             steps.update({0x7772: deadline, 0x7779: "budget", 0x7782: "test"})
         else:
             steps.update({0x777F: 88, 0x7788: 64, 0x75CF: "budget"})
+        if poll_line:
+            gb.hook_register(0, 0x00F7, hook, "poll")
+            gb.hook_register(0, 0x00FD, hook, "polled")
+        if view_limit:
+            steps.update({0x7FE8: "projection", 0x761F: "projected"})
         for pc, tag in steps.items():
             gb.hook_register(238, pc, hook, tag)
         result = measure(gb, buttons, n)
@@ -198,6 +240,19 @@ def check(rom, route, new, deadline=DEADLINE, extra=EXTRA, *, weapon_window=0):
                     "late_pages",
                 )
             },
+            **(
+                {
+                    "view_holds": count["view_holds"],
+                    "redraw_pages": count["redraw_pages"],
+                }
+                if view_limit or defer_redraw
+                else {}
+            ),
+            **(
+                {"polls": count["polls"], "poll_uploads": count["poll_uploads"]}
+                if poll_line
+                else {}
+            ),
             min_ly=min(lines),
             max_ly=max(lines),
         )
