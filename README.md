@@ -88,6 +88,8 @@ The [v124 projection and tile tests](Cartridge/experiments/tile-lab/relay/bake12
 
 The [v125 dynamic projection tests](Cartridge/experiments/tile-lab/relay/project125/README.md) saved 1.87% of projection cycles and preserved all 123 matched views on both renderers. Fallback routes rose from 15.66 to 15.76 FPS. Continuous play stayed at 21.83 FPS.
 
+The [v126 sky, ray and floor tests](Cartridge/experiments/tile-lab/relay/stream126/README.md) compare all seven combinations. The combined cartridge cut Hangar projection cost by 1.96% with identical matched images. Fallback routes averaged 15.83 FPS and continuous play held at 21.83 FPS. The longest stair pause was still 201 ms.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
