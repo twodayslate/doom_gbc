@@ -145,7 +145,7 @@ def faces():
         yield sector, *sides[0]
 
 
-def verify(rom):
+def verify(rom, *, stripe_slot=None, select=art119.select, setup=None):
     """Run bank 115 on the emulated CPU. Check both orientations, all
     distances, clipped apertures and the two quarter-height samples."""
     import io
@@ -205,6 +205,8 @@ def verify(rom):
                         m[0xFFA9:0xFFAB] = bytes([0xF0, 0xC1])
                         m[0xC1E0:0xC220] = guard
                         m[0xC002:0xC004] = bytes((frac % 256, 128 + lift // 8))
+                        if setup is not None:
+                            setup(m)
                         m[0xC000] = 1
                         gb.tick(1, False)
                         if m[0xC000]:
@@ -227,14 +229,23 @@ def verify(rom):
                             if sector == 68:
                                 pair = BROWN_SEAM if row in (2, 6) else BROWN
                             else:
-                                pair = art119.select(u, row * 8, sector == 81)
-                            if h % 32 >= 2 * step:
-                                if pair in (art119.FLANGE, art119.SEAM, art119.STRIPE):
-                                    pair = art119.STEEL
-                                elif pair == BROWN_SEAM:
-                                    pair = BROWN
-                            stripe_count += int(pair == art119.STRIPE)
-                            ref[16 + y : 18 + y] = bytes((15, slots[pair]))
+                                pair = select(u, row * 8, sector == 81)
+                            if stripe_slot is not None and pair == art119.STRIPE:
+                                slot = stripe_slot(h, step)
+                                stripe_count += int(slot != slots[art119.STEEL])
+                            else:
+                                if h % 32 >= 2 * step:
+                                    if pair in (
+                                        art119.FLANGE,
+                                        art119.SEAM,
+                                        art119.STRIPE,
+                                    ):
+                                        pair = art119.STEEL
+                                    elif pair == BROWN_SEAM:
+                                        pair = BROWN
+                                stripe_count += int(pair == art119.STRIPE)
+                                slot = slots[pair]
+                            ref[16 + y : 18 + y] = bytes((15, slot))
                             cells += 1
                             y += 2
                         actual = bytes(m[0xC1E0:0xC220])
