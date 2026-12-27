@@ -1,0 +1,57 @@
+test,target,build,surface,pixels,agreement,exact
+cached,pc4,before,boundary,134702,51.8626,6.2412
+cached,pc4,before,floor,214397,75.0673,7.3709
+cached,pc4,before,ceiling,73811,88.9623,20.5403
+cached,pc4,before,sky,587257,51.6544,16.7351
+cached,pc4,before,wall,1000697,52.8764,6.8495
+cached,pc4,before,other,32,12.5,0.0
+cached,pc4,before,lower wall,193264,28.013,2.7832
+cached,pc4,after,boundary,134702,51.8626,6.2412
+cached,pc4,after,floor,214397,75.0673,7.3709
+cached,pc4,after,ceiling,73811,88.9623,20.5403
+cached,pc4,after,sky,587257,51.6544,16.7351
+cached,pc4,after,wall,1000697,52.8764,6.8495
+cached,pc4,after,other,32,12.5,0.0
+cached,pc4,after,lower wall,193264,28.013,2.7832
+forced,pc4,before,boundary,134702,39.9452,5.5315
+forced,pc4,before,floor,214397,35.5392,4.7477
+forced,pc4,before,ceiling,73811,53.1655,6.7917
+forced,pc4,before,sky,587257,52.0985,15.5813
+forced,pc4,before,wall,1000697,42.8703,6.073
+forced,pc4,before,other,32,12.5,0.0
+forced,pc4,before,lower wall,193264,41.285,3.5061
+forced,pc4,after,boundary,134702,38.387,4.9465
+forced,pc4,after,floor,214397,47.9624,7.2669
+forced,pc4,after,ceiling,73811,68.0115,8.3023
+forced,pc4,after,sky,587257,52.1312,15.241
+forced,pc4,after,wall,1000697,45.0843,4.9128
+forced,pc4,after,other,32,12.5,0.0
+forced,pc4,after,lower wall,193264,40.9016,3.2318
+cached,pc,before,boundary,134702,48.6697,5.2627
+cached,pc,before,floor,214397,67.6861,6.5458
+cached,pc,before,ceiling,73811,84.4427,18.5894
+cached,pc,before,sky,587257,51.0087,13.9864
+cached,pc,before,wall,1000697,51.1558,5.5057
+cached,pc,before,other,32,21.875,3.125
+cached,pc,before,lower wall,193264,26.6527,2.7936
+cached,pc,after,boundary,134702,48.6697,5.2627
+cached,pc,after,floor,214397,67.6861,6.5458
+cached,pc,after,ceiling,73811,84.4427,18.5894
+cached,pc,after,sky,587257,51.0087,13.9864
+cached,pc,after,wall,1000697,51.1558,5.5057
+cached,pc,after,other,32,21.875,3.125
+cached,pc,after,lower wall,193264,26.6527,2.7936
+forced,pc,before,boundary,134702,37.8153,4.9791
+forced,pc,before,floor,214397,33.5709,4.1367
+forced,pc,before,ceiling,73811,47.2247,6.7551
+forced,pc,before,sky,587257,50.6167,13.1094
+forced,pc,before,wall,1000697,41.4459,5.6461
+forced,pc,before,other,32,18.75,0.0
+forced,pc,before,lower wall,193264,40.2651,4.0494
+forced,pc,after,boundary,134702,36.6557,3.9264
+forced,pc,after,floor,214397,43.1769,6.0248
+forced,pc,after,ceiling,73811,60.6346,8.66
+forced,pc,after,sky,587257,50.6511,12.7961
+forced,pc,after,wall,1000697,43.1187,4.0147
+forced,pc,after,other,32,18.75,0.0
+forced,pc,after,lower wall,193264,39.8978,3.7229

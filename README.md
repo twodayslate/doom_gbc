@@ -82,6 +82,8 @@ The [v121 Hangar performance tests](Cartridge/experiments/tile-lab/relay/apertur
 
 The [v122 Hangar lighting and depth update](Cartridge/experiments/tile-lab/relay/relief/README.md) fixes views on sector boundaries and refits the cached backgrounds to the cartridge palettes. Agreement with the 4 × 4 averaged PC references rose from 41.13% to 53.68% across 123 views. The 12 movement and combat routes averaged 24.14 FPS in PyBoy. Run `Cartridge/experiments/tile-lab/relay/relief/run.sh build` for this 8 MiB cartridge.
 
+The [v123 Hangar fallback](Cartridge/experiments/tile-lab/relay/finish123/README.md) reuses decoded directions, speeds up new lookups and restores the blue inset at the outdoor ledge. The six fallback-heavy routes averaged 15.43 FPS, up from 14.97. Agreement with the 4 × 4 averaged PC reference rose from 44.64% to 47.23%, with lower scores on some edges. The [route audit](Cartridge/experiments/tile-lab/relay/finish123/results/coverage.csv) distinguishes full camera hits from mapped geometry.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
