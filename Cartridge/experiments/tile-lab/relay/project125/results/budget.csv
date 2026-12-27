@@ -1,0 +1,17 @@
+build,mode,measure,runs,minimum,mean,maximum,sha256
+before,actors,fps,8,13.487,16.186,20.596,bfcc19adfa8a1d646cecbf0bfdde61a201decef606373b7b4ffc9f804b9bd53c
+before,actors,lcd_fps,8,13.273,15.92,20.247,bfcc19adfa8a1d646cecbf0bfdde61a201decef606373b7b4ffc9f804b9bd53c
+after,actors,fps,8,13.487,16.16,20.957,10dab42eaf066a2f53b1ad066c5100714c5c54b3e4e9bdc91d65a3b8f79ea44d
+after,actors,lcd_fps,8,13.273,15.898,20.596,10dab42eaf066a2f53b1ad066c5100714c5c54b3e4e9bdc91d65a3b8f79ea44d
+before,isolated,fps,8,13.936,17.903,22.398,bfcc19adfa8a1d646cecbf0bfdde61a201decef606373b7b4ffc9f804b9bd53c
+before,isolated,lcd_fps,8,13.708,17.599,22.005,bfcc19adfa8a1d646cecbf0bfdde61a201decef606373b7b4ffc9f804b9bd53c
+after,isolated,fps,8,13.708,17.926,22.805,10dab42eaf066a2f53b1ad066c5100714c5c54b3e4e9bdc91d65a3b8f79ea44d
+after,isolated,lcd_fps,8,13.487,17.621,22.398,10dab42eaf066a2f53b1ad066c5100714c5c54b3e4e9bdc91d65a3b8f79ea44d
+before,walk,fps,8,10.452,13.874,18.416,bfcc19adfa8a1d646cecbf0bfdde61a201decef606373b7b4ffc9f804b9bd53c
+after,walk,fps,8,10.452,13.998,18.416,10dab42eaf066a2f53b1ad066c5100714c5c54b3e4e9bdc91d65a3b8f79ea44d
+before,routes,fps,12,11.348,24.472,35.04,bfcc19adfa8a1d646cecbf0bfdde61a201decef606373b7b4ffc9f804b9bd53c
+before,routes,LCD_fps,12,11.149,24.372,34.841,bfcc19adfa8a1d646cecbf0bfdde61a201decef606373b7b4ffc9f804b9bd53c
+after,routes,fps,12,11.547,24.521,35.04,10dab42eaf066a2f53b1ad066c5100714c5c54b3e4e9bdc91d65a3b8f79ea44d
+after,routes,LCD_fps,12,11.149,24.422,34.841,10dab42eaf066a2f53b1ad066c5100714c5c54b3e4e9bdc91d65a3b8f79ea44d
+before,continuous,fps,1,21.826,21.826,21.826,bfcc19adfa8a1d646cecbf0bfdde61a201decef606373b7b4ffc9f804b9bd53c
+after,continuous,fps,1,21.826,21.826,21.826,10dab42eaf066a2f53b1ad066c5100714c5c54b3e4e9bdc91d65a3b8f79ea44d
