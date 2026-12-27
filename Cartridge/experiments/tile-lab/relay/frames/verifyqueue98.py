@@ -48,6 +48,9 @@ def check(
     poll_line=0,
     overlap=None,
     camera_pc=0x761F,
+    rollover=256,
+    recovery=False,
+    report_windows=False,
 ):
     c = camera(rom)
     pose, buttons, n = ROUTES[route]
@@ -67,7 +70,12 @@ def check(
             nonlocal queued, upload, expect_queue, expect_hold, ticks, pending_time
             if isinstance(tag, int):
                 assert expect_queue is None
-                expect_queue = regs.A < tag and not (1 <= m[0xC1A1] <= weapon_window)
+                guarded = 1 <= m[0xC1A1] <= weapon_window
+                safe = recovery and m[0xC198] in (1, 2) and m[0xC1A0] != 0
+                eligible = regs.A < tag or regs.A >= rollover
+                expect_queue = eligible and (not guarded or safe)
+                count["rollovers"] += int(expect_queue and regs.A >= rollover)
+                count["recoveries"] += int(expect_queue and guarded)
             elif tag in ("defer", "send"):
                 if expect_queue is not None:
                     assert expect_queue == (tag == "defer")
@@ -182,6 +190,13 @@ def check(
                         ly,
                     )
                     assert skipped >= 0
+                    count["wraps"] += skipped
+                    # A page queued after the last legal transfer start
+                    # targets the next blank. Keep the raw wrap count too.
+                    if at >= rollover:
+                        assert skipped >= 1
+                        skipped -= 1
+                        count["next_blank"] += 1
                     count["max_missed"] = max(count["max_missed"], skipped)
                     count["late_pages"] += int(skipped > 0)
                     count["deferred_flips"] += 1
@@ -238,6 +253,14 @@ def check(
             fps=result["world_fps"],
             hold_ms=result["longest_hold_ms"],
             first_ammo_ms=result["first_ammo_drop_ms"],
+            **(
+                {
+                    k: count[k]
+                    for k in ("rollovers", "recoveries", "wraps", "next_blank")
+                }
+                if report_windows
+                else {}
+            ),
             **{
                 k: count[k]
                 for k in (
