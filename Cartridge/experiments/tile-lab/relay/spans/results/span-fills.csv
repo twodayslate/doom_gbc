@@ -1,0 +1,14 @@
+region,segment,helper,count,cycles_per_draw
+ceiling,ceiling_paint,sky,3780,6360.8
+wall,wall_paint,pair,3282,4086.16
+wall,wall_paint,solid,1046,1609.93
+floor,ramp,ramp_copy,2210,1296.29
+wall,ramp,ramp_copy,1020,793.2
+ceiling,ceiling_paint,solid,1170,500.68
+wall,ceiling_paint,sky,332,495.85
+wall,floor_paint,solid,702,240.6
+wall,ceiling_paint,solid,444,213.25
+ceiling,ceiling_paint,pair,194,144.75
+floor,floor_paint,solid,278,111.25
+wall,ceiling_paint,pair,80,51.58
+floor,wet_face,solid,74,21.5
