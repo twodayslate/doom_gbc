@@ -1,0 +1,5 @@
+trial,mean_fps,primary,max_extra,extra,worst_hold,offset,curved,reverse,combat-offset,walkway-offset,climb-offset,sha256
+edges+sky+publish+extra+think,20.3405,28.90133,2,15,167,26.28,21.9,25.683,17.321,14.932,15.927,74e93115d1e0a3eb6371a9cb6fa12f32fce49ff1eb51d65b23c9d27cf81a3a09
+edges+sky+publish+records+extra+think,20.3405,28.90133,2,15,167,26.28,21.9,25.683,17.321,14.932,15.927,e41d2fca349691a60e4a95173a0788e1bf5dc15ce1d898b5fadf8551a317f7b8
+edges+sky+publish+extra,20.17467,28.636,1,29,167,26.28,21.9,25.683,16.923,14.335,15.927,af83a3c396345d815651bb36de62e33899fcd59a5987d6dcd5bcb382617782eb
+edges+sky+publish+records+extra,20.241,28.636,1,32,167,26.28,21.9,25.683,17.122,14.534,15.927,5f94736baca5052f34ca2fcfb8b977871f6d431a888a31ce7199b438f62ec744
