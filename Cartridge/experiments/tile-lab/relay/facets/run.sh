@@ -20,11 +20,13 @@ case "${1:-build}" in
     build) build_facets ;;
     simulation) "$P" "$B/costflight104.py" build/shared-v90/project/both.gbc build/shared-v90/facets/both.gbc ;;
     walls) "$P" "$B/cost104.py" ;;
+    trials) "$P" "$B/trials104.py" ;;
     paintcheck) "$P" "$B/paint104.py" ;;
     report) "$P" "$B/bench104.py" summary ;;
     all)
         build_facets
         "$P" "$B/cost104.py"
+        "$P" "$B/trials104.py"
         "$P" "$B/paint104.py"
         "$P" "$B/costflight104.py" build/shared-v90/project/both.gbc build/shared-v90/facets/both.gbc
         for task in flightcheck wallcheck writercheck crossings thinkcheck objectcheck frames queuecheck inputscheck starts records verify check live stages profile components headings compare; do
