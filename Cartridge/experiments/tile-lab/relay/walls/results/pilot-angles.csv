@@ -1,0 +1,23 @@
+tag,avg,combat-offset,walkway-offset,climb-offset,hash
+slot cache+brush+planes+deck+pub+standard,16.2593,17.2926,15.2163,16.2689,8a5345b95d5a80fdb3ea314e6a2015dc886c01bff2788fda728644e0753042e2
+slot cache+brush+planes+deck+pub+wide,16.2593,17.2926,15.2163,16.2689,39f9cbdbc49cd29d0ed7bad53b7c29857f0755b694d4acc00cf496384302a75c
+slot cache+brush+planes+deck+pub+swapped,16.2498,17.321,15.1594,16.2689,9897a44f2a7e53c9e90cc78a64d0c71c218e376b8d7109ab5832fd472a751d0d
+slot cache+brush+deck+pub+wide,16.2498,17.2641,15.1026,16.3826,4624501bc030163b23d0acbb9e7690ffabd4fdd2bc10a185d31929255b1db291
+slot cache+brush+deck+pub+swapped,16.2308,17.2641,15.0457,16.3826,d83937f0e89f51e0519b358b481d8d855a0badb324989da114d6f50f31eada75
+slot cache+brush+planes+deck+swapped,16.2118,17.2641,15.0457,16.3257,90eaa43057227598ee83cc7ff80b0ebbc3cd22154b070adde781c5cfad9cc523
+slot cache+brush+planes+deck+wide,16.2498,17.2926,15.0741,16.3826,a42b17f09584b8860c017717e180797b60720cf87f4f11575e2a159f4c5ee235
+slot publish,16.2592,17.2641,15.2447,16.2689,1c9b380bd9397d5bafc612e229933ad7ee127cf8549fc03a9c5f582917507a78
+projection upper-swapped,16.2688,17.2926,15.0741,16.4396,6abf58e55af3aa8dfe54bc55331bc6ab60c3fff3da239bae23a5bc9f08b5c5a2
+projection lower-swapped,16.2687,17.321,15.0457,16.4394,85ced8a93c74bd46395b9fb7b65542bf25ac288fb6557c5aa9eeb966eb692ca2
+projection short-swapped,16.2119,17.2357,15.131,16.2689,c0cfaf5ffdc953e99607785f14277768e4191bb48cf25ae3a835e2a8d901bce7
+projection clamp-swapped,16.2687,17.2926,15.1879,16.3257,ebb7788a199bec77ff21d2469b9e2ffaeaaabb51cc1032789568acf7398e08a2
+projection lower-wide,16.2782,17.2926,15.1026,16.4394,760598fecf0c5f3e28c5f323791f006470ac5eee6598cf65cf09a8ef0e6631b4
+candidate placement=swapped phase=revised projection=lower ramp=1 output=1 paint=v99,16.2214,17.1789,15.1026,16.3827,bd4f9a679233cf652bfdc7edbea741c7e5d601aef8f502c23829e63dfd4756f8
+candidate placement=swapped phase=revised projection=none ramp=1 output=1 paint=stripes,16.1929,17.2641,14.9889,16.3257,3e15c8601991eb69af272aeee67836198afc4336a74d2283c12145d5dca7e381
+candidate placement=swapped phase=revised projection=lower ramp=0 output=1 paint=stripes,16.2119,17.2641,14.9889,16.3827,fc5a080430baec14aefcae5987d8b2736e249f08b6ef9a4bb1fbd6b2147737ac
+candidate placement=standard phase=early projection=early full ramp=1 output=0 paint=v99,16.1929,17.1504,15.1026,16.3257,504abde52c5ffe3378366ef68547caaa2083b669845ba166e0c9c2036f3e123d
+candidate placement=swapped phase=revised projection=none ramp=0 output=1 paint=stripes,16.2308,17.2641,15.1026,16.3257,3798aaa683c0c6b8013efb017cfd1635e23039998ad82b531c77f3b2fe6587e1
+candidate placement=swapped phase=revised projection=full ramp=1 output=0 paint=v99,16.2119,17.2073,15.0457,16.3826,44bb537d6be4a586bd63644eec6196438f133a44c430e6b37458378a853ae7d4
+candidate placement=swapped phase=revised projection=upper ramp=1 output=1 paint=stripes,16.1929,17.2073,15.0457,16.3257,064bf192948fe41e361646bc9fc48666aea370a5fdecaeac181078255a531dfe
+candidate placement=swapped phase=revised projection=upper ramp=1 output=1 paint=v99,16.2593,17.2926,15.1026,16.3827,72e52383abdade41c3470c13a09c2713d595772bec27f4d1f6dba0980d19c7f0
+candidate placement=wide phase=revised projection=lower ramp=1 output=1 paint=v99,16.193,17.2073,14.9889,16.3827,cdb8677cea1b060b1d1bd66194f84f7a51dccdcb99dbc0827e384e55bce3e8a3
