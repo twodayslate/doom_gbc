@@ -29,15 +29,15 @@ def bearing(yaw, column, phase, passes):
     return (4 * yaw + offset) % 1024
 
 
-def expected(rom, x, y, u10, doors):
-    """Select at the nearest whole yaw, then project at 1/1024-turn precision."""
+def expected(rom, x, y, u10, doors, *, fine_path=False):
+    """Select at whole or fractional yaw and project at 1/1024-turn precision."""
     bank, slot, cx, cy = decode(rom, x, y)
 
     def shift(n):
         return min(16, max(-16, (((n + 128) % 256 - 128 + 4) // 8) * 8))
 
     yaw = ((u10 + 2) // 4) % 256
-    theta = yaw * math.pi / 128
+    theta = (u10 + 0.5) * math.pi / 512 if fine_path else yaw * math.pi / 128
     direction = math.atan2(
         shift(y - cy) + RADIUS * math.sin(theta),
         shift(x - cx) + RADIUS * math.cos(theta),
@@ -60,7 +60,7 @@ def expected(rom, x, y, u10, doors):
     raise AssertionError("missing ray terminator")
 
 
-def exercise(rom, width):
+def exercise(rom, width, *, phase_addr=0xD6F0, fine_path=False):
     passes = width // 20
     slots = {(p, c) for p in range(passes) for c in range(20)}
     cam = camera(rom)
@@ -76,7 +76,7 @@ def exercise(rom, width):
             return
         try:
             x, y = struct.unpack("<HH", bytes(m[0xC182:0xC186]))
-            yaw, phase, column = m[0xC197], m[0xD6F0], m[0xFFA8]
+            yaw, phase, column = m[0xC197], m[phase_addr], m[0xFFA8]
             assert (phase, column) in slots, (width, phase, column)
             u10 = bearing(yaw, column, phase, passes)
             doors = {
@@ -84,7 +84,7 @@ def exercise(rom, width):
                 for s in (4, 68, 76, 81)
                 if (m[0xC500 + s * 8] ^ 128) >= (m[0xC501 + s * 8] ^ 128)
             }
-            ref, door = expected(rom, x, y, u10, doors)
+            ref, door = expected(rom, x, y, u10, doors, fine_path=fine_path)
             actual = bytes(m[0xD700 : 0xD700 + len(ref)])
             assert actual == ref, (
                 width,

@@ -53,10 +53,12 @@ def reduce(inputs, lookup, output, stats):
     return layer[0]
 
 
-def exercise(rom, width):
+def exercise(
+    rom, width, *, phase_addr=0xD6F0, fold_bank=116, assemble=assembly, tables=reference
+):
     passes = width // 20
-    code, labels = assembly(width)
-    lookup, output = reference(rom)
+    code, labels = assemble(width)
+    lookup, output = tables(rom)
     cam = camera(rom)
     gb = cam.gb
     m = gb.memory
@@ -64,7 +66,7 @@ def exercise(rom, width):
     events = []
 
     def record(entry):
-        phase = m[0xD6F0]
+        phase = m[phase_addr]
         if entry or phase == passes - 1:
             ids = np.array(m[0xD000:0xD1C0], "i4").reshape(14, 32)[:, :20]
             attrs = np.array(m[0xD200:0xD3C0], "i4").reshape(14, 32)[:, :20]
@@ -77,9 +79,9 @@ def exercise(rom, width):
         m[expand.BANK, expand.DIRECTORY : expand.DIRECTORY + 512] = bytes(512)
         for name, entry in (("Fold", True), ("Fold.exit", False)):
             bank, pc = labels[name]
-            address = (116 - 1) * 16384 + pc
+            address = (fold_bank - 1) * 16384 + pc
             assert rom[address] == code[(bank - 1) * 16384 + pc]
-            gb.hook_register(116, pc, record, entry)
+            gb.hook_register(fold_bank, pc, record, entry)
 
         cases = [s for s in shots()[0] if s.background]
         assert len(cases) == 123
