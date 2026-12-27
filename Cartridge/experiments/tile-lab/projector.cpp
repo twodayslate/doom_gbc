@@ -7,14 +7,16 @@
 
 struct Sector {int floor, ceil, ground, roof, light;};
 struct Side {int sec, upper, lower, middle, offset;};
+struct MappedSide {int sec, upper, lower, middle, offset, yoffset;};
 struct Wall {int x,y,dx,dy,a,b;};
 struct Camera {int x,y,angle,sec,eye;};
 struct Hit {double z,u,length; int near, far; bool axial;};
 struct RGB {unsigned char r,g,b;};
 
-extern "C" void render_columns(const Sector* sectors,const Side* side,const Wall* wall,int nw,
+template<class Panel, bool aligned>
+static void project(const Sector* sectors,const Panel* side,const Wall* wall,int nw,
                        const RGB* art,const Camera* view,int count,int ss,RGB* image,
-                       double aspect, int cylindrical, int width) {
+                       double aspect, int cylindrical, int width, bool mask) {
     constexpr double Pi = 3.141592653589793;
     // The desktop baseline supersamples each physical pixel in both axes.
     // The width experiments trace one center ray per strip and keep exactly
@@ -86,7 +88,17 @@ extern "C" void render_columns(const Sector* sectors,const Side* side,const Wall
                         gain=(hit.axial?.92:1.08);
                         double rim=std::min(h-sec.floor,sec.ceil-h);
                         gain*=.76+.24*std::min(rim/10.,1.);
-                        if (b<0) {kind=panel.middle;break;}
+                        if (b<0) {
+                            kind=panel.middle;
+                            if constexpr (aligned) {
+                                // Single-sided doors have a stationary bottom. Keep
+                                // the track's vertical grain fixed as its roof lifts.
+                                if (kind==9 || kind==19 || kind==20 || kind==23)
+                                    v=sec.floor-h+panel.yoffset;
+                                if (kind==21) v+=panel.yoffset;
+                            }
+                            break;
+                        }
                         int next=side[b].sec;
                         auto far=sectors[next];
                         if (h<=far.floor) {
@@ -94,7 +106,16 @@ extern "C" void render_columns(const Sector* sectors,const Side* side,const Wall
                         }
                         if (h>=far.ceil){
                             if (sec.roof==15 && far.roof==15) {kind=15;break;}
-                            kind=panel.upper; v=far.floor==far.ceil?sec.ceil-h:h-far.ceil;break;
+                            kind=panel.upper;
+                            if constexpr (aligned) {
+                                if (kind==9 || kind==19 || kind==22) {
+                                    // Row 127 is the seal. U already accounts for
+                                    // which side of the line the viewer occupies.
+                                    v=far.ceil-h+panel.yoffset;
+                                    break;
+                                }
+                            }
+                            v=far.floor==far.ceil?sec.ceil-h:h-far.ceil;break;
                         }
                         id=next;
                         prev=dist;
@@ -107,6 +128,10 @@ extern "C" void render_columns(const Sector* sectors,const Side* side,const Wall
                     if(kind==11 || kind==12) lum=.22+lum*.54;
                     if(kind==8 && pixel.b>134) lum=.21+lum*.64;
                     unsigned char channels[3]={pixel.r,pixel.g,pixel.b};
+                    if (mask) {
+                        for(int k=0;k<3;k++)accum[3*(iy/ss)+k]+=channels[k];
+                        continue;
+                    }
                     for(int k=0;k<3;k++)
                         accum[3*(iy/ss)+k]+=std::min(248.,lum*channels[k]);
                 }
@@ -118,6 +143,18 @@ extern "C" void render_columns(const Sector* sectors,const Side* side,const Wall
             }
         }
     }
+}
+
+extern "C" void render_aligned(const Sector* sectors,const MappedSide* side,const Wall* wall,int nw,
+                       const RGB* art,const Camera* view,int count,int ss,RGB* image,
+                       double aspect, int cylindrical, int width, int mask) {
+    project<MappedSide, true>(sectors,side,wall,nw,art,view,count,ss,image,aspect,cylindrical,width,mask);
+}
+
+extern "C" void render_columns(const Sector* sectors,const Side* side,const Wall* wall,int nw,
+                       const RGB* art,const Camera* view,int count,int ss,RGB* image,
+                       double aspect, int cylindrical, int width) {
+    project<Side, false>(sectors,side,wall,nw,art,view,count,ss,image,aspect,cylindrical,width,false);
 }
 
 extern "C" void render(const Sector* sectors,const Side* side,const Wall* wall,int nw,

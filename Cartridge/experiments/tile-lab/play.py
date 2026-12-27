@@ -27,7 +27,7 @@ ATLAS = 498 * 16384
 
 
 class LiveHangar:
-    def __init__(self, rom, wad, symbols):
+    def __init__(self, rom, wad, symbols, *, aligned=False):
         entries = symbols.read_text()
 
         def location(name):
@@ -49,7 +49,7 @@ class LiveHangar:
             raise ValueError(
                 "Expected an 8 MiB build containing the shared atlas in bank 498"
             )
-        self.projector = Projector(tiles, colors, geometry(level, wad))
+        self.projector = Projector(tiles, colors, geometry(level, wad, aligned=aligned))
         self.draws = 0
         self.error = None
 
@@ -117,7 +117,7 @@ def main():
     )
     args = parser.parse_args()
     symbols = args.symbols or Path(str(args.rom) + ".debug/symbols.noi")
-    live = LiveHangar(args.rom, args.wad, symbols)
+    live = LiveHangar(args.rom, args.wad, symbols, aligned=True)
     gb = PyBoy(str(args.rom), window="SDL2", scale=4, sound_emulated=True)
     try:
         live.attach(gb)

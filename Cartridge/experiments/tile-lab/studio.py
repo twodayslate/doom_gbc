@@ -219,7 +219,7 @@ def cameras(group):
 
 
 @cache
-def geometry(m=None, wad=None):
+def geometry(m=None, wad=None, *, aligned=False):
     # Historical audits use a pinned ROM. Allow a fresh cartridge build to
     # supply its own E1M1 geometry without loading those local fixtures.
     if m is None:
@@ -228,15 +228,42 @@ def geometry(m=None, wad=None):
     sect = np.array(
         [(a, b, mat(c), mat(d), e) for a, b, c, d, e, *_ in m.sectors], dtype="i4"
     )
-    sides = np.array(
-        [
-            (sec, mat(hi), mat(lo), mat(mid), off)
-            for off, _, hi, lo, mid, sec in struct.iter_unpack(
-                "<hh8s8s8sH", level_chunks(wad, 1, 1)["SIDEDEFS"]
-            )
-        ],
-        dtype="i4",
-    )
+    tex = stock()
+    if aligned:
+        from relay.doors.art119 import panel, reveal, shutter
+
+        tex[9] = panel(narrow=True)[0]
+        tex[19] = panel()[0]
+        # Separate sliding tracks and offset metal returns from generic ribs.
+        tex = np.concatenate((tex, tex[[6]], reveal()[None], tex[[4]], shutter()[None]))
+
+    def side(off, yoff, hi, lo, mid, sec):
+        middle = mat(mid)
+        if aligned:
+            if mid.startswith(b"DOORTRAK"):
+                middle = 20
+            elif middle == 16 and yoff:
+                middle = 21
+            elif mid.startswith(b"EXITDOOR") and off >= 64:
+                # The outer half of the exit surround is stationary trim.
+                middle = 20
+            elif middle == 9:
+                # Single-sided backing on a sealed opening. Reserve the
+                # illuminated pressure panel for an actual moving ceiling.
+                middle = 23
+            return sec, mat(hi), mat(lo), middle, off, yoff
+        return sec, mat(hi), mat(lo), middle, off
+
+    records = struct.iter_unpack("<hh8s8s8sH", level_chunks(wad, 1, 1)["SIDEDEFS"])
+    sides = np.array([side(*s) for s in records], dtype="i4")
+    if aligned:
+        # A concealed door is still a sliding upper wall. Preserve its
+        # original bronze finish so the mechanism does not betray the secret.
+        for _, _, _, action, _, right, left in m.lines:
+            if action == 1 and left != 65535:
+                for index in (right, left):
+                    if sides[index, 1] == 4:
+                        sides[index, 1] = 22
     walls = np.array(
         [
             (*m.edges[:4, i], r, -1 if left == 65535 else left)
@@ -244,7 +271,7 @@ def geometry(m=None, wad=None):
         ],
         dtype="i4",
     )
-    return sect, sides, walls, stock()
+    return sect, sides, walls, tex
 
 
 def ray_width(width):
@@ -255,7 +282,17 @@ def ray_width(width):
     return int(width)
 
 
-def render(group, ss, lib, cylindrical=False, *, replay=None, world=None, width=None):
+def render(
+    group,
+    ss,
+    lib,
+    cylindrical=False,
+    *,
+    replay=None,
+    world=None,
+    width=None,
+    mask=False,
+):
     """Use ss × ss desktop sampling, or width center rays with ss vertical samples."""
     rays = ray_width(width)
     if replay is None:
@@ -270,7 +307,25 @@ def render(group, ss, lib, cylindrical=False, *, replay=None, world=None, width=
     sect = sect.copy()
     params = np.array(poses, dtype="i4")
     out = np.empty((len(poses), 112, 160, 3), dtype="u1")
-    draw = lib.render_columns if rays else lib.render
+    aligned = sides.shape[1] == 6
+    if mask:
+        if not aligned:
+            raise ValueError("Coverage requires aligned door geometry")
+        from relay.doors.art119 import panel
+
+        tex = np.zeros_like(tex)
+        tex[9] = panel(narrow=True)[1]
+        tex[19] = panel()[1]
+        tex[20:24, :, :, 0] = 255
+    if (
+        sides.shape[1] not in (5, 6)
+        or sides.dtype != np.int32
+        or not sides.flags.c_contiguous
+    ):
+        raise ValueError("Unexpected projector sidedef layout")
+    draw = (
+        lib.render_aligned if aligned else (lib.render_columns if rays else lib.render)
+    )
     draw.argtypes = [ct.c_void_p] * 3 + [
         ct.c_int,
         ct.c_void_p,
@@ -281,8 +336,8 @@ def render(group, ss, lib, cylindrical=False, *, replay=None, world=None, width=
         ct.c_double,
         ct.c_int,
     ]
-    if rays:
-        draw.argtypes = [*draw.argtypes, ct.c_int]
+    extra = (rays, int(mask)) if aligned else ((rays,) if rays else ())
+    draw.argtypes = [*draw.argtypes, *([ct.c_int] * len(extra))]
     draw.restype = None
 
     def batch(i, j):
@@ -298,7 +353,7 @@ def render(group, ss, lib, cylindrical=False, *, replay=None, world=None, width=
             out[i:].ctypes.data,
             118.0 if cylindrical else 160 * 112 / 168,
             int(cylindrical),
-            *((rays,) if rays else ()),
+            *extra,
         )
 
     if replay is not None:
