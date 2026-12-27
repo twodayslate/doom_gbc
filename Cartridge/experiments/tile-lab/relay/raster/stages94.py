@@ -52,7 +52,7 @@ REGIONS = {
 }
 
 
-def capture(rom, cases):
+def capture(rom, cases, *, extra_probes=()):
     # Re-run without the internal hooks, checking the raster duration of
     # every single redraw instead of making a host-side timing estimate.
     reference, _ = profile93.capture(rom, cases, False)
@@ -66,7 +66,7 @@ def capture(rom, cases):
         events.append((tag, gb._cycles()))
 
     try:
-        for tag, where in PROBES.items():
+        for tag, where in (*PROBES.items(), *extra_probes):
             gb.hook_register(*where, stamp, tag)
         for s in cases:
             events.clear()
