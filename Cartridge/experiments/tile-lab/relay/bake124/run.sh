@@ -14,6 +14,6 @@ case "${1:-build}" in
    "$P" "$B/build124.py" "$@" ;;
  check) shift; "$P" "$B/check124.py" "$@" ;;
  all)
-   for t in build check before after report variants; do "$B/run.sh" "$t"; done ;;
+   for t in build check before after report door-trials variants; do "$B/run.sh" "$t"; done ;;
  *) "$P" "$B/bench124.py" "$@" ;;
 esac

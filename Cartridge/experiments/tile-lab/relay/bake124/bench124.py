@@ -296,6 +296,25 @@ def variants(paths):
         )
 
 
+def door_trials():
+    """Isolate the extra clipping and installation changes at moving doors."""
+    trials = {
+        name: OUT / (name + ".gbc")
+        for name in ("angles-bands-compose", "angles-bands-compose-clip")
+    }
+    records = []
+    with patch.dict(bench121.ROMS, trials):
+        for tag in ("before", *trials, "after"):
+            if tag in trials:
+                bench121.doors(tag)
+            rom = bench121.ROMS[tag]
+            pin = digest(rom)
+            rows = read(OUT / tag, "approaches")
+            assert len(rows) == 16 and all(r["sha256"] == pin for r in rows)
+            records.extend(dict(row, build=rom.stem) for row in rows)
+    save(OUT / "variant-approaches.csv", records)
+
+
 def run(task, paths):
     assert __debug__ and digest(ROMS["before"]) == PIN
     OUT.mkdir(exist_ok=True, parents=True)
@@ -304,6 +323,8 @@ def run(task, paths):
         patch.multiple(bench122, OUT=OUT, ROMS=ROMS),
         patch.multiple(bench123, OUT=OUT, ROMS=ROMS, sheet=sheet),
     ):
+        if task == "door-trials":
+            return door_trials()
         if task == "variants":
             return variants(paths or [OUT / (label + ".gbc") for label in TRIALS])
         if task in ("all", "before", "force-before") and (
@@ -336,6 +357,7 @@ if __name__ == "__main__":
             "report",
             "budget",
             "variants",
+            "door-trials",
         ),
     )
     parser.add_argument("paths", nargs="*", type=Path)

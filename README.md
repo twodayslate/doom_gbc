@@ -84,6 +84,8 @@ The [v122 Hangar lighting and depth update](Cartridge/experiments/tile-lab/relay
 
 The [v123 Hangar fallback](Cartridge/experiments/tile-lab/relay/finish123/README.md) reuses decoded directions, speeds up new lookups and restores the blue inset at the outdoor ledge. The six fallback-heavy routes averaged 15.43 FPS, up from 14.97. Agreement with the 4 × 4 averaged PC reference rose from 44.64% to 47.23%, with lower scores on some edges. The [route audit](Cartridge/experiments/tile-lab/relay/finish123/results/coverage.csv) distinguishes full camera hits from mapped geometry.
 
+The [v124 projection and tile tests](Cartridge/experiments/tile-lab/relay/bake124/README.md) move angle, height, material and door setup work into ROM. Fallback routes averaged 15.66 FPS, up from 15.43. Continuous play reached 21.83 FPS. Both paths preserved every pixel at 123 matched cameras. The fallback still scores 47.23% close and 7.86% exact against the averaged PC reference.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
