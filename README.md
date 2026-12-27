@@ -74,6 +74,8 @@ The [v117 projection width tests](Cartridge/experiments/tile-lab/relay/widths/RE
 
 The [v118 direction and tile edge trials](Cartridge/experiments/tile-lab/relay/density/README.md) double the stored directions per camera to 128 within 8 MiB. Exact agreement with direct traces through the GBC map increased from 70.77% to 77.51%. At 40 projected rays, the combined build improved downsampled PC pixel agreement from 43.72% to 43.89% at 15.00 FPS. The edge-only build reached 43.82% at 15.66 FPS.
 
+The [v119 Hangar door update](Cartridge/experiments/tile-lab/relay/doors/README.md) anchors the warning stripe and recessed panels to the moving lower edge in both Shared Tiles renderers. The closed-door view improved from 36.14% to 54.97% color agreement in the primary cache and from 44.19% to 58.01% in Relay. Continuous play reached 21.24 FPS. The report covers the slower 7.71 FPS opening, all four door mechanisms and checks on both sides.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
