@@ -75,7 +75,7 @@ def inspect(rom, route):
     return groups, frames, flags
 
 
-def main():
+def main(*, prior_overlap=False):
     before = BEFORE.read_bytes()
     after = (OUT / "both.gbc").read_bytes()
     check_layout(after)
@@ -102,7 +102,7 @@ def main():
             if build == "before":
                 for key, plane, _ in frames:
                     baseline[key].add(plane)
-                assert not marks
+                assert bool(marks) == prior_overlap
                 continue
             pairs = [
                 (plane in baseline[key], site)

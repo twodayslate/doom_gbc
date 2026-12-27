@@ -47,6 +47,7 @@ def check(
     defer_redraw=False,
     poll_line=0,
     overlap=None,
+    camera_pc=0x761F,
 ):
     c = camera(rom)
     pose, buttons, n = ROUTES[route]
@@ -217,7 +218,7 @@ def check(
             gb.hook_register(0, 0x00F7, hook, "poll")
             gb.hook_register(0, 0x00FD, hook, "polled")
         if view_limit:
-            steps.update({0x7FE8: "projection", 0x761F: "projected"})
+            steps.update({0x7FE8: "projection", camera_pc: "projected"})
         if overlap:
             steps.update({0x774E: "hud_ready", 0x77CD: "hud_ready"})
             gb.hook_register(234, 0x7B44, hook, "render")
