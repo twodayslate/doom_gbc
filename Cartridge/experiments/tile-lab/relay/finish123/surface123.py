@@ -3,6 +3,9 @@
 import numpy as np
 
 import load91
+import primary119
+from compile_relay import PAGE
+from test_episode_consistency import Mission, Wad
 from finish116 import ATLAS, BASE, LIGHT, SLOTS_ALL, colors
 from native import pixels
 from tint122 import LIGHTS as OLD
@@ -77,7 +80,30 @@ def steel(table, columns):
                 table[row, 1, strip] = (a & ~7) | 2
 
 
+FLOOR = 114 * PAGE + 0x5980
+
+
+def floors(data):
+    """Use the same flat classification as the primary camera compiler.
+
+    The renderer already owns a blue floor style. Carry the extra flat
+    name across the conversion to a sector index at link time.
+    """
+    mission = Mission(primary119.BASE.read_bytes(), Wad(primary119.WAD), 1)
+    assert len(mission.sectors) == 85
+    for i, sector in enumerate(mission.sectors):
+        name = sector[2].rstrip(b"\0")
+        if name == b"FLOOR1_1":
+            assert data[FLOOR + i] == 0
+            data[FLOOR + i] = 0x8C
+        elif name == b"FLAT14":
+            assert data[FLOOR + i] == 0x8C
+        elif name == b"NUKAGE3":
+            assert data[FLOOR + i] == 0x8A
+
+
 def apply(data):
+    floors(data)
     assert data[LIGHT : LIGHT + 24] == colors(OLD)
     data[LIGHT : LIGHT + 24] = colors(LIGHTS)
     table = np.frombuffer(data, "u1", 7168, BASE + 0x6400).reshape(14, 2, 256)
@@ -103,6 +129,12 @@ def verify(rom):
     # Only one level of the light table, the olive ceiling and these two
     # strip families may change. Reject stray tile or palette references.
     diff = np.frombuffer(old, "u1") != np.frombuffer(revised, "u1")
+    # Preserve all other sector indices and keep the four hazard flats.
+    assert rom[FLOOR : FLOOR + 85] == revised[FLOOR : FLOOR + 85]
+    assert diff[FLOOR : FLOOR + 85].sum() == 1
+    assert rom[FLOOR : FLOOR + 85].count(0x8C) == 6
+    assert rom[FLOOR : FLOOR + 85].count(0x8A) == 4
+    diff[FLOOR : FLOOR + 85] = False
     diff[LIGHT + 8 : LIGHT + 16] = False
     for phase in range(4):
         j = BASE + 0x4C00 + phase * 256 + 60 * 2
@@ -123,6 +155,8 @@ def verify(rom):
         == old[load91.OFFSET : load91.OFFSET + load91.SIZE]
     )
     return dict(
+        blue_floors=6,
+        hazard_floors=4,
         strips=cells.any(0).sum(),
         steel=cells[:, :28].sum(),
         metal=cells[:, 129:197].sum(),

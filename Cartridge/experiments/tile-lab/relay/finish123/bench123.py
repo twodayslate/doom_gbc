@@ -240,6 +240,13 @@ def report():
                 frames,
                 "highlights.png",
             )
+            sheet(
+                "Fallback    /    Floors and lighting",
+                ["portals-014", "toxic-walkway", "stairs-top", "portals-027"],
+                targets["pc4"],
+                frames,
+                "floors.png",
+            )
             gameplay(cases, pc)
 
     with patch.multiple(base, OUT=OUT, ROMS=ROMS, comparison=sheets):
