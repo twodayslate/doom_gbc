@@ -310,7 +310,8 @@ class Camera:
         gb.save_state(self.menu)
         self.number = number
 
-    def view(self, x, y, yaw, flat, opened=(), hidden=(), lowered=(), geometry=False):
+    def view(self, x, y, yaw, flat, opened=(), hidden=(), lowered=(), geometry=False,
+             *, replay_spawn=None):
         gb = self.gb
         self.menu.seek(0)
         gb.load_state(self.menu)
@@ -358,7 +359,10 @@ class Camera:
         for bank, addr_s, original in overrides:
             gb.memory[bank, addr_s : addr_s + len(original)] = original
         gb.tick(2, True)
-        assert position(gb) == (x, y) and gb.memory[0xC196] == self.number - 1, (self.number,(x,y),position(gb),gb.memory[0xC196])
+        # A command replay can begin during the last LCD refreshes of setup.
+        # In that case sample the actual spawn before the first pop_command.
+        spawn = position(gb) if replay_spawn is None else replay_spawn()
+        assert spawn == (x, y) and gb.memory[0xC196] == self.number - 1, (self.number,(x,y),spawn,gb.memory[0xC196])
         return gb
 
 

@@ -13,13 +13,17 @@ def stream(rom, route, delta, feed=None):
     gb = c.gb
     m = gb.memory
     trace = []
+    spawn = None
 
     # $7595 precedes pop_command, $75BF follows game_tick.
     def enter(_):
+        nonlocal spawn
         if m[0xC1A4] != 1:
             return
         i = m[0xCD12] + m[0xCD13] * 256
         if feed is not None and i < len(feed):
+            if i == 0:
+                spawn = (m[0xC182] + 256 * m[0xC183], m[0xC184] + 256 * m[0xC185])
             m[5, 0xDE00 + (i & 511)] = feed[i]
 
     def leave(_):
@@ -44,7 +48,11 @@ def stream(rom, route, delta, feed=None):
     try:
         gb.hook_register(238, 0x7595, enter, None)
         gb.hook_register(238, 0x75BF, leave, None)
-        c.view(x, y, (yaw + delta) & 255, VIEW_SHARED)
+        # The forced run is indexed by simulation command. Replaying a
+        # direction before the weapon has risen can change XY during setup.
+        # Still check every resulting position in check(), including tic 0.
+        setup = {} if feed is None else {"replay_spawn": lambda: spawn}
+        c.view(x, y, (yaw + delta) & 255, VIEW_SHARED, **setup)
         ready = len(trace)
         result = measure(gb, buttons, n)
         if feed is not None:
