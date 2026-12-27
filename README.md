@@ -78,6 +78,8 @@ The [v119 Hangar door update](Cartridge/experiments/tile-lab/relay/doors/README.
 
 The [v120 Hangar door tests](Cartridge/experiments/tile-lab/relay/shutters/README.md) found no remaining gaps in the warning stripe across 42 angled views. Large steps fell from 41 to 6 on matched columns. The first visible movement after B arrived eight refreshes sooner. Opening improved from 7.71 to 9.19 FPS, with continuous play at 21.24 FPS. The report includes both sides of each door and the remaining slow cases.
 
+The [v121 Hangar performance tests](Cartridge/experiments/tile-lab/relay/apertures/README.md) cleared 10 FPS on all eight approaches with actors enabled. The slowest opening rose from 4.90 to 12.86 FPS and the slowest walk-through from 4.48 to 10.45 FPS. Close moving doors and travel through the grille corridor can temporarily use one centered ray per tile. All 246 stationary frames matched v120.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
