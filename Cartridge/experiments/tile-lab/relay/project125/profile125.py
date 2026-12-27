@@ -10,7 +10,7 @@ from columns102 import save
 from measure90 import VIEW_SHARED, camera, shots
 
 
-def sample(rom, after):
+def sample(rom, after, *, ray_pc=None):
     c = camera(rom)
     gb = c.gb
     m = gb.memory
@@ -39,10 +39,12 @@ def sample(rom, after):
         if stage == "terminal":
             terminal[m[0xFFAF]] += 1
 
+    if ray_pc is None:
+        ray_pc = 0x40CD if after else 0x40D1
     stages = {
         0x4098: "setup",
         0x40AC: "column",
-        0x40CD if after else 0x40D1: "ray",
+        ray_pc: "ray",
         0x418D: "init",
         0x419F: "crossing",
         0x41DD if after else 0x41EC: "ceiling",

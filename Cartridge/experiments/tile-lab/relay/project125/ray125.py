@@ -31,12 +31,14 @@ def apply(data):
         put(dst, seq)
 
 
-def _sample(rom):
+def _sample(rom, *, ray_pc=None):
     # Count from the jump into WRAM, before the new selector operands.
     # Starting at bank 20:$4200 would omit the work moved to the prefix.
     import expand
     from measure90 import VIEW_SHARED, camera, shots
 
+    if ray_pc is None:
+        ray_pc = 0x40CD if rom[114 * PAGE + 0x40CD] == 0xC3 else 0x40D1
     c = camera(rom)
     gb = c.gb
     m = gb.memory
@@ -58,7 +60,7 @@ def _sample(rom):
         m[expand.BANK, expand.DIRECTORY : expand.DIRECTORY + 512] = bytes(512)
         for i, (bank, pc) in enumerate(
             [
-                (115, 0x40CD if rom[114 * PAGE + 0x40CD] == 0xC3 else 0x40D1),
+                (115, ray_pc),
                 (115, 0x418D),
                 (20, 0x4407),
                 (115, 0x4098),
