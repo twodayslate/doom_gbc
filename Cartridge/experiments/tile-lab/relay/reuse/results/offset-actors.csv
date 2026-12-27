@@ -1,0 +1,15 @@
+build,view,x,y,yaw,wide,grid,live
+before,entrance,1860,1616,64,0,2,0
+before,stairs-bottom,1205,1236,128,0,2,0
+before,stairs-top,924,1232,128,0,2,0
+before,toxic-walkway,3828,1278,28,0,2,0
+before,door-closed,2264,496,0,0,2,0
+before,door-open,2264,496,0,0,2,0
+before,computer,2935,518,220,0,2,0
+after,entrance,1860,1616,64,0,2,0
+after,stairs-bottom,1205,1236,128,0,2,0
+after,stairs-top,924,1232,128,0,2,0
+after,toxic-walkway,3828,1278,28,0,2,0
+after,door-closed,2264,496,0,0,2,0
+after,door-open,2264,496,0,0,2,0
+after,computer,2935,518,220,0,2,0

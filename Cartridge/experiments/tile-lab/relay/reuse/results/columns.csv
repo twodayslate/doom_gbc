@@ -1,0 +1,7 @@
+route,draws,columns,cells,matched_cells,matched_columns,neighbor_pairs,equal_neighbors,revisit,equal_previous,previous_survived,tag_matches
+offset,136,2720,38080,12494,83,2584,87,2680,75,2680,279
+curved,115,2300,32200,12019,191,2185,304,2260,191,2260,422
+reverse,132,2640,36960,11526,196,2508,277,2600,196,2600,428
+combat-offset,91,1820,25480,7384,106,1729,232,1780,105,1780,385
+walkway-offset,78,1560,21840,5702,8,1482,77,1520,1,1520,0
+climb-offset,42,840,11760,5026,39,798,33,800,14,800,93

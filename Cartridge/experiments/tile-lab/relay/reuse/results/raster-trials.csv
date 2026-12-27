@@ -1,0 +1,43 @@
+trial,method,route,mean_grid_t_cycles,world_fps,sha256,validation,raw_draws_matched
+0,v101,offset,85956.68,27.076,87d146378d2fc295c50db1d9264e73d1198bc82066542de9e56d4607994804c2,baseline,
+0,v101,curved,115169.3,22.896,87d146378d2fc295c50db1d9264e73d1198bc82066542de9e56d4607994804c2,baseline,
+0,v101,reverse,88272.24,26.479,87d146378d2fc295c50db1d9264e73d1198bc82066542de9e56d4607994804c2,baseline,
+0,v101,combat-offset,129311.07,18.117,87d146378d2fc295c50db1d9264e73d1198bc82066542de9e56d4607994804c2,baseline,
+0,v101,walkway-offset,158682.23,15.529,87d146378d2fc295c50db1d9264e73d1198bc82066542de9e56d4607994804c2,baseline,
+0,v101,climb-offset,177406.05,16.724,87d146378d2fc295c50db1d9264e73d1198bc82066542de9e56d4607994804c2,baseline,
+0,v101,mean,125799.6,21.1368,87d146378d2fc295c50db1d9264e73d1198bc82066542de9e56d4607994804c2,baseline,
+1,rise and drop clipping,offset,85524.5,27.076,8c7e86ddb83d2985f34c6a0b332572af78e812238b2e5f2b69f82860405aa042,"short check passed, did not improve route mean",60
+1,rise and drop clipping,curved,114818,22.896,8c7e86ddb83d2985f34c6a0b332572af78e812238b2e5f2b69f82860405aa042,"short check passed, did not improve route mean",60
+1,rise and drop clipping,reverse,88131.82,26.479,8c7e86ddb83d2985f34c6a0b332572af78e812238b2e5f2b69f82860405aa042,"short check passed, did not improve route mean",60
+1,rise and drop clipping,combat-offset,128989.64,18.117,8c7e86ddb83d2985f34c6a0b332572af78e812238b2e5f2b69f82860405aa042,"short check passed, did not improve route mean",60
+1,rise and drop clipping,walkway-offset,157803.95,15.529,8c7e86ddb83d2985f34c6a0b332572af78e812238b2e5f2b69f82860405aa042,"short check passed, did not improve route mean",60
+1,rise and drop clipping,climb-offset,177427.4,16.326,8c7e86ddb83d2985f34c6a0b332572af78e812238b2e5f2b69f82860405aa042,"short check passed, did not improve route mean",60
+1,rise and drop clipping,mean,125449.22,21.0705,8c7e86ddb83d2985f34c6a0b332572af78e812238b2e5f2b69f82860405aa042,"short check passed, did not improve route mean",60
+2,drop and unrolled solid fill,offset,85388.27,27.076,f4c50fbe9aefc47bbcc6c51d1d6d2731d0c36e84feb2c44b34c4a83b42171395,"short check passed, did not improve route mean",60
+2,drop and unrolled solid fill,curved,114989.79,22.896,f4c50fbe9aefc47bbcc6c51d1d6d2731d0c36e84feb2c44b34c4a83b42171395,"short check passed, did not improve route mean",60
+2,drop and unrolled solid fill,reverse,87991.18,26.479,f4c50fbe9aefc47bbcc6c51d1d6d2731d0c36e84feb2c44b34c4a83b42171395,"short check passed, did not improve route mean",60
+2,drop and unrolled solid fill,combat-offset,130715.96,17.918,f4c50fbe9aefc47bbcc6c51d1d6d2731d0c36e84feb2c44b34c4a83b42171395,"short check passed, did not improve route mean",60
+2,drop and unrolled solid fill,walkway-offset,158603.69,15.529,f4c50fbe9aefc47bbcc6c51d1d6d2731d0c36e84feb2c44b34c4a83b42171395,"short check passed, did not improve route mean",60
+2,drop and unrolled solid fill,climb-offset,177685.9,16.326,f4c50fbe9aefc47bbcc6c51d1d6d2731d0c36e84feb2c44b34c4a83b42171395,"short check passed, did not improve route mean",60
+2,drop and unrolled solid fill,mean,125895.8,21.0373,f4c50fbe9aefc47bbcc6c51d1d6d2731d0c36e84feb2c44b34c4a83b42171395,"short check passed, did not improve route mean",60
+3,drop and merged upper clip,offset,77815.63,28.271,2a951fa14e10e51bfccc81d4e8462cf3dffe5a60b5bb347368e12686247f9623,"rejected, raw band mismatch",0
+3,drop and merged upper clip,curved,101001.11,24.488,2a951fa14e10e51bfccc81d4e8462cf3dffe5a60b5bb347368e12686247f9623,"rejected, raw band mismatch",0
+3,drop and merged upper clip,reverse,83301.79,26.877,2a951fa14e10e51bfccc81d4e8462cf3dffe5a60b5bb347368e12686247f9623,"rejected, raw band mismatch",0
+3,drop and merged upper clip,combat-offset,112115.55,19.71,2a951fa14e10e51bfccc81d4e8462cf3dffe5a60b5bb347368e12686247f9623,"rejected, raw band mismatch",0
+3,drop and merged upper clip,walkway-offset,147726.21,15.728,2a951fa14e10e51bfccc81d4e8462cf3dffe5a60b5bb347368e12686247f9623,"rejected, raw band mismatch",0
+3,drop and merged upper clip,climb-offset,170245.52,17.122,2a951fa14e10e51bfccc81d4e8462cf3dffe5a60b5bb347368e12686247f9623,"rejected, raw band mismatch",0
+3,drop and merged upper clip,mean,115367.63,22.0327,2a951fa14e10e51bfccc81d4e8462cf3dffe5a60b5bb347368e12686247f9623,"rejected, raw band mismatch",0
+4,drop and split projection clamps,offset,85220.33,26.877,c56b4e860ed8a8bc1fa3c55c3d23678916aefa9b6c9f8741e3f49eca58e99f6d,"short check passed, did not improve route mean",60
+4,drop and split projection clamps,curved,114992.39,22.896,c56b4e860ed8a8bc1fa3c55c3d23678916aefa9b6c9f8741e3f49eca58e99f6d,"short check passed, did not improve route mean",60
+4,drop and split projection clamps,reverse,88141.18,26.479,c56b4e860ed8a8bc1fa3c55c3d23678916aefa9b6c9f8741e3f49eca58e99f6d,"short check passed, did not improve route mean",60
+4,drop and split projection clamps,combat-offset,130307.6,18.117,c56b4e860ed8a8bc1fa3c55c3d23678916aefa9b6c9f8741e3f49eca58e99f6d,"short check passed, did not improve route mean",60
+4,drop and split projection clamps,walkway-offset,158143.58,15.529,c56b4e860ed8a8bc1fa3c55c3d23678916aefa9b6c9f8741e3f49eca58e99f6d,"short check passed, did not improve route mean",60
+4,drop and split projection clamps,climb-offset,178455.1,16.326,c56b4e860ed8a8bc1fa3c55c3d23678916aefa9b6c9f8741e3f49eca58e99f6d,"short check passed, did not improve route mean",60
+4,drop and split projection clamps,mean,125876.7,21.0373,c56b4e860ed8a8bc1fa3c55c3d23678916aefa9b6c9f8741e3f49eca58e99f6d,"short check passed, did not improve route mean",60
+5,drop and paired ceiling projection,offset,85224.78,26.877,a3554c8716e7c482e19d1019e1e45df23cabb3489b1b1e23ef14286044826719,"short check passed, did not improve route mean",60
+5,drop and paired ceiling projection,curved,114706.21,22.896,a3554c8716e7c482e19d1019e1e45df23cabb3489b1b1e23ef14286044826719,"short check passed, did not improve route mean",60
+5,drop and paired ceiling projection,reverse,88051.09,26.479,a3554c8716e7c482e19d1019e1e45df23cabb3489b1b1e23ef14286044826719,"short check passed, did not improve route mean",60
+5,drop and paired ceiling projection,combat-offset,129104.98,18.117,a3554c8716e7c482e19d1019e1e45df23cabb3489b1b1e23ef14286044826719,"short check passed, did not improve route mean",60
+5,drop and paired ceiling projection,walkway-offset,157656.26,15.529,a3554c8716e7c482e19d1019e1e45df23cabb3489b1b1e23ef14286044826719,"short check passed, did not improve route mean",60
+5,drop and paired ceiling projection,climb-offset,177708.6,16.326,a3554c8716e7c482e19d1019e1e45df23cabb3489b1b1e23ef14286044826719,"short check passed, did not improve route mean",60
+5,drop and paired ceiling projection,mean,125408.65,21.0373,a3554c8716e7c482e19d1019e1e45df23cabb3489b1b1e23ef14286044826719,"short check passed, did not improve route mean",60
