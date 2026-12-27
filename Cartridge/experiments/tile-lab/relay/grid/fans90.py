@@ -70,14 +70,23 @@ def cameras(m, fine=0):
         yield x, y, s, cells
 
 
-def paths(g, X, Y):
+def paths(g, X, Y, directions=64):
+    # The tiny positive bias breaks ties at grid corners. Keep it fixed in
+    # radians so each even 128-way ray follows its original 64-way path.
+    angles = (
+        (i + 0.00005 * directions / 64) * math.tau / directions
+        for i in range(directions)
+    )
+    return trace_angles(g, X, Y, angles)
+
+
+def trace_angles(g, X, Y, angles):
     # A plane is an absolute grid coordinate, wrapped at 128 cells. Bit 0
     # of byte 0 stores the axis. 126 is the far limit, 127 a solid face.
     # Wrapped distances are unambiguous inside the 59-cell trace radius.
     z = g[Y // 16][X // 16]
     rays = []
-    for i in range(64):
-        rad = (i + 0.00005) * math.tau / 64
+    for rad in angles:
         dx = math.cos(rad)
         dy = math.sin(rad)
         x = X // 16

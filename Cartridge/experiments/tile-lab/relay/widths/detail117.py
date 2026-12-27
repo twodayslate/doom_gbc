@@ -9,8 +9,9 @@ from columns102 import save
 from measure90 import VIEW_SHARED, camera, shots
 
 
-def measure(tag, width, cases):
-    path = BEFORE if width == 20 else OUT / f"{tag}.gbc"
+def measure(tag, width, cases, *, path=None, dense=False, read_path=stream):
+    if path is None:
+        path = BEFORE if width == 20 else OUT / f"{tag}.gbc"
     rom = path.read_bytes()
     c = camera(rom)
     g = c.gb
@@ -32,10 +33,16 @@ def measure(tag, width, cases):
                 assert 0 <= frac <= 3
                 key = rom[19 * PAGE + 0x6E00 + 256 * frac + key]
                 angle += (frac + 2) % 4 - 2
-            assert key < 128 and key % 2 == 0
+                if dense:
+                    key = (key + yaw) % 256
+            assert key < (256 if dense else 128) and key % 2 == 0
             size = m[0xFF9C] + 4
             data = bytes(m[0xD700 : 0xD700 + size])
-            assert 4 <= size <= 100 and size % 4 == 0 and data[-1] >= 253
+            assert (
+                4 <= size <= (128 if dense else 100)
+                and size % 4 == 0
+                and data[-1] >= 253
+            )
             samples.append((angle % 1024, key // 2, data))
         except Exception as exc:
             errors.append(exc)
@@ -58,7 +65,7 @@ def measure(tag, width, cases):
             )
             angles, bearings, rays = zip(*samples[:width])
             assert len(set(angles)) == width
-            paths = {stream(rom, bank, slot, i) for i in bearings}
+            paths = {read_path(rom, bank, slot, i) for i in bearings}
             # Removing the texture coordinate retains depths, surface axes and
             # sector transitions, including door stops, before vertical clipping.
             geometry = {(ray[::4], ray[1::4], ray[3::4]) for ray in rays}

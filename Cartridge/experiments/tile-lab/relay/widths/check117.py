@@ -34,22 +34,30 @@ def reference(rom):
     return valid, output
 
 
-def split_check(rom):
+def split_check(rom, lookup=None, corners=()):
     """Rebuild both packed planes from the two unmerged ray batches."""
     import expand
     import split117
     from measure90 import VIEW_SHARED, camera, shots
 
-    lookup = split117.tables(BEFORE.read_bytes())
+    if lookup is None:
+        lookup = split117.tables(BEFORE.read_bytes())
     rises = np.frombuffer(lookup[110, 0x5A00], "u1")
     base = np.frombuffer(lookup[110, 0x5B00], "u1") - 0x5C
-    edges = np.frombuffer(lookup[110, 0x5C00], "u1").reshape(25, 256)
+    edges = np.frombuffer(lookup[110, 0x5C00], "u1").reshape(-1, 256)
     cases = [s for s in shots()[0] if s.background]
     assert len(cases) == 123
     c = camera(rom)
     g = c.gb
     m = g.memory
     events = []
+
+    usage = []
+
+    def writer(_):
+        planes = np.array(m[0xD000:0xD400], "u1").reshape(2, 16, 32)[:, :14, :20]
+        count = np.count_nonzero(np.isin(planes[0], corners) & ((planes[1] & 8) != 0))
+        usage.append(int(count))
 
     def record(entry):
         planes = np.array(m[0xD000:0xD400], "u1").reshape(2, 16, 32)[:, :14, :20]
@@ -67,6 +75,8 @@ def split_check(rom):
     changes = draws = 0
     try:
         m[expand.BANK, expand.DIRECTORY : expand.DIRECTORY + 512] = bytes(512)
+        if corners:
+            g.hook_register(236, 0x7410, writer, None)
         for label, enter in [("Combine", True), ("Combine.exit", False)]:
             g.hook_register(110, sym[label][1], record, enter)
         for s in cases:
@@ -99,7 +109,12 @@ def split_check(rom):
     finally:
         g.stop(save=False)
     assert 0 < changes < 280 * draws
+    extra = {}
+    if corners:
+        assert len(usage) == draws and sum(usage) > 0
+        extra = dict(corner_cells=sum(usage), corner_draws=sum(n > 0 for n in usage))
     return dict(
+        **extra,
         poses=len(cases),
         draws=draws,
         cells=280 * draws,

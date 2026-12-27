@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw
 from report90 import fmt
 from score import pair, scores
 
+TITLE = "Hangar   /   Projection width"
 LABELS = {
     "before": "Before  ·  20 columns",
     "w40": "40 columns",
@@ -152,7 +153,7 @@ def chart(stats, target):
     def text(x, y, label, size, ink="#e7effa", anchor="la"):
         draw.text((x, y), label, fill=ink, font=font(size), anchor=anchor)
 
-    text(24, 16, "Hangar   /   Projection width", 32)
+    text(24, 16, TITLE, 32)
     text(
         page.width - 24,
         23,

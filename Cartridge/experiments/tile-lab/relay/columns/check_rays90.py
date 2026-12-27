@@ -29,7 +29,7 @@ def bearing(yaw, column, phase, passes):
     return (4 * yaw + offset) % 1024
 
 
-def expected(rom, x, y, u10, doors, *, fine_path=False):
+def expected(rom, x, y, u10, doors, *, fine_path=False, bearings=64, read_path=stream):
     """Select at whole or fractional yaw and project at 1/1024-turn precision."""
     bank, slot, cx, cy = decode(rom, x, y)
 
@@ -42,7 +42,9 @@ def expected(rom, x, y, u10, doors, *, fine_path=False):
         shift(y - cy) + RADIUS * math.sin(theta),
         shift(x - cx) + RADIUS * math.cos(theta),
     )
-    path = stream(rom, bank, slot, round(direction * 32 / math.pi + 1e-10) % 64)
+    path = read_path(
+        rom, bank, slot, round(direction * bearings / math.tau + 1e-10) % bearings
+    )
     a = abs((u10 + 0.5 + 256) % 512 - 256)
     output = bytearray()
     z = 0
@@ -60,7 +62,9 @@ def expected(rom, x, y, u10, doors, *, fine_path=False):
     raise AssertionError("missing ray terminator")
 
 
-def exercise(rom, width, *, phase_addr=0xD6F0, fine_path=False):
+def exercise(
+    rom, width, *, phase_addr=0xD6F0, fine_path=False, bearings=64, read_path=stream
+):
     passes = width // 20
     slots = {(p, c) for p in range(passes) for c in range(20)}
     cam = camera(rom)
@@ -84,7 +88,16 @@ def exercise(rom, width, *, phase_addr=0xD6F0, fine_path=False):
                 for s in (4, 68, 76, 81)
                 if (m[0xC500 + s * 8] ^ 128) >= (m[0xC501 + s * 8] ^ 128)
             }
-            ref, door = expected(rom, x, y, u10, doors, fine_path=fine_path)
+            ref, door = expected(
+                rom,
+                x,
+                y,
+                u10,
+                doors,
+                fine_path=fine_path,
+                bearings=bearings,
+                read_path=read_path,
+            )
             actual = bytes(m[0xD700 : 0xD700 + len(ref)])
             assert actual == ref, (
                 width,
