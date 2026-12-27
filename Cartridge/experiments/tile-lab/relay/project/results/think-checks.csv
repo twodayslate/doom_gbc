@@ -1,0 +1,7 @@
+build,group,calls,visible,mean_cycles,max_cycles,sha256
+before,controlled,1704,919,24595.63,204636,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f
+before,walkway-offset,31,31,31062.84,36292,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f
+before,combat-offset,13,13,11612,16696,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f
+after,controlled,1704,919,24595.63,204636,a77e5faf051bcd66caee5a0d849a27cdfaf2c834e8e2afe19b73ca564a488a3e
+after,walkway-offset,31,31,31291.87,36292,a77e5faf051bcd66caee5a0d849a27cdfaf2c834e8e2afe19b73ca564a488a3e
+after,combat-offset,13,13,12023.38,17244,a77e5faf051bcd66caee5a0d849a27cdfaf2c834e8e2afe19b73ca564a488a3e

@@ -1,0 +1,64 @@
+trial,route,mean_grid_t_cycles,world_fps,sha256,method
+base,offset,85982.32,27.276,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f,v102
+base,curved,114518.86,23.294,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f,v102
+base,reverse,88467.64,27.076,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f,v102
+base,combat-offset,129426.91,18.516,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f,v102
+base,walkway-offset,157864.1,16.126,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f,v102
+base,climb-offset,179015.02,16.724,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f,v102
+base,mean,125879.14,21.502,2596ca7d4a6f32c665ccfeabac98007b43ea6b1d4403492620e8dc4bb430e28f,v102
+t1,offset,85938.59,27.276,a1c5fbcef570b245b54e7cf2b84604b267eee9d33a0faae53f6f7134d7c84e1b,inline bank 20 entry
+t1,curved,114984.75,23.493,a1c5fbcef570b245b54e7cf2b84604b267eee9d33a0faae53f6f7134d7c84e1b,inline bank 20 entry
+t1,reverse,88022.69,26.877,a1c5fbcef570b245b54e7cf2b84604b267eee9d33a0faae53f6f7134d7c84e1b,inline bank 20 entry
+t1,combat-offset,129309.09,18.516,a1c5fbcef570b245b54e7cf2b84604b267eee9d33a0faae53f6f7134d7c84e1b,inline bank 20 entry
+t1,walkway-offset,157860.6,16.126,a1c5fbcef570b245b54e7cf2b84604b267eee9d33a0faae53f6f7134d7c84e1b,inline bank 20 entry
+t1,climb-offset,178563.22,16.724,a1c5fbcef570b245b54e7cf2b84604b267eee9d33a0faae53f6f7134d7c84e1b,inline bank 20 entry
+t1,mean,125779.82,21.502,a1c5fbcef570b245b54e7cf2b84604b267eee9d33a0faae53f6f7134d7c84e1b,inline bank 20 entry
+t2,offset,85896.68,27.276,1151e6d75b64aa0a0947945cfe895c250692670669eeac7575bb0b1298a8bec5,move open-sector branch and simplify Y page
+t2,curved,114819.73,23.493,1151e6d75b64aa0a0947945cfe895c250692670669eeac7575bb0b1298a8bec5,move open-sector branch and simplify Y page
+t2,reverse,87808.24,26.877,1151e6d75b64aa0a0947945cfe895c250692670669eeac7575bb0b1298a8bec5,move open-sector branch and simplify Y page
+t2,combat-offset,129300.39,18.516,1151e6d75b64aa0a0947945cfe895c250692670669eeac7575bb0b1298a8bec5,move open-sector branch and simplify Y page
+t2,walkway-offset,157874.7,16.126,1151e6d75b64aa0a0947945cfe895c250692670669eeac7575bb0b1298a8bec5,move open-sector branch and simplify Y page
+t2,climb-offset,178880,16.724,1151e6d75b64aa0a0947945cfe895c250692670669eeac7575bb0b1298a8bec5,move open-sector branch and simplify Y page
+t2,mean,125763.29,21.502,1151e6d75b64aa0a0947945cfe895c250692670669eeac7575bb0b1298a8bec5,move open-sector branch and simplify Y page
+t3,offset,85919.59,27.276,a87e26d2b9d91216d62307837251b6d95c1e582e3334fab0d247629fea79b913,peel first plane store
+t3,curved,114799.38,23.493,a87e26d2b9d91216d62307837251b6d95c1e582e3334fab0d247629fea79b913,peel first plane store
+t3,reverse,87859.25,26.877,a87e26d2b9d91216d62307837251b6d95c1e582e3334fab0d247629fea79b913,peel first plane store
+t3,combat-offset,129267.7,18.516,a87e26d2b9d91216d62307837251b6d95c1e582e3334fab0d247629fea79b913,peel first plane store
+t3,walkway-offset,157786.2,16.126,a87e26d2b9d91216d62307837251b6d95c1e582e3334fab0d247629fea79b913,peel first plane store
+t3,climb-offset,178389.66,16.724,a87e26d2b9d91216d62307837251b6d95c1e582e3334fab0d247629fea79b913,peel first plane store
+t3,mean,125670.3,21.502,a87e26d2b9d91216d62307837251b6d95c1e582e3334fab0d247629fea79b913,peel first plane store
+t4,offset,85667.47,27.276,f23fd86aa557e92605a7e0260fd4c41c3740ac1c925b8ac08eecca2b097ed877,peel first sector lookup too
+t4,curved,114039.15,23.493,f23fd86aa557e92605a7e0260fd4c41c3740ac1c925b8ac08eecca2b097ed877,peel first sector lookup too
+t4,reverse,87742.28,27.076,f23fd86aa557e92605a7e0260fd4c41c3740ac1c925b8ac08eecca2b097ed877,peel first sector lookup too
+t4,combat-offset,129154.04,18.516,f23fd86aa557e92605a7e0260fd4c41c3740ac1c925b8ac08eecca2b097ed877,peel first sector lookup too
+t4,walkway-offset,157613.45,16.126,f23fd86aa557e92605a7e0260fd4c41c3740ac1c925b8ac08eecca2b097ed877,peel first sector lookup too
+t4,climb-offset,178080,16.724,f23fd86aa557e92605a7e0260fd4c41c3740ac1c925b8ac08eecca2b097ed877,peel first sector lookup too
+t4,mean,125382.73,21.5352,f23fd86aa557e92605a7e0260fd4c41c3740ac1c925b8ac08eecca2b097ed877,peel first sector lookup too
+t5,offset,85649.62,27.276,ba7b111d9d887566fc153e8a3b3a8dd1dca46d1d1c642864810f545056807045,test terminal by doubling
+t5,curved,113859.52,23.493,ba7b111d9d887566fc153e8a3b3a8dd1dca46d1d1c642864810f545056807045,test terminal by doubling
+t5,reverse,87643.94,26.678,ba7b111d9d887566fc153e8a3b3a8dd1dca46d1d1c642864810f545056807045,test terminal by doubling
+t5,combat-offset,128694.62,18.715,ba7b111d9d887566fc153e8a3b3a8dd1dca46d1d1c642864810f545056807045,test terminal by doubling
+t5,walkway-offset,157562.95,16.126,ba7b111d9d887566fc153e8a3b3a8dd1dca46d1d1c642864810f545056807045,test terminal by doubling
+t5,climb-offset,177758.63,16.724,ba7b111d9d887566fc153e8a3b3a8dd1dca46d1d1c642864810f545056807045,test terminal by doubling
+t5,mean,125194.88,21.502,ba7b111d9d887566fc153e8a3b3a8dd1dca46d1d1c642864810f545056807045,test terminal by doubling
+t6,offset,85649.62,27.276,1599518a4c0889eaec8df1165e5312861591fb323b36b2b8f5eb06e5d97daea5,absolute first-plane store
+t6,curved,113859.52,23.493,1599518a4c0889eaec8df1165e5312861591fb323b36b2b8f5eb06e5d97daea5,absolute first-plane store
+t6,reverse,87643.94,26.678,1599518a4c0889eaec8df1165e5312861591fb323b36b2b8f5eb06e5d97daea5,absolute first-plane store
+t6,combat-offset,128694.62,18.715,1599518a4c0889eaec8df1165e5312861591fb323b36b2b8f5eb06e5d97daea5,absolute first-plane store
+t6,walkway-offset,157562.95,16.126,1599518a4c0889eaec8df1165e5312861591fb323b36b2b8f5eb06e5d97daea5,absolute first-plane store
+t6,climb-offset,177758.63,16.724,1599518a4c0889eaec8df1165e5312861591fb323b36b2b8f5eb06e5d97daea5,absolute first-plane store
+t6,mean,125194.88,21.502,1599518a4c0889eaec8df1165e5312861591fb323b36b2b8f5eb06e5d97daea5,absolute first-plane store
+t7,offset,85669.24,27.276,e2217210dceb69c7bf4b1f4aa90294efb70f91e31e23409f4ffe6db5b1d2a3ef,favor Y axis
+t7,curved,113932.75,23.493,e2217210dceb69c7bf4b1f4aa90294efb70f91e31e23409f4ffe6db5b1d2a3ef,favor Y axis
+t7,reverse,87716.54,26.678,e2217210dceb69c7bf4b1f4aa90294efb70f91e31e23409f4ffe6db5b1d2a3ef,favor Y axis
+t7,combat-offset,128614.58,18.715,e2217210dceb69c7bf4b1f4aa90294efb70f91e31e23409f4ffe6db5b1d2a3ef,favor Y axis
+t7,walkway-offset,157980.05,15.927,e2217210dceb69c7bf4b1f4aa90294efb70f91e31e23409f4ffe6db5b1d2a3ef,favor Y axis
+t7,climb-offset,177489.07,16.724,e2217210dceb69c7bf4b1f4aa90294efb70f91e31e23409f4ffe6db5b1d2a3ef,favor Y axis
+t7,mean,125233.71,21.4688,e2217210dceb69c7bf4b1f4aa90294efb70f91e31e23409f4ffe6db5b1d2a3ef,favor Y axis
+t8,offset,85661.5,27.276,034ee7272232682646c1fc5023524242d77cac203bb419562219b2bafca90a9a,Y first and use saved terminal cursor
+t8,curved,113932.75,23.493,034ee7272232682646c1fc5023524242d77cac203bb419562219b2bafca90a9a,Y first and use saved terminal cursor
+t8,reverse,87716.54,26.678,034ee7272232682646c1fc5023524242d77cac203bb419562219b2bafca90a9a,Y first and use saved terminal cursor
+t8,combat-offset,128614.49,18.715,034ee7272232682646c1fc5023524242d77cac203bb419562219b2bafca90a9a,Y first and use saved terminal cursor
+t8,walkway-offset,157980.05,15.927,034ee7272232682646c1fc5023524242d77cac203bb419562219b2bafca90a9a,Y first and use saved terminal cursor
+t8,climb-offset,177489.07,16.724,034ee7272232682646c1fc5023524242d77cac203bb419562219b2bafca90a9a,Y first and use saved terminal cursor
+t8,mean,125232.4,21.4688,034ee7272232682646c1fc5023524242d77cac203bb419562219b2bafca90a9a,Y first and use saved terminal cursor

@@ -1,0 +1,15 @@
+build,surface,pixels,match_pct,exact_pct
+before,boundary,134702,40.4768,3.8529
+before,floor,214397,31.4496,2.1003
+before,ceiling,73811,52.629,6.3947
+before,sky,587257,37.0042,1.6724
+before,wall,1000697,38.05,2.489
+before,other,32,0.0,0.0
+before,lower wall,193264,41.6353,3.0808
+after,boundary,134702,40.4768,3.8529
+after,floor,214397,31.4496,2.1003
+after,ceiling,73811,52.629,6.3947
+after,sky,587257,37.0042,1.6724
+after,wall,1000697,38.05,2.489
+after,other,32,0.0,0.0
+after,lower wall,193264,41.6353,3.0808
