@@ -62,6 +62,8 @@ The [display timing tests](Cartridge/experiments/tile-lab/relay/overlap/README.m
 
 The [floor projection and display tests](Cartridge/experiments/tile-lab/relay/terraces/README.md) raised continuous play from 25.73 to 25.96 FPS. The grid stairs reached 19.51 FPS and the walkway 18.72 FPS. All 394 matched screenshots stayed identical. The continuous recording gained one visible update, and six more queued frames missed their first display window across the twelve route tests.
 
+The [stair, wall and display experiments](Cartridge/experiments/tile-lab/relay/jambs/README.md) reduced dry stair drawing time by 13.3% during the climb and fixed four late screen switches found in testing. Continuous play reached 26.03 FPS. Grid stairs and the walkway held at 19.51 and 18.72 FPS. All 394 matched screenshots stayed identical.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
