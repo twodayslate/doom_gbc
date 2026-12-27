@@ -1,0 +1,8 @@
+trial,change,selected,raster,elapsed,six_routes,continuous,headings,offset,curved,reverse,combat-offset,walkway-offset,climb-offset,sha256
+1,Signed delta and forward writes with early terminal traversal,0,147099.04,235274.15,19.7765,22.195,,25.882,21.9,25.484,16.326,13.538,15.529,9fbf57ec6416cd903d0a714ca7112f2988fbf5f0340fcdff987d362d7b6e6888
+2,Double slot width in the same 4 KiB and invalidate opposite tag,0,147099.04,235274.15,19.80967,22.269,,25.882,21.9,25.484,16.525,13.538,15.529,f92bcbeff34f920c66cbc9e50d19b7d084f25f67089baa41d9c8f934d4899e1c
+3,Direct direction table and tail entry with two-record stream loop,0,145364.88,233555.01,19.80967,22.269,15.19729,25.882,21.9,25.484,16.525,13.538,15.529,abd2c14afa1e49245c5a80195fece3c9979ddd4cf294ec56b6d3b089a0537a3a
+4,Pack column parameters and patch phase and fan operands per redraw,0,144649.84,232779.09,19.84283,22.269,15.20671,25.882,22.099,25.484,16.326,13.737,15.529,655da9c9099a21365010f78049e6a4c74641ed38e2e4edfab439554c9ff989bd
+5,Direct cold jump and open-sector branch,0,144266.23,232371.56,19.80967,22.416,15.26371,25.882,22.099,25.484,16.326,13.538,15.529,c80db2f770a46f475c2adcae094fbbde534ab216199a73cff31100711b302922
+6,Keep HL on the near sector for height comparisons,1,143858.91,231969.85,19.7765,22.343,15.33005,25.882,21.9,25.484,16.326,13.538,15.529,19607265fd1909bfa40be164314ec787bb15fabe1bdabd3d35cc99add0048d5e
+7,Same arithmetic as 6 with original four-entry slots,0,143858.91,231969.85,19.8095,22.195,15.30152,25.882,21.9,25.484,16.126,13.936,15.529,87c0ace0b2d24f46527f2a51dbe611b011072254d1df7fe68f0abec49de3c05d
