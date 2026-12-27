@@ -50,6 +50,8 @@ The [movement and sector lookup tests](Cartridge/experiments/tile-lab/relay/step
 
 The [native display scheduling tests](Cartridge/experiments/tile-lab/relay/blank/README.md) moved camera preparation into the display wait. Continuous play rose from 23.67 to 25.00 FPS. The six primary routes averaged 31.42 FPS and the secondary grid averaged 22.53. The grid walkway still ran at 16.92 FPS. All 394 matched frames remained identical.
 
+The [ray and floor projection tests](Cartridge/experiments/tile-lab/relay/endpoints/README.md) reduced geometry drawing time by 1.77%. Grid gameplay rose from 22.53 to 22.76 FPS. The fight reached 19.91 FPS, stairs 19.11 and the walkway 17.12. Continuous play held at 25.00 FPS. All 394 matched frames remained identical.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.

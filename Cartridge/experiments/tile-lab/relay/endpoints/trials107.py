@@ -172,8 +172,23 @@ def window():
         save(OUT / "windows.csv", list(pool.map(clocks, specs)))
 
 
+def factorial():
+    # Attribute differences to geometry and scheduling separately.
+    import build107
+    import build106
+
+    presets = [
+        (flags, t.DEADLINE, t.EXTRA, t.POLL, t.VIEW)
+        for flags in ("", build107.SELECT)
+        for t in (build106, build107)
+    ]
+    with ProcessPoolExecutor(4) as pool:
+        save(OUT / "factorial.csv", list(pool.map(clocks, presets)))
+
+
 if __name__ == "__main__":
     geometry()
     timing()
     budgets()
     window()
+    factorial()

@@ -1,0 +1,7 @@
+route,columns,projections,clips,adjacent,nonempty,same_sequence,with_clips,same_clip_list,adjacent_clips,same_clip
+offset,2780,7202,1578,2641,1452,34,526,19,1474,156
+curved,2500,10138,2211,2375,1609,56,829,51,2092,231
+reverse,2780,6271,965,2641,1499,54,477,8,936,66
+combat-offset,1972,9318,1153,1873,1553,162,998,181,1097,188
+walkway-offset,1710,10019,3137,1624,1624,22,1397,41,2985,207
+climb-offset,959,6980,1930,911,843,68,590,102,1888,838
