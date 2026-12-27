@@ -52,6 +52,8 @@ The [native display scheduling tests](Cartridge/experiments/tile-lab/relay/blank
 
 The [ray and floor projection tests](Cartridge/experiments/tile-lab/relay/endpoints/README.md) reduced geometry drawing time by 1.77%. Grid gameplay rose from 22.53 to 22.76 FPS. The fight reached 19.91 FPS, stairs 19.11 and the walkway 17.12. Continuous play held at 25.00 FPS. All 394 matched frames remained identical.
 
+The [shoreline and tile writer tests](Cartridge/experiments/tile-lab/relay/shore/README.md) cut those stages by 14.28% on the grid walkway. It rose from 17.12 to 17.92 FPS with four more visible updates. The grid mean reached 22.96 FPS and continuous play held at 25.00 FPS. All 394 matched images stayed identical.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
