@@ -176,7 +176,7 @@ def capture(rom):
     return result
 
 
-def run(path):
+def run(path, *, allow_more_hits=False):
     if not __debug__:
         raise RuntimeError("Enable assertions to compare projection output")
     old, new = BEFORE.read_bytes(), path.read_bytes()
@@ -184,7 +184,15 @@ def run(path):
     counts = {}
     for prev, trial in zip(capture(old), capture(new), strict=True):
         pose, base, hits = prev
-        assert trial[0] == pose and trial[2] == hits, pose
+        assert trial[0] == pose, pose
+        after_hits = trial[2]
+        if allow_more_hits:
+            # Both cold draws must miss. Reuse may shift between the two
+            # stationary draws, but no pose may lose hits in total.
+            assert after_hits[:2] == hits[:2], pose
+            assert sum(after_hits[2:]) >= sum(hits[2:]), (pose, hits, after_hits)
+        else:
+            assert after_hits == hits, (pose, hits, after_hits)
         for j, ((a, cache_a), (b, cache_b)) in enumerate(
             zip(base, trial[1], strict=True)
         ):
@@ -210,6 +218,8 @@ def run(path):
                 cached_columns_before=cache_a,
                 cached_columns_after=cache_b,
             )
+            if allow_more_hits:
+                row["ray_hits_after"] += after_hits[j]
     assert sum(r["ray_hits"] for r in counts.values()) > 0
     prefix = "" if path.stem == "both" else path.stem + "-"
     with path.with_name(prefix + "raw-bands.csv").open("w", newline="") as stream:
