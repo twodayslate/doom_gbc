@@ -63,7 +63,8 @@ def expected(rom, x, y, u10, doors, *, fine_path=False, bearings=64, read_path=s
 
 
 def exercise(
-    rom, width, *, phase_addr=0xD6F0, fine_path=False, bearings=64, read_path=stream
+    rom, width, *, phase_addr=0xD6F0, fine_path=False, bearings=64, read_path=stream,
+    single_phase=None,
 ):
     passes = width // 20
     slots = {(p, c) for p in range(passes) for c in range(20)}
@@ -81,8 +82,16 @@ def exercise(
         try:
             x, y = struct.unpack("<HH", bytes(m[0xC182:0xC186]))
             yaw, phase, column = m[0xC197], m[phase_addr], m[0xFFA8]
-            assert (phase, column) in slots, (width, phase, column)
-            u10 = bearing(yaw, column, phase, passes)
+            if phase == single_phase:
+                # v121 uses the middle of the tile during a close lift.
+                # A static pose still has to visit every slot below.
+                assert passes == 2
+                u10 = bearing(yaw, column, 0, 1)
+                assert 0 <= column < 20
+                counts["single_rays"] += 1
+            else:
+                assert (phase, column) in slots, (width, phase, column)
+                u10 = bearing(yaw, column, phase, passes)
             doors = {
                 s
                 for s in (4, 68, 76, 81)
