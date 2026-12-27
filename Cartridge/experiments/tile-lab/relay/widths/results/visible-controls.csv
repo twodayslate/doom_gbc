@@ -1,0 +1,6 @@
+build,route,intervals,changes,visible_fps,longest_hold_ms
+before,controls,809,367,27.095,804
+w40,controls,809,275,20.303,804
+w80,controls,809,229,16.907,804
+w160,controls,809,206,15.209,804
+split40,controls,809,295,21.779,804
