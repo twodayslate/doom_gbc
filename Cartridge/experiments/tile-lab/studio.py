@@ -292,6 +292,8 @@ def render(
     world=None,
     width=None,
     mask=False,
+    sector_light=False,
+    unlit=False,
 ):
     """Use ss × ss desktop sampling, or width center rays with ss vertical samples."""
     rays = ray_width(width)
@@ -308,6 +310,8 @@ def render(
     params = np.array(poses, dtype="i4")
     out = np.empty((len(poses), 112, 160, 3), dtype="u1")
     aligned = sides.shape[1] == 6
+    if (sector_light or unlit) and (mask or not aligned or (sector_light and unlit)):
+        raise ValueError("Choose one aligned pass for lighting or material tags")
     if mask:
         if not aligned:
             raise ValueError("Coverage requires aligned door geometry")
@@ -336,7 +340,8 @@ def render(
         ct.c_double,
         ct.c_int,
     ]
-    extra = (rays, int(mask)) if aligned else ((rays,) if rays else ())
+    render_pass = 3 if unlit else (2 if sector_light else int(mask))
+    extra = (rays, render_pass) if aligned else ((rays,) if rays else ())
     draw.argtypes = [*draw.argtypes, *([ct.c_int] * len(extra))]
     draw.restype = None
 

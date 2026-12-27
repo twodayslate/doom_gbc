@@ -16,7 +16,7 @@ struct RGB {unsigned char r,g,b;};
 template<class Panel, bool aligned>
 static void project(const Sector* sectors,const Panel* side,const Wall* wall,int nw,
                        const RGB* art,const Camera* view,int count,int ss,RGB* image,
-                       double aspect, int cylindrical, int width, bool mask) {
+                       double aspect, int cylindrical, int width, int pass) {
     constexpr double Pi = 3.141592653589793;
     // The desktop baseline supersamples each physical pixel in both axes.
     // The width experiments trace one center ray per strip and keep exactly
@@ -48,7 +48,16 @@ static void project(const Sector* sectors,const Panel* side,const Wall* wall,int
                     if(fabs(div)<1e-8) continue;
                     double ux=line.x-cam.x,uy=line.y-cam.y;
                     double z=(ux*line.dy-uy*line.dx)/div;
-                    if(z<.00001||z>=5000) continue;
+                    if(z>=5000) continue;
+                    if(z<.00001) {
+                        // On an exact boundary, only outward rays cross it.
+                        // Keep the hit so the normal vertical span test can
+                        // still stop at a raised step or a closed door.
+                        if(pass<2 || z<0 || line.b<0) continue;
+                        int origin=div>0 ? line.a : line.b;
+                        if(side[origin].sec!=cam.sec) continue;
+                        z=.00001;
+                    }
                     double t=(ux*ry-uy*rx)/div;
                     if(t<0 || t>=1) continue;
                     int a=line.a,b=line.b;
@@ -124,11 +133,19 @@ static void project(const Sector* sectors,const Panel* side,const Wall* wall,int
                     RGB pixel=art[(kind*128+(int(floor(v))&127))*128+(int(floor(u))&127)];
                     double light=std::clamp((sectors[id].light-128.)/127.,0.,1.);
                     double lum=(.58+.52*light)*gain*(.14+.86/(1+dist*.0038));
+                    if (pass==2) {
+                        // Bright sectors stay lit across a courtyard. Recesses
+                        // lose their fill light with distance, never their rim.
+                        double depth=1./(1.+dist*.0055);
+                        double exposure=.44+.68*light;
+                        double falloff=(1.-light)*(.84-.60*depth);
+                        lum=(exposure+.26*depth*(1.-light))*(1.-falloff)*gain;
+                    }
                     if(kind==15 || kind==13 || kind==14) lum=1.;
                     if(kind==11 || kind==12) lum=.22+lum*.54;
                     if(kind==8 && pixel.b>134) lum=.21+lum*.64;
                     unsigned char channels[3]={pixel.r,pixel.g,pixel.b};
-                    if (mask) {
+                    if (pass==1 || pass==3) {
                         for(int k=0;k<3;k++)accum[3*(iy/ss)+k]+=channels[k];
                         continue;
                     }
@@ -147,8 +164,8 @@ static void project(const Sector* sectors,const Panel* side,const Wall* wall,int
 
 extern "C" void render_aligned(const Sector* sectors,const MappedSide* side,const Wall* wall,int nw,
                        const RGB* art,const Camera* view,int count,int ss,RGB* image,
-                       double aspect, int cylindrical, int width, int mask) {
-    project<MappedSide, true>(sectors,side,wall,nw,art,view,count,ss,image,aspect,cylindrical,width,mask);
+                       double aspect, int cylindrical, int width, int pass) {
+    project<MappedSide, true>(sectors,side,wall,nw,art,view,count,ss,image,aspect,cylindrical,width,pass);
 }
 
 extern "C" void render_columns(const Sector* sectors,const Side* side,const Wall* wall,int nw,

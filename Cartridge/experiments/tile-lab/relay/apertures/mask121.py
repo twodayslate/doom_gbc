@@ -97,12 +97,12 @@ def _launch(g):
     )
 
 
-def verify(rom):
+def verify(rom, *, reference=None, candidate="v121"):
     """Run the same generated states in v120 and the actual linked candidate."""
     from build120 import TARGET
     from measure90 import VIEW_SHARED, camera
 
-    old = TARGET.read_bytes()
+    old = TARGET.read_bytes() if reference is None else reference
     # Initialize the game data pointers used to repair an atlas alias.
     c = camera(old)
     try:
@@ -168,7 +168,7 @@ def verify(rom):
                 for n, (u, v) in enumerate(zip(a, b, strict=True)):
                     assert u == v, (name, case, n)
             stats[name + "_cases"] = count
-            for label, clock in zip(("v120", "v121"), timers, strict=True):
+            for label, clock in zip(("v120", candidate), timers, strict=True):
                 assert len(clock) == 2 * count
                 stats[name + "_" + label + "_cycles"] = round(
                     (sum(clock[1::2]) - sum(clock[::2])) / count
