@@ -58,6 +58,8 @@ The [projectile and monster tests](Cartridge/experiments/tile-lab/relay/flight/R
 
 The [height projection and timing trials](Cartridge/experiments/tile-lab/relay/slopes/README.md) raised the grid walkway from 18.12 to 18.52 FPS and the six-route grid mean from 23.03 to 23.19 FPS. Continuous play stayed at 25.00 FPS. All 14,820 isolated height transitions and 394 fixed views matched the previous build.
 
+The [display timing tests](Cartridge/experiments/tile-lab/relay/overlap/README.md) reduced time waiting for the LCD by 38.9% on the grid. The six-route average rose from 23.19 to 24.55 FPS and continuous play from 25.00 to 25.73 FPS. All 394 matched screenshots stayed identical. The grid walkway and stairs remain below 20 FPS.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
