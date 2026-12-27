@@ -35,7 +35,7 @@ def snapshot(m, p):
     )
 
 
-def check(rom, route, new, deadline=DEADLINE, extra=EXTRA):
+def check(rom, route, new, deadline=DEADLINE, extra=EXTRA, *, weapon_window=0):
     c = camera(rom)
     pose, buttons, n = ROUTES[route]
     queued = upload = None
@@ -54,7 +54,7 @@ def check(rom, route, new, deadline=DEADLINE, extra=EXTRA):
             nonlocal queued, upload, expect_queue, expect_hold, ticks, pending_time
             if isinstance(tag, int):
                 assert expect_queue is None
-                expect_queue = regs.A < tag
+                expect_queue = regs.A < tag and not (1 <= m[0xC1A1] <= weapon_window)
             elif tag in ("defer", "send"):
                 if expect_queue is not None:
                     assert expect_queue == (tag == "defer")
