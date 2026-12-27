@@ -1,0 +1,9 @@
+test,target,build,views,agreement,exact,boundary,mae,pass50
+cached,pc4,before,123,41.0886,6.5924,43.4656,30.8438,31
+cached,pc,before,123,39.2945,6.3739,41.2681,31.6032,24
+cached,pc4,after,123,41.1318,6.6094,43.4715,30.8361,31
+cached,pc,after,123,39.3463,6.3979,41.2711,31.5912,25
+forced,pc4,before,123,43.9982,7.3345,40.7893,28.3312,35
+forced,pc,before,123,42.1894,6.9838,38.1895,29.341,29
+forced,pc4,after,123,43.9997,7.3335,40.7893,28.3292,35
+forced,pc,after,123,42.1915,6.9835,38.1895,29.3388,29

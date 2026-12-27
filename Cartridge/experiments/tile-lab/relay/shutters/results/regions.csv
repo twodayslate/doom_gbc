@@ -1,0 +1,17 @@
+build,target,test,view,x,y,yaw,wide,grid,live,region,pixels,agreement,exact
+before,pc4,cached,door-closed,2260,496,0,2,0,0,face,15008,57.3228,11.9536
+before,pc4,cached,door-closed,2260,496,0,2,0,0,sides,2912,42.8228,9.5124
+before,pc,cached,door-closed,2260,496,0,2,0,0,face,15008,55.7369,12.7665
+before,pc,cached,door-closed,2260,496,0,2,0,0,sides,2912,41.9986,8.0701
+after,pc4,cached,door-closed,2260,496,0,2,0,0,face,15008,59.2617,13.5994
+after,pc4,cached,door-closed,2260,496,0,2,0,0,sides,2912,49.9657,9.4093
+after,pc,cached,door-closed,2260,496,0,2,0,0,face,15008,57.9424,14.4456
+after,pc,cached,door-closed,2260,496,0,2,0,0,sides,2912,50.1374,8.2074
+before,pc4,forced,door-closed,2260,496,0,0,2,0,face,15008,65.4384,15.5184
+before,pc4,forced,door-closed,2260,496,0,0,2,0,sides,2912,19.7115,1.8544
+before,pc,forced,door-closed,2260,496,0,0,2,0,face,15008,64.1591,16.3246
+before,pc,forced,door-closed,2260,496,0,0,2,0,sides,2912,24.8283,3.3654
+after,pc4,forced,door-closed,2260,496,0,0,2,0,face,15008,65.6583,15.3718
+after,pc4,forced,door-closed,2260,496,0,0,2,0,sides,2912,19.7115,1.8544
+after,pc,forced,door-closed,2260,496,0,0,2,0,face,15008,64.4723,16.2713
+after,pc,forced,door-closed,2260,496,0,0,2,0,sides,2912,24.8283,3.3654

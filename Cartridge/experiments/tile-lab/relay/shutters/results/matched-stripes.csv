@@ -1,0 +1,3 @@
+build,poses,blank,columns,gaps,neighbor_pairs,steep,max_step,y_mae,step_mae
+before,42,0,311,10,259,41,8.0,2.4544,2.2145
+after,42,0,311,10,259,6,8.0,1.65,1.9457
