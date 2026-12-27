@@ -1,0 +1,13 @@
+route,extra_refreshes,queued,max_extra_refreshes,fps,first_ammo_ms,longest_hold_ms
+turn,0,113,0,33.447,,50
+fire,8,104,6,32.054,134,134
+combat,11,91,5,24.488,167,134
+walk,0,39,0,29.067,,84
+walkway,20,97,1,24.687,,67
+climb,1,25,1,27.475,,84
+offset,0,111,0,26.081,,84
+curved,1,69,1,22.099,,84
+reverse,0,66,0,25.882,,67
+combat-offset,4,53,1,16.923,184,184
+walkway-offset,4,35,1,14.534,,100
+climb-offset,0,10,0,15.927,,151

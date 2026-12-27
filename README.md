@@ -32,6 +32,8 @@ The [Hangar floor, wall and ceiling tests](Cartridge/experiments/tile-lab/relay/
 
 The [Hangar ray and turn-cache trials](Cartridge/experiments/tile-lab/relay/rays/README.md) reduced projection time by 12.4% and total grid time by 2.84%. The 21-start average rose from 15.06 to 15.33 FPS. The standard fight and walkway each lost one frame over 300 refreshes. All 394 fixed views and 1,734 replay maps matched the previous build.
 
+The [Hangar frame timing tests](Cartridge/experiments/tile-lab/relay/frames/README.md) raised the six-route mean from 19.78 to 20.21 FPS and the walkway from 13.54 to 14.53. The longest extra wait for a queued page dropped from five refreshes to one across 12 routes. All 394 fixed views and 1,734 replay maps matched the previous build.
+
 ## Build from source
 
 Use GB Studio 4.3.2, Python 3, NumPy, Pillow and your own local copy of the Doom 1.9 shareware IWAD, `DOOM1.WAD`. The importer expects that edition's map and asset names. The reference IWAD has MD5 `f0cefca49926d00903cf57551d901abe`.
